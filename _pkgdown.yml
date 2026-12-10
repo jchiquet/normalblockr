@@ -23,6 +23,20 @@ reference:
     - '`generate_normal_block_var_data`'
     - '`generate_normal_block_mean_data`'
 
+- title: 'Exploring a fit'
+  desc: >
+    Accessors and functions to select a model in a collection, read its
+    network and check it, for the objects returned by normal_block(),
+    normal_block_sequential() and normal_block_cv()
+  contents:
+    - '`accessors`'
+    - '`model_selection`'
+    - '`latent_network`'
+    - '`within_block_correlations`'
+    - '`heldout_loglik`'
+    - '`stage`'
+    - '`nobs.NormalBlockBase`'
+
 - title: 'Model and data classes'
   desc: >
     R6 classes returned by normal_block(). NormalBlockData wraps the
@@ -76,7 +90,11 @@ reference:
     - '`logLik.NormalBlockCollection`'
     - '`BIC.NormalBlockCollection`'
     - '`print.normal_block_sequential`'
+    - '`summary.normal_block_sequential`'
+    - '`fitted.normal_block_sequential`'
+    - '`plot.normal_block_sequential`'
     - '`print.normal_block_cv`'
+    - '`summary.normal_block_cv`'
     - '`plot.normal_block_cv`'
 
 - title: 'Internal'

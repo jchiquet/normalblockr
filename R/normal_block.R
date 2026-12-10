@@ -222,13 +222,7 @@ NB_control <- function(
 #' [normal_block()] would fit for the same arguments.
 #' @inheritParams normal_block
 #' @return an R6 object: a model or a collection of models, not optimized yet.
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' ## the model is created but not fitted, unlike with normal_block()
-#' model <- get_model(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' class(model)
-#' @export
+#' @keywords internal
 get_model <- function(data,
                       blocks,
                       sparsity = 0,

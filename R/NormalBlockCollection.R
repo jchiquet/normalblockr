@@ -64,10 +64,9 @@ NormalBlockCollection <- R6::R6Class(
         cat("    sparsity ranging from", signif(min(crit$sparsity), 3),
             "to", signif(max(crit$sparsity), 3), "\n")
       cat("===========================================================================\n")
-      cat("* Useful fields\n")
-      cat("    $models, $criteria\n")
-      cat("* Useful methods\n")
-      cat("    print(), summary(), plot(), $get_best_model()\n")
+      cat("* Select a model: best_model(), pick_model()\n")
+      cat("* Accessors: n_clusters(), n_edges(), criteria(), clustering()\n")
+      cat("* Methods: summary(), plot(), logLik(), BIC(), nobs()\n")
     },
 
     #' @description Summarize the collection: model type, full criteria
@@ -171,12 +170,12 @@ NormalBlockCollection <- R6::R6Class(
     },
     #' @field criteria a data frame with the values of some criteria for the collection of models
     criteria = function() do.call(rbind, map(self$models, "criteria")),
-    #' @field loglik not defined for a collection: accessing it raises an informative error. Use `logLik()` for every model's log-likelihood, or `$get_best_model()$loglik` for a single one.
+    #' @field loglik not defined for a collection: accessing it raises an informative error. Use `logLik()` for every model's log-likelihood, or `logLik(best_model(x))` for a single one.
     loglik = function() {
       stop(
         "`$loglik` is not defined for a collection of models (which one?) -- ",
         "use `logLik(<collection>)` for every model's log-likelihood, or ",
-        "`<collection>$get_best_model()$loglik` for a single model.",
+        "`logLik(best_model(<collection>))` for a single model.",
         call. = FALSE
       )
     }

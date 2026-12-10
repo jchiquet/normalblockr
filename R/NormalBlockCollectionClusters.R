@@ -174,7 +174,7 @@ NormalBlockCollectionClusters <- R6::R6Class(
       if (length(viol) > 0)
         cat("* Warning: the deviance increases with q at q =", paste(viol, collapse = ", "),
             "\n    (nested models: a sign of poor local optima",
-            if (private$refined) "that refine() did not repair).\n" else "). Try $refine().\n")
+            if (private$refined) "that refine() did not repair).\n" else "). Try refine().\n")
       invisible(self)
     }
   ),

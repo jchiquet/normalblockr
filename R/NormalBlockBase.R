@@ -472,11 +472,10 @@ NormalBlockBase <- R6::R6Class(
       cat("===========================================================================\n")
       print(as.data.frame(round(self$criteria, digits = 3), row.names = ""))
       cat("===========================================================================\n")
-      cat("* Useful fields\n")
-      cat("    $model_par, $posterior_par / $var_par, $clustering \n")
-      cat("    $loglik, $BIC, $ICL, $objective, $nb_param, $criteria\n")
-      cat("* Useful S3 methods\n")
-      cat("    print(), summary(), plot(), coef(), sigma(), fitted(), predict() \n")
+      cat("* Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),\n")
+      cat("    n_edges(), criteria(), latent_network(), plot_network()\n")
+      cat("* Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),\n")
+      cat("    predict(), logLik(), BIC(), nobs()\n")
     }
   ),
 

@@ -36,7 +36,7 @@ holds and what varies across them}
 
     \item{\code{criteria}}{a data frame with the values of some criteria for the collection of models}
 
-    \item{\code{loglik}}{not defined for a collection: accessing it raises an informative error. Use \code{logLik()} for every model's log-likelihood, or \verb{$get_best_model()$loglik} for a single one.}
+    \item{\code{loglik}}{not defined for a collection: accessing it raises an informative error. Use \code{logLik()} for every model's log-likelihood, or \code{logLik(best_model(x))} for a single one.}
   }
   \if{html}{\out{</div>}}
 }
