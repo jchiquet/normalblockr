@@ -167,7 +167,7 @@ test_that("the user-facing methods of collections check their arguments", {
   ctrl <- NB_control(verbose = FALSE, refine = FALSE)
   fits <- normal_block(data, blocks = 1:2, control = ctrl)
   expect_error(fits$refine(trial_niter = 0), "`trial_niter` must be a whole number")
-  expect_error(fits$refine(directions = "swap"), "`directions` must be")
+  expect_error(fits$refine(directions = "swap"), "should be one of")
   path <- normal_block(data, blocks = 2, sparsity = TRUE,
                        control = NB_control(verbose = FALSE, n_sparsity_penalties = 3))
   expect_error(path$get_best_model("StARS", stability = 2), "`stability` must be a number in \\[0, 1\\]")

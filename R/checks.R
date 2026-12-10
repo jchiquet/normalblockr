@@ -11,7 +11,7 @@ describe_value <- function(x) {
   if (is.matrix(x)) return(paste0("a ", nrow(x), " x ", ncol(x), " ", typeof(x), " matrix"))
   if (is.data.frame(x)) return("a data frame")
   if (is.list(x)) return("a list")
-  if (length(x) == 1) return(deparse(x))
+  if (length(x) == 1) return(deparse1(x))
   paste0("a ", typeof(x), " vector of length ", length(x))
 }
 
@@ -23,7 +23,7 @@ is_whole <- function(x) is.numeric(x) && all(is.finite(x)) && all(abs(x - round(
 
 # a single TRUE or FALSE
 check_flag <- function(x, arg = deparse(substitute(x))) {
-  if (!(is.logical(x) && length(x) == 1 && !is.na(x))) stop_arg(arg, "TRUE or FALSE", x)
+  if (!(isTRUE(x) || isFALSE(x))) stop_arg(arg, "TRUE or FALSE", x)
   invisible(x)
 }
 
@@ -114,8 +114,8 @@ check_blocks <- function(blocks, p, arg = "blocks") {
 
 # the `sparsity` argument of normal_block(): a penalty, or TRUE for a path
 check_sparsity <- function(sparsity, arg = "sparsity") {
-  if (is.logical(sparsity) && length(sparsity) == 1 && !is.na(sparsity))
-    return(if (sparsity) TRUE else 0)
+  if (isTRUE(sparsity)) return(TRUE)
+  if (isFALSE(sparsity)) return(0)
   if (!(is.numeric(sparsity) && length(sparsity) == 1 && is.finite(sparsity) && sparsity >= 0))
     stop_arg(arg, "a penalty (a number, at least 0) or TRUE for a path of penalties", sparsity)
   sparsity

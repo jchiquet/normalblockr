@@ -12,8 +12,6 @@
   clustering a p x q indicator matrix.
 * `NormalBlockData$new()` refuses missing and infinite values, which the
   models do not handle, and accepts data frames of numeric columns.
-* `tests/testthat/Rplots.pdf`, written when the tests are run locally, is
-  no longer included in the package archive.
 
 # normalblockr 1.0.0
 
