@@ -46,10 +46,8 @@ sequential fit, a list with those of each stage.
 \item \code{n_edges()}: the number of edges of the network, between clusters
 (variance-block) or between variables (mean-block); for a collection,
 that of each model.
-\item \code{criteria()}: a data frame with one row per model: number of
-parameters, q, number of edges, penalty, log-likelihood, deviance, BIC,
-ICL, EBIC and number of iterations (plus the StARS stability along a
-sparsity path).
+\item \code{criteria()}: a data frame with one row per model: log-likelihood,
+deviance, BIC, ICL, EBIC, number of parameters, q, number of edges...
 }
 }
 \description{

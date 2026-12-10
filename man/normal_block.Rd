@@ -50,20 +50,6 @@ The arguments select the model: the family (\code{model}), whether the
 clustering is known (\code{blocks}), whether the network is penalized
 (\code{sparsity}) and whether Y is zero-inflated (\code{zero_inflation}).
 }
-\details{
-\code{blocks} and \code{sparsity} decide whether a single model or a collection is
-fitted:\tabular{lll}{
-   \code{blocks} \tab \code{sparsity} \tab Result \cr
-   a p x q matrix \tab \code{0} or a number \tab a model with this clustering \cr
-   a number q \tab \code{0} or a number \tab a model with q clusters, inferred \cr
-   a range of q \tab \code{0} or a number \tab a collection, one model per q \cr
-   a matrix or a number \tab \code{TRUE} \tab a collection along a path of penalties \cr
-   a range of q \tab \code{TRUE} \tab a collection, one path of penalties per q \cr
-}
-
-
-\code{model} and \code{zero_inflation} choose the kind of model, in every case.
-}
 \examples{
 ## Variance-block models over a range of q
 ex_data <- generate_normal_block_var_data(n = 100, p = 30, d = 1, q = 3)

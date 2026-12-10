@@ -100,9 +100,9 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
 #' The usual methods for the output of [normal_block_cv()].
 #'
 #' @details
-#' - `print()` gives the held-out log-likelihood of each number of clusters q
-#'   and the selected one; `summary()` returns them as a list.
-#' - `plot()` draws the held-out log-likelihood against q, with one standard
+#' - `print()`, `summary()`: the held-out log-likelihood of each number of
+#'   clusters q, and the q selected.
+#' - `plot()`: the held-out log-likelihood against q, with one standard
 #'   error on either side.
 #'
 #' @param object,x the output of [normal_block_cv()]; for
@@ -111,8 +111,7 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
 #' @return
 #' - `summary()`: an object of class `summary.normal_block_cv`, a list with
 #'   the q selected by the one-standard-error rule (`best`), the q maximizing
-#'   the held-out log-likelihood (`best_max`), the number of observations
-#'   (`n`) and of folds (`n_folds`), and the `table` of held-out
+#'   the held-out log-likelihood (`best_max`), and the `table` of held-out
 #'   log-likelihoods.
 #' - `print()`: `x`, invisibly.
 #' - `plot()`: a [ggplot2::ggplot] object.

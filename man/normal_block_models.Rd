@@ -11,15 +11,12 @@ isNB(object)
 \item{object}{an R object.}
 }
 \value{
-\code{isNB()}: \code{TRUE} if \code{object} is a Normal-Block model, \code{FALSE}
-otherwise.
+\code{isNB()}: \code{TRUE} if \code{object} is a Normal-Block model.
 }
 \description{
-A single model is what \code{\link[=normal_block]{normal_block()}} returns when \code{blocks} is a
-clustering or a single number of clusters, and \code{sparsity} a single
-penalty. It is explored with the functions below, which apply to every
-model whatever its family; \code{isNB()} tells whether an object is such a
-model.
+A single model is what \code{\link[=normal_block]{normal_block()}} returns for a given clustering or
+number of clusters, and a single penalty. \code{isNB()} tells whether an object
+is such a model.
 }
 \section{Exploring a model}{
 
@@ -27,62 +24,24 @@ model.
 \item \strong{Clustering:} \code{\link[=n_clusters]{n_clusters()}}, \code{\link[=clustering]{clustering()}}, \code{\link[=memberships]{memberships()}},
 \code{\link[=cluster_sizes]{cluster_sizes()}}.
 \item \strong{Network:} \code{\link[=n_edges]{n_edges()}}, \code{\link[=latent_network]{latent_network()}}, \code{\link[=plot_network]{plot_network()}}.
-\item \strong{Fit and criteria:} \code{\link[=criteria]{criteria()}}, \link[=model_methods]{logLik()},
-\link[=model_methods]{BIC()}, \link[=nobs.NormalBlockBase]{nobs()},
-\code{\link[=heldout_loglik]{heldout_loglik()}}.
-\item \strong{Parameters and predictions:} \link[=model_methods]{coef()},
-\link[=model_methods]{sigma()}, \link[=model_methods]{fitted()},
-\link[=model_methods]{residuals()}, \link[=model_methods]{predict()}.
-\item \strong{Display:} \link[=model_methods]{print()}, \link[=model_methods]{summary()},
-\link[=model_methods]{plot()} (the convergence of the algorithm).
-}
+\item \strong{Fit:} \code{\link[=criteria]{criteria()}}, \code{\link[=heldout_loglik]{heldout_loglik()}},
+\code{\link[=within_block_correlations]{within_block_correlations()}} (variance-block models), and the methods
+listed in \link{model_methods}: \code{coef()}, \code{sigma()}, \code{fitted()},
+\code{residuals()}, \code{predict()}, \code{logLik()}, \code{BIC()}, \code{summary()}, \code{plot()}.
 }
 
-\section{The two families}{
-
-The family is chosen by the \code{model} argument of \code{\link[=normal_block]{normal_block()}}.
-\itemize{
-\item \strong{Variance-block models} (\code{model = "var"}, the default) group the
-variables that share a latent signal, so the clustering structures the
-covariance of Y. \code{coef()} gives one column of regression coefficients
-per variable (d x p), \code{sigma()} the q x q covariance of the latent
-signals, and the network links the clusters. \code{\link[=within_block_correlations]{within_block_correlations()}}
-checks that each block gathers positively correlated variables.
-\item \strong{Mean-block models} (\code{model = "mean"}) group the variables that respond
-in the same way to the covariates, \verb{mu_i = C B' X_i}. \code{coef()} gives one
-profile per cluster (d x q), \code{sigma()} the p x p residual covariance,
-and the network links the variables. The shape of that covariance is
-set by \code{noise_covariance} in \code{\link[=NB_control]{NB_control()}}.
-}
-
-With \code{zero_inflation = TRUE}, both families add a probability of
-structural zero for every entry of Y, estimated once by logistic
-regressions on the design \code{X0} of \link{NormalBlockData}. The zero-inflated
-mean-block models have a diagonal or spherical residual covariance, and
-no penalty.
+For the variance-block models (\code{model = "var"}), the network links the
+clusters; for the mean-block models (\code{model = "mean"}), it links the
+variables.
 }
 
 \section{Classes and fields}{
 
-A model is an R6 object. Its class is named after the family, whether the
+A model is an R6 object, whose class names the family, whether the
 clustering was given (\code{KnownClusters}) or inferred (\code{UnknownClusters}), and
-a \code{ZI} prefix for zero-inflated models, e.g.
-\code{ZINormalBlockVarUnknownClusters}. All of them inherit from
-\code{NormalBlockBase}, and from \code{NormalBlockVarBase} or \code{NormalBlockMeanBase}.
-Use \code{inherits()} to test them; the generators are not exported.
-
-The functions above cover the usual needs. The fields of the object remain
-readable with \code{$}, among which:
-\itemize{
-\item \code{model_par}: the estimated parameters, on the scale of the fit (\code{B},
-\code{Omega}, plus \code{dm1} for the variance-block family, \code{alpha} when the
-clustering is inferred, \code{B0} and \code{kappa} when the model is zero-inflated);
-\item \code{var_par} (unknown clustering) or \code{posterior_par} (known clustering of the
-variance-block family): the parameters of the posterior distribution;
-\item \code{objective}: the objective along the iterations of the algorithm;
-\item \code{elements_per_cluster}: the names of the variables of each cluster;
-\item \code{data}: the \link{NormalBlockData} object the model was fitted on.
-}
+starts with \code{ZI} for zero-inflated models. Its fields remain readable with
+\code{$}, e.g. \code{model_par} (the estimated parameters, including the
+zero-inflation probabilities \code{kappa}) and \code{objective}.
 }
 
 \examples{
@@ -91,16 +50,8 @@ data <- NormalBlockData$new(ex$Y, ex$X)
 model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 isNB(model)
 n_clusters(model)
-cluster_sizes(model)
 criteria(model)
-head(coef(model)[, 1:5])
-## the zero-inflation probabilities of a zero-inflated model
-Y <- ex$Y; Y[runif(length(Y)) < 0.2] <- 0
-zi_model <- normal_block(NormalBlockData$new(Y, ex$X), blocks = 3,
-                         zero_inflation = TRUE, control = NB_control(verbose = FALSE))
-range(zi_model$model_par$kappa)
 }
 \seealso{
-\link{normal_block_collections} for the collections of models,
-\code{\link[=normal_block]{normal_block()}} to fit them.
+\link{normal_block_collections}
 }

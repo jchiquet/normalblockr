@@ -24,10 +24,17 @@ over q, or over q and the penalty), "BIC" (the default along a sparsity
 path), "EBIC", "deviance" (collection over q only) or "StARS" (sparsity
 path only, see \code{stability_selection()}).}
 
-\item{...}{further arguments, listed in the sections below:
-\code{stability} for \code{best_model(crit = "StARS")}; \code{trial_niter},
-\code{max_candidates}, \code{directions}, \code{split_rule} and \code{verbose} for \code{refine()};
-\code{subsamples} and \code{n_subsamples} for \code{stability_selection()}.}
+\item{...}{further arguments, passed to the R6 method:
+\itemize{
+\item \code{best_model()}: \code{stability}, the stability required by StARS (0.9 by
+default);
+\item \code{refine()}: \code{trial_niter}, the number of iterations of the brief
+optimization of each candidate; \code{max_candidates}, the number of pairs of
+clusters tried for a merge; \code{directions}, \code{"split"}, \code{"merge"} or both;
+\code{split_rule}, \code{"kmeans"} or \code{"noise"}; \code{verbose};
+\item \code{stability_selection()}: \code{n_subsamples}, the number of subsamples (10 by
+default), or \code{subsamples}, a list of vectors of observation indices.
+}}
 
 \item{q}{the number of clusters of the model, for a collection over q, or
 over q and the penalty.}
@@ -49,55 +56,22 @@ modify the collection in place (R6 objects are references), so that
 }
 }
 \description{
-Functions equivalent to the methods of the collections returned by
-\code{\link[=normal_block]{normal_block()}}: \code{best_model()} selects a model by a criterion,
-\code{pick_model()} by its number of clusters or its penalty, \code{refine()} runs
-the split and merge search over a collection over q, and
-\code{stability_selection()} computes the StARS stability along a sparsity
-path.
+\code{best_model()} selects a model of a collection by a criterion,
+\code{pick_model()} by its number of clusters or its penalty. \code{refine()} and
+\code{stability_selection()} improve a collection over q and a sparsity path.
 }
-\section{Refining a collection over q}{
+\details{
+\code{refine()} seeds each model of a collection over q from its neighbours, by
+splitting a cluster of the model with q - 1 clusters and merging two
+clusters of the model with q + 1. A candidate replaces the model only if it
+lowers the deviance. \code{\link[=normal_block]{normal_block()}} calls it by default.
 
-The models of a collection over q are fitted independently, each from its
-own initial clustering, and can stop at a poor local optimum. \code{refine()}
-seeds each model from its neighbours: a cluster of the model with q - 1
-clusters is split, two clusters of the model with q + 1 are merged. A few
-candidates are optimized briefly, the best one fully, and it replaces the
-model only if it lowers the deviance, so \code{refine()} never degrades a
-model. Only the values of q whose neighbours are in the collection are
-refined. \code{\link[=normal_block]{normal_block()}} calls it by default (\code{refine} in
-\code{\link[=NB_control]{NB_control()}}). Its arguments are:
-\itemize{
-\item \code{trial_niter}: the number of iterations of the brief optimization of
-each candidate (2 by default);
-\item \code{max_candidates}: the number of pairs of clusters tried for a merge (30
-by default), chosen as the most promising ones; \code{Inf} tries them all;
-\item \code{directions}: \code{"split"}, \code{"merge"} or both (the default);
-\item \code{split_rule}: how a cluster is split, \code{"kmeans"} (the default of the
-variance-block family) or \code{"noise"} (that of the mean-block family);
-\item \code{verbose}: whether to report, for each q, whether a candidate improved
-the model. By default, the \code{verbose} setting of the collection.
+\code{stability_selection()} refits a sparsity path on subsamples of the
+observations, with the clustering held fixed (StARS, Liu et al., 2010).
+\code{best_model(x, "StARS")} then returns the model with the smallest penalty
+whose network is stable enough, and runs \code{stability_selection()} first if
+needed.
 }
-}
-
-\section{Stability selection along a sparsity path}{
-
-The penalized criteria tend to keep many edges. StARS (Liu et al., 2010)
-refits the path on subsamples of the observations, with the clustering
-held fixed, and records how often each edge is selected at each penalty.
-\code{best_model(x, "StARS", stability = 0.9)} then returns the model with the
-smallest penalty whose network reaches the required stability, 0.9 by
-default, or the most stable model when none does. \code{stability_selection()}
-runs the subsampling, and \code{best_model()} calls it when it has not run
-yet. Its arguments are:
-\itemize{
-\item \code{n_subsamples}: the number of subsamples (10 by default), of size
-\code{10 * sqrt(n)} when n is at least 144, \code{0.8 * n} otherwise;
-\item \code{subsamples}: a list of vectors of observation indices, which replaces
-the random subsamples.
-}
-}
-
 \examples{
 ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 data <- NormalBlockData$new(ex$Y, ex$X)

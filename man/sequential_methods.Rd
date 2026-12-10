@@ -31,31 +31,23 @@
 \value{
 \itemize{
 \item \code{fitted()}, \code{residuals()}: an n x p matrix.
-\item \code{summary()}: an object of class \code{summary.normal_block_sequential}, a list
-with the summaries of the \code{mean} and \code{var} stages and their \code{ARI}.
-\item \code{print()}: \code{x}, invisibly.
-\item \code{plot()}: the \link[ggplot2:ggplot]{ggplot2::ggplot} object, invisibly; called for its side
-effect of plotting.
+\item \code{summary()}: an object of class \code{summary.normal_block_sequential}.
+\item \code{print()}, \code{plot()}: \code{x} or the \link[ggplot2:ggplot]{ggplot2::ggplot} object, invisibly.
 }
 }
 \description{
-The usual methods for a fit of \code{\link[=normal_block_sequential]{normal_block_sequential()}}. Each stage is
-a model (\link{normal_block_models}), extracted by \code{\link[=stage]{stage()}}, to which all the
-methods of a model apply.
+The usual methods for a fit of \code{\link[=normal_block_sequential]{normal_block_sequential()}}. Each stage,
+extracted by \code{\link[=stage]{stage()}}, is a model (\link{normal_block_models}).
 }
 \details{
 \itemize{
-\item \code{fitted()} adds the fitted values of the two stages: the mean-block
-model, and the variance-block model of its residuals. \code{residuals()}
-returns what remains, \code{Y - fitted(object)}. Both are on the original
-scale of Y. The residuals of the first stage alone are
-\code{residuals(stage(object, "mean"))}.
-\item \code{print()} reports both stages, and \code{summary()} their summaries. When
-\pkg{aricode} is available, both give the adjusted Rand index between
-the two partitions.
-\item \code{plot()} crosses the two partitions: the number of variables in each pair
-of a mean-block cluster and a variance-block cluster. Unrelated
-partitions spread each row over all the columns.
+\item \code{fitted()}: the sum of the fitted values of the two stages.
+\code{residuals()} returns \code{Y - fitted(object)}; those of the first stage
+alone are \code{residuals(stage(object, "mean"))}.
+\item \code{print()}, \code{summary()}: both stages and, when \pkg{aricode} is
+available, the adjusted Rand index between their partitions.
+\item \code{plot()}: the number of variables in each pair of a mean-block cluster
+and a variance-block cluster.
 }
 }
 \examples{

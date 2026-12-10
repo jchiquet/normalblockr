@@ -29,8 +29,7 @@
   pages remain available for developers. `NormalBlockData` is still exported.
 * Two pages describe the objects returned by `normal_block()` and the
   functions that apply to them: `?normal_block_models` and
-  `?normal_block_collections`. The page of `normal_block()` shows which
-  combination of arguments fits which object.
+  `?normal_block_collections`.
 * The methods of each kind of object are documented on a single page:
   `?model_methods`, `?collection_methods`, `?sequential_methods` and
   `?cv_methods`.

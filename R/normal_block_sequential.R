@@ -94,33 +94,25 @@ fitted_mean_stage <- function(fit, data, zero_inflation, pick) {
 
 #' Methods for a Sequential Mean-then-Variance Fit
 #'
-#' The usual methods for a fit of [normal_block_sequential()]. Each stage is
-#' a model ([normal_block_models]), extracted by [stage()], to which all the
-#' methods of a model apply.
+#' The usual methods for a fit of [normal_block_sequential()]. Each stage,
+#' extracted by [stage()], is a model ([normal_block_models]).
 #'
 #' @details
-#' - `fitted()` adds the fitted values of the two stages: the mean-block
-#'   model, and the variance-block model of its residuals. `residuals()`
-#'   returns what remains, `Y - fitted(object)`. Both are on the original
-#'   scale of Y. The residuals of the first stage alone are
-#'   `residuals(stage(object, "mean"))`.
-#' - `print()` reports both stages, and `summary()` their summaries. When
-#'   \pkg{aricode} is available, both give the adjusted Rand index between
-#'   the two partitions.
-#' - `plot()` crosses the two partitions: the number of variables in each pair
-#'   of a mean-block cluster and a variance-block cluster. Unrelated
-#'   partitions spread each row over all the columns.
+#' - `fitted()`: the sum of the fitted values of the two stages.
+#'   `residuals()` returns `Y - fitted(object)`; those of the first stage
+#'   alone are `residuals(stage(object, "mean"))`.
+#' - `print()`, `summary()`: both stages and, when \pkg{aricode} is
+#'   available, the adjusted Rand index between their partitions.
+#' - `plot()`: the number of variables in each pair of a mean-block cluster
+#'   and a variance-block cluster.
 #'
 #' @param object,x a fit of [normal_block_sequential()]; for
 #' `print.summary.normal_block_sequential()`, the output of `summary()`.
 #' @param ... not used, only here for S3 compatibility
 #' @return
 #' - `fitted()`, `residuals()`: an n x p matrix.
-#' - `summary()`: an object of class `summary.normal_block_sequential`, a list
-#'   with the summaries of the `mean` and `var` stages and their `ARI`.
-#' - `print()`: `x`, invisibly.
-#' - `plot()`: the [ggplot2::ggplot] object, invisibly; called for its side
-#'   effect of plotting.
+#' - `summary()`: an object of class `summary.normal_block_sequential`.
+#' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
 #' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex$Y, ex$X)

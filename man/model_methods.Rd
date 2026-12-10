@@ -50,17 +50,11 @@ of the design matrix X.}
 \itemize{
 \item \code{coef()}: a d x p (variance-block) or d x q (mean-block) matrix.
 \item \code{sigma()}: a q x q (variance-block) or p x p (mean-block) matrix.
-\item \code{fitted()}, \code{residuals()}: an n x p matrix.
-\item \code{predict()}: a matrix with one row per row of \code{new_X} and p columns.
-\item \code{logLik()}: an object of class \code{"logLik"}, with attributes \code{df} and
-\code{nobs}, the numbers of parameters and of observations.
+\item \code{fitted()}, \code{residuals()}, \code{predict()}: a matrix with p columns.
+\item \code{logLik()}: an object of class \code{"logLik"}.
 \item \code{BIC()}: a number.
-\item \code{summary()}: an object of class \code{summary.NormalBlockBase}, a list with
-the model's \code{who_am_I}, \code{criteria}, \code{cluster_sizes}, \code{n_edges} and
-network \code{density}.
-\item \code{print()}: \code{x}, invisibly.
-\item \code{plot()}: the \link[ggplot2:ggplot]{ggplot2::ggplot} object, invisibly; called for its side
-effect of plotting.
+\item \code{summary()}: an object of class \code{summary.NormalBlockBase}.
+\item \code{print()}, \code{plot()}: \code{x} or the \link[ggplot2:ggplot]{ggplot2::ggplot} object, invisibly.
 }
 }
 \description{
@@ -69,40 +63,26 @@ The usual methods of \pkg{stats} and base R for a model fitted by
 }
 \details{
 \itemize{
-\item \code{coef()} extracts the regression coefficients B. For the variance-block
-models, one column per variable, on the original scale of Y even when the
-variables were rescaled for the fit. For the mean-block models, one column
-per cluster, on the scale of the fit (the original one by default), since
-a profile is shared by variables of different scales.
-\item \code{sigma()} extracts the covariance matrix \code{Omega^-1}. For the
-variance-block models, the q x q covariance of the latent block signals,
-on the scale of the fit (it has no original-scale counterpart when the
-variables of a block were rescaled by different factors). For the
-mean-block models, the p x p residual covariance between variables, on the
-original scale of Y.
-\item \code{fitted()} extracts the fitted values, on the original scale of Y. For
-the variance-block models, they include the posterior mean of the latent
-block signals, \verb{X B + E[W] C'}; for the mean-block models, they are
-\verb{X B C'} (with the posterior cluster probabilities when the clustering is
-unknown). Zero-inflated models set the observed zeros to 0.
-\code{residuals()} returns \code{Y - fitted(object)}.
-\item \code{predict()} predicts the mean of Y for new covariates, on the original
-scale of Y: \verb{B' X} for the variance-block models (the latent block
-signals, centered, average out, unlike in \code{fitted()}), \verb{C B' X} for the
-mean-block models. For zero-inflated models, the mean of the Gaussian
-component.
-\item \code{logLik()} returns the (variational) log-likelihood, compatible with
-\code{\link[stats:AIC]{stats::AIC()}}. It is computed on the scale of the data the model was
-fitted on (rescaled or not, see \link{NormalBlockData}); \code{\link[=heldout_loglik]{heldout_loglik()}}
-gives a log-likelihood on the original scale of Y.
-\item \code{BIC()} returns the (variational) BIC, \code{deviance + penalty} (lower is
-better). The penalty charges each group of parameters the log of the
-number of observations informing it, so it differs from the default of
-\code{\link[stats:BIC]{stats::BIC()}}, \code{log(nobs) * df}, computed from \code{logLik()}.
-\item \code{print()} gives the model type, its criteria and the functions to explore
-it; \code{summary()} adds the cluster sizes and the density of the network.
-\item \code{plot()} draws the objective (log-likelihood or ELBO) along the
-iterations of the algorithm.
+\item \code{coef()}: the regression coefficients B, one column per variable for the
+variance-block models (on the original scale of Y), one column per
+cluster for the mean-block models.
+\item \code{sigma()}: the covariance \code{Omega^-1}, between the latent block signals
+for the variance-block models (on the scale of the fit), between the
+variables for the mean-block models.
+\item \code{fitted()}: the fitted values on the original scale of Y, \verb{X B + E[W] C'}
+for the variance-block models, \verb{X B C'} for the mean-block models; the
+observed zeros of zero-inflated models are set to 0. \code{residuals()}
+returns \code{Y - fitted(object)}.
+\item \code{predict()}: the mean of Y for new covariates, without the latent block
+signals of the variance-block models.
+\item \code{logLik()}: the (variational) log-likelihood, on the scale of the fit;
+\code{\link[=heldout_loglik]{heldout_loglik()}} gives it on the original scale of Y.
+\item \code{BIC()}: the (variational) BIC, whose penalty charges each group of
+parameters the log of the number of observations informing it, unlike
+\code{\link[stats:BIC]{stats::BIC()}} computed from \code{logLik()}.
+\item \code{print()}, \code{summary()}: the model, its criteria, the cluster sizes and
+the density of the network.
+\item \code{plot()}: the objective along the iterations of the algorithm.
 }
 }
 \examples{

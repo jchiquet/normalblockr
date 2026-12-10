@@ -26,8 +26,7 @@
 \itemize{
 \item \code{summary()}: an object of class \code{summary.normal_block_cv}, a list with
 the q selected by the one-standard-error rule (\code{best}), the q maximizing
-the held-out log-likelihood (\code{best_max}), the number of observations
-(\code{n}) and of folds (\code{n_folds}), and the \code{table} of held-out
+the held-out log-likelihood (\code{best_max}), and the \code{table} of held-out
 log-likelihoods.
 \item \code{print()}: \code{x}, invisibly.
 \item \code{plot()}: a \link[ggplot2:ggplot]{ggplot2::ggplot} object.
@@ -38,9 +37,9 @@ The usual methods for the output of \code{\link[=normal_block_cv]{normal_block_c
 }
 \details{
 \itemize{
-\item \code{print()} gives the held-out log-likelihood of each number of clusters q
-and the selected one; \code{summary()} returns them as a list.
-\item \code{plot()} draws the held-out log-likelihood against q, with one standard
+\item \code{print()}, \code{summary()}: the held-out log-likelihood of each number of
+clusters q, and the q selected.
+\item \code{plot()}: the held-out log-likelihood against q, with one standard
 error on either side.
 }
 }

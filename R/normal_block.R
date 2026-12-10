@@ -23,19 +23,6 @@
 #' available for both families, except a penalty together with
 #' zero-inflation for the mean-block family, whose zero-inflated models have
 #' a diagonal or spherical Sigma.
-#' @details
-#' `blocks` and `sparsity` decide whether a single model or a collection is
-#' fitted:
-#'
-#' | `blocks`                          | `sparsity`          | Result                                        |
-#' |:----------------------------------|:--------------------|:----------------------------------------------|
-#' | a p x q matrix                    | `0` or a number     | a model with this clustering                  |
-#' | a number q                        | `0` or a number     | a model with q clusters, inferred             |
-#' | a range of q                      | `0` or a number     | a collection, one model per q                 |
-#' | a matrix or a number              | `TRUE`              | a collection along a path of penalties        |
-#' | a range of q                      | `TRUE`              | a collection, one path of penalties per q     |
-#'
-#' `model` and `zero_inflation` choose the kind of model, in every case.
 #' @return a fitted model ([normal_block_models]) or a collection of fitted
 #' models ([normal_block_collections]): R6 objects, explored with the
 #' functions listed in these pages.

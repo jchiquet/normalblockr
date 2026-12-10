@@ -33,13 +33,9 @@ and \code{n_intervals} for a collection over both. Not used by the other methods
 }
 \value{
 \itemize{
-\item \code{logLik()}, \code{BIC()}: a vector with one value per model of the collection.
-\item \code{summary()}: an object of class \code{summary.NormalBlockCollection}, a list
-with the collection's \code{who_am_I}, \code{criteria}, \code{q_range} and
-\code{sparsity_range}.
-\item \code{print()}: \code{x}, invisibly.
-\item \code{plot()}: the \link[ggplot2:ggplot]{ggplot2::ggplot} object, invisibly; called for its side
-effect of plotting.
+\item \code{logLik()}, \code{BIC()}: a vector with one value per model.
+\item \code{summary()}: an object of class \code{summary.NormalBlockCollection}.
+\item \code{print()}, \code{plot()}: \code{x} or the \link[ggplot2:ggplot]{ggplot2::ggplot} object, invisibly.
 }
 }
 \description{
@@ -48,14 +44,10 @@ fitted by \code{\link[=normal_block]{normal_block()}} (see \link{normal_block_co
 }
 \details{
 \itemize{
-\item \code{logLik()} and \code{BIC()} return the (variational) log-likelihood and BIC
-of every model of the collection, see \link{model_methods} for a single model.
-\item \code{print()} gives the model type and the range of q or of penalties
-explored; \code{summary()} adds the table of criteria.
-\item \code{plot()} draws the selection criteria against q for a collection over q,
-against the penalty for a path of penalties, with a dashed line at the
-model selected by each criterion; as a heatmap over q and the penalty for
-a collection over both.
+\item \code{logLik()}, \code{BIC()}: the values of every model of the collection.
+\item \code{print()}, \code{summary()}: the values explored and the table of criteria.
+\item \code{plot()}: the criteria against q or the penalty, with a dashed line at
+the model selected by each; a heatmap for a collection over both.
 }
 }
 \examples{

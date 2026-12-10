@@ -10,40 +10,26 @@
 #' [normal_block()], of either family (see [normal_block_models]).
 #'
 #' @details
-#' - `coef()` extracts the regression coefficients B. For the variance-block
-#'   models, one column per variable, on the original scale of Y even when the
-#'   variables were rescaled for the fit. For the mean-block models, one column
-#'   per cluster, on the scale of the fit (the original one by default), since
-#'   a profile is shared by variables of different scales.
-#' - `sigma()` extracts the covariance matrix `Omega^-1`. For the
-#'   variance-block models, the q x q covariance of the latent block signals,
-#'   on the scale of the fit (it has no original-scale counterpart when the
-#'   variables of a block were rescaled by different factors). For the
-#'   mean-block models, the p x p residual covariance between variables, on the
-#'   original scale of Y.
-#' - `fitted()` extracts the fitted values, on the original scale of Y. For
-#'   the variance-block models, they include the posterior mean of the latent
-#'   block signals, `X B + E[W] C'`; for the mean-block models, they are
-#'   `X B C'` (with the posterior cluster probabilities when the clustering is
-#'   unknown). Zero-inflated models set the observed zeros to 0.
-#'   `residuals()` returns `Y - fitted(object)`.
-#' - `predict()` predicts the mean of Y for new covariates, on the original
-#'   scale of Y: `B' X` for the variance-block models (the latent block
-#'   signals, centered, average out, unlike in `fitted()`), `C B' X` for the
-#'   mean-block models. For zero-inflated models, the mean of the Gaussian
-#'   component.
-#' - `logLik()` returns the (variational) log-likelihood, compatible with
-#'   [stats::AIC()]. It is computed on the scale of the data the model was
-#'   fitted on (rescaled or not, see [NormalBlockData]); [heldout_loglik()]
-#'   gives a log-likelihood on the original scale of Y.
-#' - `BIC()` returns the (variational) BIC, `deviance + penalty` (lower is
-#'   better). The penalty charges each group of parameters the log of the
-#'   number of observations informing it, so it differs from the default of
-#'   [stats::BIC()], `log(nobs) * df`, computed from `logLik()`.
-#' - `print()` gives the model type, its criteria and the functions to explore
-#'   it; `summary()` adds the cluster sizes and the density of the network.
-#' - `plot()` draws the objective (log-likelihood or ELBO) along the
-#'   iterations of the algorithm.
+#' - `coef()`: the regression coefficients B, one column per variable for the
+#'   variance-block models (on the original scale of Y), one column per
+#'   cluster for the mean-block models.
+#' - `sigma()`: the covariance `Omega^-1`, between the latent block signals
+#'   for the variance-block models (on the scale of the fit), between the
+#'   variables for the mean-block models.
+#' - `fitted()`: the fitted values on the original scale of Y, `X B + E[W] C'`
+#'   for the variance-block models, `X B C'` for the mean-block models; the
+#'   observed zeros of zero-inflated models are set to 0. `residuals()`
+#'   returns `Y - fitted(object)`.
+#' - `predict()`: the mean of Y for new covariates, without the latent block
+#'   signals of the variance-block models.
+#' - `logLik()`: the (variational) log-likelihood, on the scale of the fit;
+#'   [heldout_loglik()] gives it on the original scale of Y.
+#' - `BIC()`: the (variational) BIC, whose penalty charges each group of
+#'   parameters the log of the number of observations informing it, unlike
+#'   [stats::BIC()] computed from `logLik()`.
+#' - `print()`, `summary()`: the model, its criteria, the cluster sizes and
+#'   the density of the network.
+#' - `plot()`: the objective along the iterations of the algorithm.
 #'
 #' @param object,x a model fitted by [normal_block()]; for
 #' `print.summary.NormalBlockBase()`, the output of `summary()`.
@@ -53,17 +39,11 @@
 #' @return
 #' - `coef()`: a d x p (variance-block) or d x q (mean-block) matrix.
 #' - `sigma()`: a q x q (variance-block) or p x p (mean-block) matrix.
-#' - `fitted()`, `residuals()`: an n x p matrix.
-#' - `predict()`: a matrix with one row per row of `new_X` and p columns.
-#' - `logLik()`: an object of class `"logLik"`, with attributes `df` and
-#'   `nobs`, the numbers of parameters and of observations.
+#' - `fitted()`, `residuals()`, `predict()`: a matrix with p columns.
+#' - `logLik()`: an object of class `"logLik"`.
 #' - `BIC()`: a number.
-#' - `summary()`: an object of class `summary.NormalBlockBase`, a list with
-#'   the model's `who_am_I`, `criteria`, `cluster_sizes`, `n_edges` and
-#'   network `density`.
-#' - `print()`: `x`, invisibly.
-#' - `plot()`: the [ggplot2::ggplot] object, invisibly; called for its side
-#'   effect of plotting.
+#' - `summary()`: an object of class `summary.NormalBlockBase`.
+#' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex$Y, ex$X)

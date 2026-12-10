@@ -12,14 +12,10 @@ isNBcollection <- function(object) inherits(object, "NormalBlockCollection")
 #' fitted by [normal_block()] (see [normal_block_collections]).
 #'
 #' @details
-#' - `logLik()` and `BIC()` return the (variational) log-likelihood and BIC
-#'   of every model of the collection, see [model_methods] for a single model.
-#' - `print()` gives the model type and the range of q or of penalties
-#'   explored; `summary()` adds the table of criteria.
-#' - `plot()` draws the selection criteria against q for a collection over q,
-#'   against the penalty for a path of penalties, with a dashed line at the
-#'   model selected by each criterion; as a heatmap over q and the penalty for
-#'   a collection over both.
+#' - `logLik()`, `BIC()`: the values of every model of the collection.
+#' - `print()`, `summary()`: the values explored and the table of criteria.
+#' - `plot()`: the criteria against q or the penalty, with a dashed line at
+#'   the model selected by each; a heatmap for a collection over both.
 #'
 #' @param object,x a collection of models fitted by [normal_block()]; for
 #' `print.summary.NormalBlockCollection()`, the output of `summary()`.
@@ -28,13 +24,9 @@ isNBcollection <- function(object) inherits(object, "NormalBlockCollection")
 #' path of penalties, plus `log.x` for the latter; `criterion` (a single one)
 #' and `n_intervals` for a collection over both. Not used by the other methods.
 #' @return
-#' - `logLik()`, `BIC()`: a vector with one value per model of the collection.
-#' - `summary()`: an object of class `summary.NormalBlockCollection`, a list
-#'   with the collection's `who_am_I`, `criteria`, `q_range` and
-#'   `sparsity_range`.
-#' - `print()`: `x`, invisibly.
-#' - `plot()`: the [ggplot2::ggplot] object, invisibly; called for its side
-#'   effect of plotting.
+#' - `logLik()`, `BIC()`: a vector with one value per model.
+#' - `summary()`: an object of class `summary.NormalBlockCollection`.
+#' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex$Y, ex$X)
