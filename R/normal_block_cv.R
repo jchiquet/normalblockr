@@ -41,11 +41,16 @@
 normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflation = FALSE,
                             sparsity = 0, folds = 5, control = NB_control(verbose = FALSE)) {
   model <- match.arg(model)
-  stopifnot("data must be a NormalBlockData object" = inherits(data, "NormalBlockData"),
-            "a sparsity path is not supported (data-dependent grid): use StARS" = !isTRUE(sparsity),
+  check_data(data)
+  check_blocks(blocks, data$p)
+  check_flag(zero_inflation)
+  check_control(control)
+  stopifnot("a sparsity path is not supported (data-dependent grid): use StARS" = !isTRUE(sparsity),
             "heuristic fits have no likelihood" = !isTRUE(control$heuristic))
   n <- data$n
   if (length(folds) == 1) {
+    folds <- check_count(folds, "folds", min = 2)
+    if (folds > n) stop("`folds` cannot exceed the number of observations (", n, ").", call. = FALSE)
     ## stratified on the distinct rows of X when the design is categorical,
     ## so that every training set sees every category
     design <- match(do.call(paste, as.data.frame(data$X)), unique(do.call(paste, as.data.frame(data$X))))

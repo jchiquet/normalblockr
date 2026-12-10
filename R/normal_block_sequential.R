@@ -45,8 +45,11 @@ normal_block_sequential <- function(data, blocks_mean, blocks_var,
                                     zero_inflation = FALSE,
                                     control_mean = NB_control(verbose = FALSE),
                                     control_var  = NB_control(verbose = FALSE)) {
-  stopifnot("data must be a NormalBlockData object" = inherits(data, "NormalBlockData"))
+  check_data(data)
   crit <- match.arg(crit)
+  check_flag(zero_inflation)
+  check_control(control_mean, "control_mean")
+  check_control(control_var, "control_var")
 
   pick <- function(fit) if (isNBcollection(fit)) fit$get_best_model(crit) else fit
 

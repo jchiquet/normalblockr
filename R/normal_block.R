@@ -51,12 +51,16 @@ normal_block <- function(data,
                          model = c("var", "mean")) {
   ## Recovering the requested model from the function arguments
   model <- match.arg(model)
-  stopifnot(is.numeric(blocks) | is.matrix(blocks))
-  if (is.numeric(blocks) && !is.matrix(blocks) && length(blocks) > 1 && anyDuplicated(blocks))
-    stop("`blocks` looks like a vector of cluster labels; a known clustering must be passed as a ", "p x q indicator matrix (e.g. model.matrix(~ 0 + factor(labels))). A numeric vector is ", "read as the range of cluster counts to explore, so its values must be distinct.", call. = FALSE)
-  stopifnot(is.null(control$sparsity_weights) | is.matrix(control$sparsity_weights))
-  if (!is.null(control$sparsity_weights)) stopifnot(isSymmetric(control$sparsity_weights))
-  if (is.list(control$clustering_init)) stopifnot(length(control$clustering_init) == length(blocks))
+  check_data(data)
+  check_blocks(blocks, data$p)
+  sparsity <- check_sparsity(sparsity)
+  check_flag(zero_inflation)
+  check_control(control)
+  if (is.list(control$clustering_init) && !is.data.frame(control$clustering_init) &&
+      length(control$clustering_init) != length(blocks))
+    stop("`clustering_init`, given as a list, must have one clustering per number of clusters ",
+         "in `blocks` (", length(blocks), "), not ", length(control$clustering_init), ".",
+         call. = FALSE)
   stopifnot(
     "clustering_init = 'best_of_inits' is not supported together with sparsity = TRUE (a sparsity path warm-starts a single clustering across all penalties)" =
       !(uses_best_of_inits(control) && isTRUE(sparsity))
@@ -167,8 +171,25 @@ NB_control <- function(
     refine               = TRUE,
     acceleration         = NULL) {
 
-  if (!is.null(sparsity_weights))
-    stopifnot(all(is.matrix(sparsity_weights), isSymmetric(sparsity_weights)))
+  niter             <- check_count(niter)
+  check_number(threshold)
+  fixed_point_niter <- check_count(fixed_point_niter)
+  if (!is.null(sparsity_weights) &&
+      !(is.matrix(sparsity_weights) && is.numeric(sparsity_weights) &&
+        all(is.finite(sparsity_weights)) && all(sparsity_weights >= 0) &&
+        isSymmetric(unname(sparsity_weights))))
+    stop("`sparsity_weights` must be a symmetric matrix of weights, at least 0.", call. = FALSE)
+  if (!is.null(sparsity_penalties) &&
+      !(is.numeric(sparsity_penalties) && length(sparsity_penalties) >= 1 &&
+        all(is.finite(sparsity_penalties)) && all(sparsity_penalties > 0)))
+    stop("`sparsity_penalties` must be a vector of penalties, all above 0.", call. = FALSE)
+  n_sparsity_penalties <- check_count(n_sparsity_penalties)
+  check_number(min_ratio, lower = 0, upper = 1, open = TRUE)
+  check_flag(fixed_tau)
+  check_flag(verbose)
+  check_flag(heuristic)
+  check_flag(refine)
+  if (!is.null(acceleration)) check_flag(acceleration)
   if (!is.null(noise_covariance))
     stopifnot("noise_covariance must be one of 'diagonal', 'spherical' or (mean-block models only) 'full'" =
                 length(noise_covariance) == 1 &&

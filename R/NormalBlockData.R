@@ -83,8 +83,11 @@ NormalBlockData <- R6::R6Class(
     zeros_bar = NULL,
 
     #' @description Create a new [`NormalBlockData`] object.
-    #' @param Y the matrix of responses (called Y in the model).
-    #' @param X design matrix (called X in the model).
+    #' @param Y the matrix of responses (called Y in the model), or a data
+    #' frame of numeric columns. Missing values are not handled: remove or
+    #' impute them first.
+    #' @param X design matrix (called X in the model), or a data frame of
+    #' numeric columns.
     #' @param X0 zero-inflation design matrix, if applicable.
     #' @param formula describes the relationship between Y and X, useful if not all of X's covariates should be used.
     #' @param scale whether to rescale each column of Y by its own standard
@@ -97,7 +100,9 @@ NormalBlockData <- R6::R6Class(
     #' evaluate a fitted model (see `heldout_loglik()`).
     initialize = function(Y, X, X0 = NULL, formula = NULL, scale = NULL,
                           zeros = NULL, check_constant = TRUE) {
-      stopifnot("Y and X must be matrices" = all(is.matrix(Y), is.matrix(X)))
+      Y <- check_numeric_matrix(Y, "Y")
+      X <- check_numeric_matrix(X, "X")
+      if (!is.null(X0)) X0 <- check_numeric_matrix(X0, "X0")
       stopifnot("Y and X must have the same number of rows" = (nrow(Y) == nrow(X)))
       stopifnot("scale must be NULL, TRUE or FALSE" =
                   is.null(scale) || (is.logical(scale) && length(scale) == 1 && !is.na(scale)))

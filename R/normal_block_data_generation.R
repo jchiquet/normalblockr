@@ -87,6 +87,26 @@ generate_precision_matrix <- function(q, graph_structure = "erdos-renyi", v = 0.
   as.matrix(omega)
 }
 
+# Checks the arguments shared by the two data generators
+check_generator_args <- function(n, p, d, q, kappa, SNR, alpha, range_X, u_v) {
+  check_count(n, "n")
+  check_count(p, "p")
+  check_count(d, "d")
+  check_count(q, "q")
+  if (q > p) stop("`q` cannot exceed the number of variables `p` (", p, ").", call. = FALSE)
+  if (!(is.numeric(kappa) && length(kappa) %in% c(1, p) && !anyNA(kappa) && all(kappa >= 0 & kappa <= 1)))
+    stop("`kappa` must be a probability, or one per variable.", call. = FALSE)
+  if (!is.null(SNR)) check_number(SNR, "SNR", lower = 0, open = TRUE)
+  if (!(is.numeric(alpha) && length(alpha) == q && all(is.finite(alpha)) && all(alpha > 0)))
+    stop("`alpha` must give one positive proportion per cluster (", q, ").", call. = FALSE)
+  if (!(is.numeric(range_X) && length(range_X) == 2 && all(is.finite(range_X)) &&
+        range_X[1] <= range_X[2]))
+    stop("`range_X` must be two finite numbers, in increasing order.", call. = FALSE)
+  if (!(is.numeric(u_v) && length(u_v) == 2 && all(is.finite(u_v)) && all(u_v > 0)))
+    stop("`u_v` must be two positive numbers.", call. = FALSE)
+  invisible(TRUE)
+}
+
 # Generate normal block var set of model parameters
 #
 generate_normal_block_var_param <- function(X = matrix(rnorm(100*p), 100, p),
@@ -159,6 +179,10 @@ generate_normal_block_var_data <-
            range_X = c(0, 10),
            range_D = c(0.5, 1.5)) {
 
+  check_generator_args(n, p, d, q, kappa, SNR, alpha, range_X, u_v)
+  if (!(is.numeric(range_D) && length(range_D) == 2 && all(is.finite(range_D)) &&
+        range_D[1] > 0 && range_D[1] <= range_D[2]))
+    stop("`range_D` must be two positive numbers, in increasing order.", call. = FALSE)
   X <- matrix(runif(n*d, min=range_X[1], max = range_X[2]), n, d)
   param <- generate_normal_block_var_param(X, p, q, kappa, omega_structure, alpha, SNR, range_D, u_v)
 
@@ -260,6 +284,7 @@ generate_normal_block_mean_data <-
            alpha = rep(1/q, q),
            range_X = c(0, 10)) {
 
+    check_generator_args(n, p, d, q, kappa, SNR, alpha, range_X, u_v)
     X <- matrix(runif(n*d, min=range_X[1], max = range_X[2]), n, d)
     param <- generate_normal_block_mean_param(X, p, q, kappa, omega_structure,
                                               alpha, SNR, u_v)

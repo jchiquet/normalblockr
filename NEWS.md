@@ -1,3 +1,18 @@
+# normalblockr (development version)
+
+## Checks of the arguments
+
+* The exported functions check their arguments before fitting, and stop with
+  a message that names the argument, what was expected and what was received:
+  `normal_block()` (`data`, `blocks`, `sparsity`, `zero_inflation`,
+  `control`), every argument of `NB_control()`, `normal_block_cv()`,
+  `normal_block_sequential()`, the data generators, and the `refine()`,
+  `get_best_model()` and `stability_selection()` methods of collections.
+  A number of clusters must be a whole number between 1 and p, and a known
+  clustering a p x q indicator matrix.
+* `NormalBlockData$new()` refuses missing and infinite values, which the
+  models do not handle, and accepts data frames of numeric columns.
+
 # normalblockr 1.0.0
 
 ## Changes of default behavior since 0.3.0
