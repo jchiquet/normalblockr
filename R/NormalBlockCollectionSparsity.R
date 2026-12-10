@@ -111,6 +111,7 @@ NormalBlockCollectionSparsity <- R6::R6Class(
     #' @return a model of the collection's family
     get_best_model = function(crit = c("BIC", "EBIC", "ICL", "StARS"), stability = 0.9) {
       crit <- match.arg(crit)
+      check_number(stability, "stability", lower = 0, upper = 1)
       if (crit != "StARS") return(self$models[[private$best_id(crit)]]$clone())
       if (is.null(private$stab_path)) self$stability_selection()
       max_stab <- max(self$stability)
@@ -131,7 +132,14 @@ NormalBlockCollectionSparsity <- R6::R6Class(
     #' @param subsamples a list of vectors describing the subsamples. The number of vectors (or list length) determines the number of subsamples used in the stability selection. Automatically set to 10 subsamples with size `10*sqrt(n)` if `n >= 144` and `0.8*n` otherwise following Liu et al. (2010) recommendations.
     #' @param n_subsamples number of subsamples to create if the subsamples are not given
     stability_selection = function(subsamples = NULL, n_subsamples = 10) {
+      if (!is.null(subsamples) &&
+          !(is.list(subsamples) && length(subsamples) >= 1 &&
+            all(vapply(subsamples, function(s) is_whole(s) && length(s) >= 2 &&
+                         all(s >= 1 & s <= self$data$n), logical(1)))))
+        stop("`subsamples` must be a list of vectors of observation indices, between 1 and ",
+             self$data$n, ".", call. = FALSE)
       if (is.null(subsamples)) {
+        check_count(n_subsamples, "n_subsamples")
         size <- round(ifelse(self$data$n >= 144, 10 * sqrt(self$data$n), 0.8 * self$data$n))
         subsamples <- replicate(n_subsamples, sample.int(self$data$n, size), simplify = FALSE)
       }

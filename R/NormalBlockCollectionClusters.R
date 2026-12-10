@@ -122,7 +122,12 @@ NormalBlockCollectionClusters <- R6::R6Class(
     refine = function(trial_niter = 2, max_candidates = 30,
                       directions = c("split", "merge"), verbose = self$control$verbose,
                       split_rule = NULL) {
-      stopifnot(all(directions %in% c("split", "merge")))
+      check_count(trial_niter, "trial_niter")
+      check_count(max_candidates, "max_candidates")
+      check_flag(verbose, "verbose")
+      if (!(is.character(directions) && length(directions) >= 1 &&
+            all(directions %in% c("split", "merge"))))
+        stop("`directions` must be \"split\", \"merge\" or both.", call. = FALSE)
       stopifnot("refine() compares deviances, which heuristic fits (NB_control(heuristic = TRUE)) do not have" =
                   !isTRUE(self$control$heuristic))
       private$refined <- TRUE

@@ -30,7 +30,8 @@ test_that("StARS works on both families, with known or unknown clusters", {
       best <- path$get_best_model("StARS", stability = 0)
       expect_equal(best$sparsity, min(path$sparsity))
       expect_s3_class(best, if (family == "var") "NormalBlockVarBase" else "NormalBlockMeanBase")
-      expect_message(path$get_best_model("StARS", stability = 1.1), "highest stability")
+      if (max(path$stability) < 1)
+        expect_message(path$get_best_model("StARS", stability = 1), "highest stability")
     }
   }
 })

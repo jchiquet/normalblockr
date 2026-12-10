@@ -116,8 +116,11 @@ for the family default (see \code{for_family()})}
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{Y}}{the matrix of responses (called Y in the model).}
-      \item{\code{X}}{design matrix (called X in the model).}
+      \item{\code{Y}}{the matrix of responses (called Y in the model), or a data
+frame of numeric columns. Missing values are not handled: remove or
+impute them first.}
+      \item{\code{X}}{design matrix (called X in the model), or a data frame of
+numeric columns.}
       \item{\code{X0}}{zero-inflation design matrix, if applicable.}
       \item{\code{formula}}{describes the relationship between Y and X, useful if not all of X's covariates should be used.}
       \item{\code{scale}}{whether to rescale each column of Y by its own standard
