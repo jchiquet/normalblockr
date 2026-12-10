@@ -62,13 +62,13 @@ Y <- log(1 + university$frequencies[, university$terms])
 nb_data <- NormalBlockData$new(Y, X = matrix(1, nrow(Y), 1))
 # \donttest{
 out <- normal_block(nb_data, 2:6, control = NB_control(verbose = FALSE))
-out$get_best_model("ICL")
+best_model(out, "ICL")
 #> A diagonal normal-block-var model with 6 unknown clusters.
 #> ===========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>       226 6      15        0 -71119.81 142239.6 143637.8 143637.9 143691.6
+#>       226 6      15        0 -71159.77 142319.5 143717.8 143717.8 143771.5
 #>  niter
-#>    186
+#>    250
 #> ===========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()

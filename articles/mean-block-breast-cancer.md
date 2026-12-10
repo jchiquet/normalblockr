@@ -158,8 +158,8 @@ plot(NB_means, criteria = c("deviance", "ICL"))
 
 ``` r
 
-selected <- NB_means$get_best_model("ICL")
-paste0("ICL selects ", selected$q, " clusters.")
+selected <- best_model(NB_means, "ICL")
+paste0("ICL selects ", n_clusters(selected), " clusters.")
 #> [1] "ICL selects 60 clusters."
 ```
 
@@ -183,7 +183,7 @@ leaves this collection unchanged.
 
 ``` r
 
-table(selected$clustering)
+table(clustering(selected))
 #> 
 #>  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 
 #>  1  2  3  6  1  2  1  4  1  3  6  3  5  1  3  1  4  2  3  6  4  1  1  1  2  3 
@@ -249,13 +249,13 @@ of mean parameters that BIC and ICL are trying to weigh[^1]
 
 shapes <- c("diagonal", "spherical", "full")
 fits   <- lapply(shapes, function(s)
-  normal_block(nb_data, blocks = selected$q, model = "mean",
+  normal_block(nb_data, blocks = n_clusters(selected), model = "mean",
                control = NB_control(verbose = FALSE, noise_covariance = s)))
 data.frame(
   covariance = shapes,
-  nb_param   = sapply(fits, `[[`, "nb_param"),
-  loglik     = round(sapply(fits, `[[`, "loglik"), 1),
-  BIC        = round(sapply(fits, `[[`, "BIC"), 1)
+  nb_param   = sapply(fits, function(fit) attr(logLik(fit), "df")),
+  loglik     = round(sapply(fits, logLik), 1),
+  BIC        = round(sapply(fits, BIC), 1)
 )
 #>   covariance nb_param   loglik     BIC
 #> 1   diagonal      522 -29920.3 64376.2
@@ -283,12 +283,12 @@ cluster structure.
 
 ``` r
 
-C_selected <- model.matrix(~ 0 + factor(selected$clustering))
+C_selected <- model.matrix(~ 0 + factor(clustering(selected)))
 NB_sparse  <- normal_block(nb_data, blocks = C_selected, sparsity = 0.4,
                            model = "mean", control = NB_control(verbose = FALSE))
-NB_sparse$model_par$Omega |> dim()
+latent_network(NB_sparse) |> dim()
 #> [1] 163 163
-paste0(NB_sparse$n_edges, " edges out of ", choose(ncol(Y), 2), " possible ones.")
+paste0(n_edges(NB_sparse), " edges out of ", choose(ncol(Y), 2), " possible ones.")
 #> [1] "15 edges out of 13203 possible ones."
 ```
 
@@ -297,7 +297,7 @@ proteins, it reads as a few small modules:
 
 ``` r
 
-NB_sparse$plot_network(remove.isolated = TRUE, layout = igraph::layout_with_fr)
+plot_network(NB_sparse, remove.isolated = TRUE, layout = igraph::layout_with_fr)
 ```
 
 ![](mean-block-breast-cancer_files/figure-html/sparse-network-1.png)

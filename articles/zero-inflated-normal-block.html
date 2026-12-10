@@ -307,12 +307,11 @@ heuristic clustering on the zero-inflation-aware residuals, see
 occasionally settle into a milder local optimum than a neighboring
 number of clusters’ solution would. <code><a href="../reference/model_selection.html">refine()</a></code> tries a short
 split/merge trial from each model’s already-fitted neighbors and keeps
-it only if it strictly improves. See
-<code><a href="../reference/NormalBlockVarCollectionClusters.html">?NormalBlockVarCollectionClusters</a></code> for the full rationale.
-<code><a href="../reference/normal_block.html">normal_block()</a></code> runs it by default; since we turned it off
-above, we call it explicitly:</p>
+it only if it strictly improves. See <code><a href="../reference/model_selection.html">?refine</a></code> for the full
+rationale. <code><a href="../reference/normal_block.html">normal_block()</a></code> runs it by default; since we
+turned it off above, we call it explicitly:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">out</span><span class="op">$</span><span class="fu">refine</span><span class="op">(</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/model_selection.html">refine</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   refine: q = 3 -- deviance 27235.92 -&gt; 27194.75 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 4 -- no improvement found ( split )</span></span>
 <span><span class="co">#&gt;   refine: q = 5 -- no improvement found ( split )</span></span>
@@ -332,11 +331,11 @@ above, we call it explicitly:</p>
 <h3 id="selecting-a-model-and-inspecting-the-clustering">Selecting a model and inspecting the clustering<a class="anchor" aria-label="anchor" href="#selecting-a-model-and-inspecting-the-clustering"></a>
 </h3>
 <p>As with non-zero-inflated collections, a specific model is retrieved
-with <code><a href="../reference/get_model.html">get_model()</a></code> (by number of clusters) or
-<code>get_best_model()</code> (by criterion):</p>
+with <code><a href="../reference/model_selection.html">pick_model()</a></code> (by number of clusters) or
+<code><a href="../reference/model_selection.html">best_model()</a></code> (by criterion):</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">myModel</span> <span class="op">&lt;-</span> <span class="va">out</span><span class="op">$</span><span class="fu">get_best_model</span><span class="op">(</span><span class="st">"EBIC"</span><span class="op">)</span></span>
-<span><span class="va">myModel</span><span class="op">$</span><span class="va">q</span></span>
+<code class="sourceCode R"><span><span class="va">myModel</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"EBIC"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 4</span></span></code></pre></div>
 <p><code>elements_per_cluster</code> lists, for each inferred block, the
 species it groups together:</p>
@@ -399,7 +398,7 @@ known, <code>sparsity = TRUE</code> explores a path of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
 penalties on the network:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">C_selected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">0</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">$</span><span class="va">clustering</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">C_selected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">0</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">out_sp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="va">C_selected</span>, sparsity <span class="op">=</span> <span class="cn">TRUE</span>, zero_inflation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                       control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out_sp</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BIC"</span>, <span class="st">"EBIC"</span>, <span class="st">"deviance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -411,11 +410,11 @@ on subsamples of the stations, the clustering being held fixed, and
 keeps the smallest penalty whose network is stable enough.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">sparse_zi</span> <span class="op">&lt;-</span> <span class="va">out_sp</span><span class="op">$</span><span class="fu">get_best_model</span><span class="op">(</span><span class="st">"StARS"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"StARS keeps "</span>, <span class="va">sparse_zi</span><span class="op">$</span><span class="va">n_edges</span>, <span class="st">" edges out of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html" class="external-link">choose</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">$</span><span class="va">q</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"."</span><span class="op">)</span></span>
+<span><span class="va">sparse_zi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">out_sp</span>, <span class="st">"StARS"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"StARS keeps "</span>, <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">sparse_zi</span><span class="op">)</span>, <span class="st">" edges out of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html" class="external-link">choose</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"."</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "StARS keeps 3 edges out of 6."</span></span></code></pre></div>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sparse_zi</span><span class="op">$</span><span class="fu">plot_network</span><span class="op">(</span>node.labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">sparse_zi</span><span class="op">$</span><span class="va">q</span><span class="op">)</span>, layout <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/layout_with_fr.html" class="external-link">layout_with_fr</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/latent_network.html">plot_network</a></span><span class="op">(</span><span class="va">sparse_zi</span>, node.labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">sparse_zi</span><span class="op">)</span><span class="op">)</span>, layout <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/layout_with_fr.html" class="external-link">layout_with_fr</a></span><span class="op">)</span></span></code></pre></div>
 <p><img src="zero-inflated-normal-block_files/figure-html/network-zi-1.png" class="r-plt" alt="" width="480"></p>
 </div>
 <div class="section level2">

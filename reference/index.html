@@ -40,9 +40,9 @@
     </div>
 
     <div class="section level2">
-      <h2 id="user-facing-functions">User-facing functions<a class="anchor" aria-label="anchor" href="#user-facing-functions"></a></h2>
+      <h2 id="fitting">Fitting<a class="anchor" aria-label="anchor" href="#fitting"></a></h2>
 
-      <div class="section-desc"><p>Main entry points for fitting a Normal-Block model and simulating data</p></div>
+      <div class="section-desc"><p>Fit a Normal-Block model or a collection of them, in one or two stages, or select the number of clusters by cross-validation</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -79,17 +79,33 @@
 
         <dt>
 
-          <code><a href="generate_normal_block_var_data.html">generate_normal_block_var_data()</a></code>
+          <code><a href="NormalBlockData.html">NormalBlockData</a></code>
 
         </dt>
-        <dd>Simulate Data from a Normal-Block-Var Model</dd>
+        <dd>Data Container for Normal-Block Models</dd>
+      </dl></div><div class="section level2">
+      <h2 id="fitted-objects">Fitted objects<a class="anchor" aria-label="anchor" href="#fitted-objects"></a></h2>
+
+      <div class="section-desc"><p>What normal_block() returns, and the functions that apply to it</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="normal_block_models.html">isNB()</a></code>
+
+        </dt>
+        <dd>Normal-Block Models</dd>
 
         <dt>
 
-          <code><a href="generate_normal_block_mean_data.html">generate_normal_block_mean_data()</a></code>
+          <code><a href="normal_block_collections.html">normal_block_collections</a></code>
 
         </dt>
-        <dd>Simulate Data from a Normal-Block-Mean Model</dd>
+        <dd>Collections of Normal-Block Models</dd>
       </dl></div><div class="section level2">
       <h2 id="exploring-a-fit">Exploring a fit<a class="anchor" aria-label="anchor" href="#exploring-a-fit"></a></h2>
 
@@ -149,9 +165,9 @@
         </dt>
         <dd>Number of Observations of a Normal-Block Fit</dd>
       </dl></div><div class="section level2">
-      <h2 id="model-and-data-classes">Model and data classes<a class="anchor" aria-label="anchor" href="#model-and-data-classes"></a></h2>
+      <h2 id="s-methods">S3 methods<a class="anchor" aria-label="anchor" href="#s-methods"></a></h2>
 
-      <div class="section-desc"><p>R6 classes returned by normal_block(). NormalBlockData wraps the responses and design matrix; NormalBlock{Var,Mean}<em>Clusters (optionally ZI-prefixed) are single fitted models, with a known or unknown clustering; NormalBlock{Var,Mean}Collection</em> are collections of models explored over a range of q and/or sparsity penalties.</p></div>
+      <div class="section-desc"><p>Standard methods (print, summary, plot, coef, fitted, logLik…) for each kind of fitted object</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -160,108 +176,54 @@
 
       <dl><dt>
 
-          <code><a href="NormalBlockData.html">NormalBlockData</a></code>
+          <code><a href="model_methods.html">coef(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">sigma(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">fitted(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">residuals(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">predict(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">logLik(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">BIC(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">print(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">summary(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">print(<i>&lt;summary.NormalBlockBase&gt;</i>)</a></code> <code><a href="model_methods.html">plot(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
 
         </dt>
-        <dd>Data Container for Normal-Block Models</dd>
+        <dd>Methods for a Normal-Block Model</dd>
 
         <dt>
 
-          <code><a href="NormalBlockVarKnownClusters.html">NormalBlockVarKnownClusters</a></code>
+          <code><a href="collection_methods.html">logLik(<i>&lt;NormalBlockCollection&gt;</i>)</a></code> <code><a href="collection_methods.html">BIC(<i>&lt;NormalBlockCollection&gt;</i>)</a></code> <code><a href="collection_methods.html">plot(<i>&lt;NormalBlockCollection&gt;</i>)</a></code> <code><a href="collection_methods.html">print(<i>&lt;NormalBlockCollection&gt;</i>)</a></code> <code><a href="collection_methods.html">summary(<i>&lt;NormalBlockCollection&gt;</i>)</a></code> <code><a href="collection_methods.html">print(<i>&lt;summary.NormalBlockCollection&gt;</i>)</a></code>
 
         </dt>
-        <dd>Normal-Block-Var Model with Known Clustering</dd>
+        <dd>Methods for a Collection of Normal-Block Models</dd>
 
         <dt>
 
-          <code><a href="NormalBlockVarUnknownClusters.html">NormalBlockVarUnknownClusters</a></code>
+          <code><a href="sequential_methods.html">print(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="sequential_methods.html">fitted(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="sequential_methods.html">residuals(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="sequential_methods.html">summary(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="sequential_methods.html">print(<i>&lt;summary.normal_block_sequential&gt;</i>)</a></code> <code><a href="sequential_methods.html">plot(<i>&lt;normal_block_sequential&gt;</i>)</a></code>
 
         </dt>
-        <dd>Normal-Block-Var Model with Unknown Clustering</dd>
+        <dd>Methods for a Sequential Mean-then-Variance Fit</dd>
 
         <dt>
 
-          <code><a href="NormalBlockMeanKnownClusters.html">NormalBlockMeanKnownClusters</a></code>
+          <code><a href="cv_methods.html">summary(<i>&lt;normal_block_cv&gt;</i>)</a></code> <code><a href="cv_methods.html">print(<i>&lt;summary.normal_block_cv&gt;</i>)</a></code> <code><a href="cv_methods.html">print(<i>&lt;normal_block_cv&gt;</i>)</a></code> <code><a href="cv_methods.html">plot(<i>&lt;normal_block_cv&gt;</i>)</a></code>
 
         </dt>
-        <dd>Normal-Block-Mean Model with Known Clustering</dd>
+        <dd>Methods for a Cross-Validated Log-Likelihood</dd>
+      </dl></div><div class="section level2">
+      <h2 id="simulation">Simulation<a class="anchor" aria-label="anchor" href="#simulation"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="generate_normal_block_var_data.html">generate_normal_block_var_data()</a></code>
+
+        </dt>
+        <dd>Simulate Data from a Normal-Block-Var Model</dd>
 
         <dt>
 
-          <code><a href="NormalBlockMeanUnknownClusters.html">NormalBlockMeanUnknownClusters</a></code>
+          <code><a href="generate_normal_block_mean_data.html">generate_normal_block_mean_data()</a></code>
 
         </dt>
-        <dd>Normal-Block-Mean Model with Unknown Clustering</dd>
-
-        <dt>
-
-          <code><a href="ZINormalBlockVarKnownClusters.html">ZINormalBlockVarKnownClusters</a></code>
-
-        </dt>
-        <dd>Zero-Inflated Normal-Block-Var Model with Known Clustering</dd>
-
-        <dt>
-
-          <code><a href="ZINormalBlockVarUnknownClusters.html">ZINormalBlockVarUnknownClusters</a></code>
-
-        </dt>
-        <dd>Zero-Inflated Normal-Block-Var Model with Unknown Clustering</dd>
-
-        <dt>
-
-          <code><a href="ZINormalBlockMeanKnownClusters.html">ZINormalBlockMeanKnownClusters</a></code>
-
-        </dt>
-        <dd>Zero-Inflated Normal-Block-Mean Model with Known Clustering</dd>
-
-        <dt>
-
-          <code><a href="ZINormalBlockMeanUnknownClusters.html">ZINormalBlockMeanUnknownClusters</a></code>
-
-        </dt>
-        <dd>Zero-Inflated Normal-Block-Mean Model with Unknown Clustering</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockVarCollectionClusters.html">NormalBlockVarCollectionClusters</a></code>
-
-        </dt>
-        <dd>Collection of Normal-Block-Var Models over a Range of Cluster Counts</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockVarCollectionSparsity.html">NormalBlockVarCollectionSparsity</a></code>
-
-        </dt>
-        <dd>Collection of Normal-Block-Var Models over a Sparsity Path</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockVarCollectionClustersSparsity.html">NormalBlockVarCollectionClustersSparsity</a></code>
-
-        </dt>
-        <dd>Collection of Normal-Block-Var Models over Cluster Counts and Sparsity Levels</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockMeanCollectionClusters.html">NormalBlockMeanCollectionClusters</a></code>
-
-        </dt>
-        <dd>Collection of Normal-Block-Mean Models over a Range of Cluster Counts</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockMeanCollectionSparsity.html">NormalBlockMeanCollectionSparsity</a></code>
-
-        </dt>
-        <dd>Collection of Normal-Block-Mean Models over a Sparsity Path</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockMeanCollectionClustersSparsity.html">NormalBlockMeanCollectionClustersSparsity</a></code>
-
-        </dt>
-        <dd>Collection of Normal-Block-Mean Models over Cluster Counts and Sparsity Levels</dd>
+        <dd>Simulate Data from a Normal-Block-Mean Model</dd>
       </dl></div><div class="section level2">
       <h2 id="data-sets">Data sets<a class="anchor" aria-label="anchor" href="#data-sets"></a></h2>
 
@@ -292,248 +254,6 @@
 
         </dt>
         <dd>University Webpages Text Data (CMU "4 Universities" / WebKB)</dd>
-      </dl></div><div class="section level2">
-      <h2 id="s-methods">S3 methods<a class="anchor" aria-label="anchor" href="#s-methods"></a></h2>
-
-      <div class="section-desc"><p>Standard extractors and methods for a fitted model (any NormalBlockBase subclass) and for a collection of models (any NormalBlockCollection subclass)</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="coef.NormalBlockBase.html">coef(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Extract Model Coefficients</dd>
-
-        <dt>
-
-          <code><a href="fitted.NormalBlockBase.html">fitted(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="fitted.NormalBlockBase.html">residuals(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Extract Fitted Values and Residuals</dd>
-
-        <dt>
-
-          <code><a href="predict.NormalBlockBase.html">predict(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Predict Method for Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="sigma.NormalBlockBase.html">sigma(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Extract the Covariance Matrix</dd>
-
-        <dt>
-
-          <code><a href="print.NormalBlockBase.html">print(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Print a Normal-Block Model</dd>
-
-        <dt>
-
-          <code><a href="summary.NormalBlockBase.html">summary(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Summarize a Normal-Block Model</dd>
-
-        <dt>
-
-          <code><a href="print.summary.NormalBlockBase.html">print(<i>&lt;summary.NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Print a Normal-Block Model Summary</dd>
-
-        <dt>
-
-          <code><a href="plot.NormalBlockBase.html">plot(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot a Normal-Block Model</dd>
-
-        <dt>
-
-          <code><a href="logLik.NormalBlockBase.html">logLik(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Extract Log-Likelihood of a Normal-Block Model</dd>
-
-        <dt>
-
-          <code><a href="BIC.NormalBlockBase.html">BIC(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Bayesian Information Criterion for a Normal-Block Model</dd>
-
-        <dt>
-
-          <code><a href="plot.NormalBlockCollection.html">plot(<i>&lt;NormalBlockCollection&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot a Collection of Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="print.NormalBlockCollection.html">print(<i>&lt;NormalBlockCollection&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Print a Collection of Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="summary.NormalBlockCollection.html">summary(<i>&lt;NormalBlockCollection&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Summarize a Collection of Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="print.summary.NormalBlockCollection.html">print(<i>&lt;summary.NormalBlockCollection&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Print a Collection Summary</dd>
-
-        <dt>
-
-          <code><a href="logLik.NormalBlockCollection.html">logLik(<i>&lt;NormalBlockCollection&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Extract Log-Likelihood of a Collection of Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="BIC.NormalBlockCollection.html">BIC(<i>&lt;NormalBlockCollection&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Bayesian Information Criterion for a Collection of Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="print.normal_block_sequential.html">print(<i>&lt;normal_block_sequential&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Print a Sequential Mean-then-Variance Fit</dd>
-
-        <dt>
-
-          <code><a href="summary.normal_block_sequential.html">summary(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="summary.normal_block_sequential.html">print(<i>&lt;summary.normal_block_sequential&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Summarize a Sequential Fit</dd>
-
-        <dt>
-
-          <code><a href="fitted.normal_block_sequential.html">fitted(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="fitted.normal_block_sequential.html">residuals(<i>&lt;normal_block_sequential&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Fitted Values and Residuals of a Sequential Fit</dd>
-
-        <dt>
-
-          <code><a href="plot.normal_block_sequential.html">plot(<i>&lt;normal_block_sequential&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot a Sequential Fit</dd>
-
-        <dt>
-
-          <code><a href="print.normal_block_cv.html">print(<i>&lt;normal_block_cv&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Print a Cross-Validated Log-Likelihood</dd>
-
-        <dt>
-
-          <code><a href="summary.normal_block_cv.html">summary(<i>&lt;normal_block_cv&gt;</i>)</a></code> <code><a href="summary.normal_block_cv.html">print(<i>&lt;summary.normal_block_cv&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Summarize a Cross-Validated Log-Likelihood</dd>
-
-        <dt>
-
-          <code><a href="plot.normal_block_cv.html">plot(<i>&lt;normal_block_cv&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Plot a Cross-Validated Log-Likelihood</dd>
-      </dl></div><div class="section level2">
-      <h2 id="internal">Internal<a class="anchor" aria-label="anchor" href="#internal"></a></h2>
-
-      <div class="section-desc"><p>Abstract base classes and low-level helpers, documented for developers and for the methods their subclasses inherit</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="NormalBlockBase.html">NormalBlockBase</a></code>
-
-        </dt>
-        <dd>Root Base Class for Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockVarBase.html">NormalBlockVarBase</a></code>
-
-        </dt>
-        <dd>Base Class for Normal-Block-Var Models</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockMeanBase.html">NormalBlockMeanBase</a></code>
-
-        </dt>
-        <dd>Base Class for Normal-Block-Mean Models</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockCollection.html">NormalBlockCollection</a></code>
-
-        </dt>
-        <dd>Base Class for a Collection of Normal-Block Models</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockCollectionClusters.html">NormalBlockCollectionClusters</a></code>
-
-        </dt>
-        <dd>Base Class for a Collection of Models over a Range of Cluster Counts</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockCollectionSparsity.html">NormalBlockCollectionSparsity</a></code>
-
-        </dt>
-        <dd>Base Class for a Collection of Models over a Sparsity Path</dd>
-
-        <dt>
-
-          <code><a href="NormalBlockCollectionClustersSparsity.html">NormalBlockCollectionClustersSparsity</a></code>
-
-        </dt>
-        <dd>Base Class for a Collection over Cluster Counts and Sparsity Levels</dd>
-
-        <dt>
-
-          <code><a href="get_model.html">get_model()</a></code>
-
-        </dt>
-        <dd>Create a Normal-Block Model Object</dd>
-
-        <dt>
-
-          <code><a href="isNB.html">isNB()</a></code>
-
-        </dt>
-        <dd>Check if an Object is a Normal-Block Model</dd>
       </dl></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

@@ -237,7 +237,7 @@ penalty.
 
 Plot the criteria of the models of the path against the penalty, with a
 dashed line at the penalty selected by each criterion (see also
-[`plot.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/plot.NormalBlockCollection.md)).
+[`plot.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)).
 
 #### Usage
 

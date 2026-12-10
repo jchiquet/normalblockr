@@ -76,6 +76,7 @@ Atlas, together with each sample’s PAM50 molecular subtype.
 ``` r
 
 library(normalblockr)
+set.seed(1)
 data(brca_rppa)
 Y    <- as.matrix(brca_rppa$expr)
 X    <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
@@ -114,11 +115,10 @@ A diagonal normal-block-var model with fixed clusters.
  nb_param q n_edges sparsity    loglik deviance      BIC      ICL   EBIC niter
       999 6      15        0 -70387.84 140775.7 146616.3 146616.3 146670    14
 ===========================================================================
-* Useful fields
-    $model_par, $posterior_par / $var_par, $clustering 
-    $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-* Useful S3 methods
-    print(), summary(), plot(), coef(), sigma(), fitted(), predict() 
+* Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+    n_edges(), criteria(), latent_network(), plot_network()
+* Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+    predict(), logLik(), BIC(), nobs()
 ```
 
 ### Unknown number of clusters
@@ -131,12 +131,12 @@ then select by ICL.
 
 ``` r
 
-m_unknown <- normal_block(data, blocks = 2:20)
+m_unknown <- normal_block(data, blocks = 2:30)
 ```
 
 ``` R
 Fitting a collection of diagonal normal-block-var models over q 
-     refine(): improved 16 of 19 models
+     refine(): improved 26 of 29 models
 
 DONE
 ```
@@ -150,22 +150,21 @@ plot(m_unknown)
 
 ``` r
 
-m_unknown$get_best_model("EBIC")
+best_model(m_unknown, "ICL")
 ```
 
 ``` R
-A diagonal normal-block-var model with 17 unknown clusters.
+A diagonal normal-block-var model with 28 unknown clusters.
 ===========================================================================
  nb_param  q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-     1147 17     136        0 -66611.15 133222.3 139916.1 139916.1 140686.8
+     1411 28     378        0 -65263.36 130526.7 138755.7 138755.7 141274.9
  niter
-    47
+    26
 ===========================================================================
-* Useful fields
-    $model_par, $posterior_par / $var_par, $clustering 
-    $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-* Useful S3 methods
-    print(), summary(), plot(), coef(), sigma(), fitted(), predict() 
+* Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+    n_edges(), criteria(), latent_network(), plot_network()
+* Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+    predict(), logLik(), BIC(), nobs()
 ```
 
 ### Sparse network
@@ -188,8 +187,8 @@ DONE
 
 ``` r
 
-sp_best  <- m_sparse$get_best_model("BIC")
-sp_best$plot_network()
+sp_best  <- best_model(m_sparse, "BIC")
+plot_network(sp_best)
 ```
 
 ![](reference/figures/README-sparse-1.png)
@@ -220,20 +219,19 @@ DONE
 
 ``` r
 
-m_zi$get_best_model("ICL")
+best_model(m_zi, "ICL")
 ```
 
 ``` R
 A zero-inflated diagonal normal-block-var model with 4 unknown clusters.
 ===========================================================================
  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-      197 4       6        0 -13523.7  27047.4 28220.75 28241.19 28237.38     8
+      197 4       6        0 -13523.7  27047.4 28220.75 28241.19 28237.38     7
 ===========================================================================
-* Useful fields
-    $model_par, $posterior_par / $var_par, $clustering 
-    $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-* Useful S3 methods
-    print(), summary(), plot(), coef(), sigma(), fitted(), predict() 
+* Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+    n_edges(), criteria(), latent_network(), plot_network()
+* Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+    predict(), logLik(), BIC(), nobs()
 ```
 
 ## Learning more

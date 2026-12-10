@@ -144,7 +144,7 @@ a copy of the selected fitted model
 
 Plot the criteria of the models of the collection against q, with a
 dashed line at the q selected by each criterion (see also
-[`plot.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/plot.NormalBlockCollection.md)).
+[`plot.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)).
 
 #### Usage
 

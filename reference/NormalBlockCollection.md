@@ -104,7 +104,7 @@ of q/sparsity explored.
 
 An object of class `summary.NormalBlockCollection`, printed with a
 dedicated
-[`print.summary.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/print.summary.NormalBlockCollection.md)
+[`print.summary.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)
 method.
 
 ------------------------------------------------------------------------

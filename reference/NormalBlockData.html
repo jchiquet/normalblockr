@@ -66,8 +66,8 @@ amplitudes; rescaling evens them out. A mean-block model shares a mean
 profile within a block, which a division by variable-specific standard
 deviations would break.</p>
 <p>The resulting <code>B</code>, <code>Omega</code> and clustering are properties of the data the
-model was fitted on; with rescaled data, use <code>$B_original</code>,
-<code>$dm1_original</code> and <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code> for quantities in Y's original units (a
+model was fitted on; with rescaled data, use <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code>, the <code>$dm1_original</code>
+field and <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code> for quantities in Y's original units (a
 shared block covariance has no unique original-scale counterpart, since
 the scaling factors differ within a block).</p>
     </div>

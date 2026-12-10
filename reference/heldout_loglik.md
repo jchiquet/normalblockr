@@ -46,5 +46,5 @@ train <- NormalBlockData$new(ex$Y[1:60, ], ex$X[1:60, , drop = FALSE])
 test  <- NormalBlockData$new(ex$Y[61:80, ], ex$X[61:80, , drop = FALSE])
 model <- normal_block(train, blocks = 3, control = NB_control(verbose = FALSE))
 heldout_loglik(model, test)
-#> [1] -697.8102
+#> [1] -680.067
 ```

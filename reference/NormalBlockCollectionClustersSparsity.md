@@ -134,7 +134,7 @@ a single fitted model object
 ### `NormalBlockCollectionClustersSparsity$plot()`
 
 Plot one criterion as a heatmap over q and the penalty (see also
-[`plot.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/plot.NormalBlockCollection.md)).
+[`plot.NormalBlockCollection()`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)).
 
 #### Usage
 

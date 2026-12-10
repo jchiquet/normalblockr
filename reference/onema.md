@@ -66,7 +66,7 @@ nb_data <- NormalBlockData$new(Y, X)
 ## zero-inflated fits; ward2 initializations suit abundance data
 out <- normal_block(nb_data, 2:6, zero_inflation = TRUE,
                     control = NB_control(clustering_init = "ward2", verbose = FALSE))
-out$get_best_model("ICL")
+best_model(out, "ICL")
 #> A zero-inflated diagonal normal-block-var model with 5 unknown clusters.
 #> ===========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC

@@ -52,11 +52,10 @@ get_model(
 - model:
 
   the model family: `"var"` (the default) clusters the variables by how
-  they covary, and infers a network between clusters (see
-  [NormalBlockVarBase](https://jchiquet.github.io/normalblockr/reference/NormalBlockVarBase.md));
-  `"mean"` clusters them by how they respond to the covariates,
-  `mu_i = C B' X_i` (see
-  [NormalBlockMeanBase](https://jchiquet.github.io/normalblockr/reference/NormalBlockMeanBase.md)).
+  they covary, and infers a network between clusters; `"mean"` clusters
+  them by how they respond to the covariates, `mu_i = C B' X_i`, and
+  infers a network between variables (see
+  [normal_block_models](https://jchiquet.github.io/normalblockr/reference/normal_block_models.md)).
   Every combination of the other arguments is available for both
   families, except a penalty together with zero-inflation for the
   mean-block family, whose zero-inflated models have a diagonal or

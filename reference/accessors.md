@@ -58,10 +58,8 @@ criteria(x, ...)
   (variance-block) or between variables (mean-block); for a collection,
   that of each model.
 
-- `criteria()`: a data frame with one row per model: number of
-  parameters, q, number of edges, penalty, log-likelihood, deviance,
-  BIC, ICL, EBIC and number of iterations (plus the StARS stability
-  along a sparsity path).
+- `criteria()`: a data frame with one row per model: log-likelihood,
+  deviance, BIC, ICL, EBIC, number of parameters, q, number of edges...
 
 ## See also
 
@@ -81,29 +79,29 @@ fits <- normal_block(data, blocks = 2:4, control = NB_control(verbose = FALSE))
 n_clusters(fits)
 #> [1] 2 3 4
 criteria(fits)
-#>   nb_param q n_edges sparsity    loglik  deviance      BIC      ICL     EBIC
-#> 1       44 2       1        0 -623.3355 1246.6709 1417.884 1417.884 1419.270
-#> 2       48 3       3        0 -509.5075 1019.0151 1204.960 1204.960 1211.551
-#> 3       53 4       6        0 -477.8280  955.6561 1160.244 1160.244 1176.880
+#>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
+#> 1       44 2       1        0 -778.3893 1556.779 1727.991 1727.991 1729.378
+#> 2       48 3       3        0 -626.1656 1252.331 1438.276 1438.276 1444.867
+#> 3       53 4       6        0 -602.5353 1205.071 1409.659 1409.866 1426.294
 #>   niter
-#> 1     6
-#> 2     7
-#> 3    14
+#> 1    10
+#> 2     4
+#> 3    10
 model <- best_model(fits, "ICL")
 n_clusters(model)
 #> [1] 4
 clustering(model)
-#>  [1] 3 4 4 2 2 3 4 1 1 1 4 2 4 3 2 1 1 4 1 4
+#>  [1] 3 2 4 4 2 1 4 2 3 3 1 3 1 3 2 2 1 2 1 4
 cluster_sizes(model)
-#> [1] 6 4 3 7
+#> [1] 5 6 5 4
 n_edges(model)
 #> [1] 6
 head(memberships(model))
 #>         Cluster_1    Cluster_2    Cluster_3    Cluster_4
-#> [1,] 7.383078e-10 2.220446e-16 1.000000e+00 2.220446e-16
-#> [2,] 2.220446e-16 2.220446e-16 2.220446e-16 1.000000e+00
-#> [3,] 1.533884e-13 2.220446e-16 2.220446e-16 1.000000e+00
-#> [4,] 2.220446e-16 1.000000e+00 2.220446e-16 2.220446e-16
+#> [1,] 2.220446e-16 2.220446e-16 1.000000e+00 2.220446e-16
+#> [2,] 2.220446e-16 1.000000e+00 2.220446e-16 2.220446e-16
+#> [3,] 6.616761e-14 2.220446e-16 2.220446e-16 1.000000e+00
+#> [4,] 3.036169e-09 2.220446e-16 2.220446e-16 1.000000e+00
 #> [5,] 2.220446e-16 1.000000e+00 2.220446e-16 2.220446e-16
-#> [6,] 2.220446e-16 2.220446e-16 1.000000e+00 2.220446e-16
+#> [6,] 1.000000e+00 2.220446e-16 2.220446e-16 2.220446e-16
 ```

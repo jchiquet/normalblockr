@@ -20,12 +20,12 @@ model shares a mean profile within a block, which a division by
 variable-specific standard deviations would break.
 
 The resulting `B`, `Omega` and clustering are properties of the data the
-model was fitted on; with rescaled data, use `$B_original`,
-`$dm1_original` and
-[`fitted()`](https://rdrr.io/r/stats/fitted.values.html) for quantities
-in Y's original units (a shared block covariance has no unique
-original-scale counterpart, since the scaling factors differ within a
-block).
+model was fitted on; with rescaled data, use
+[`coef()`](https://rdrr.io/r/stats/coef.html), the `$dm1_original` field
+and [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) for
+quantities in Y's original units (a shared block covariance has no
+unique original-scale counterpart, since the scaling factors differ
+within a block).
 
 ## Public fields
 

@@ -152,7 +152,7 @@ with the ones the fitted model implies:
 
 ``` r
 
-NB_prot_group$within_block_correlations()
+within_block_correlations(NB_prot_group)
 #>   block size   mean_cor    min_cor prop_negative model_cor
 #> 1     1   18 0.23721985 -0.2016547    0.14379085 0.2679674
 #> 2     2   34 0.27230730 -0.1436343    0.05882353 0.3422232
@@ -196,8 +196,8 @@ plot(NB_prot_subtype, criteria = c("deviance", "BIC", "ICL"))
 
 ``` r
 
-selected_NB <- NB_prot_subtype$get_best_model("ICL")
-paste0("ICL selects ", selected_NB$q, " clusters.")
+selected_NB <- best_model(NB_prot_subtype, "ICL")
+paste0("ICL selects ", n_clusters(selected_NB), " clusters.")
 #> [1] "ICL selects 25 clusters."
 ```
 
@@ -221,7 +221,7 @@ above, we call it explicitly:
 
 ``` r
 
-NB_prot_subtype$refine()
+refine(NB_prot_subtype)
 #>   refine: q = 2 -- deviance 146766.1 -> 146766.1 (improved via split )
 #>   refine: q = 3 -- deviance 142087.1 -> 142087.1 (improved via split )
 #>   refine: q = 4 -- no improvement found ( split )
@@ -291,8 +291,8 @@ plot(NB_prot_subtype, criteria = c("deviance", "BIC", "ICL"))
 
 ``` r
 
-selected_NB_refined <- NB_prot_subtype$get_best_model("ICL")
-paste0("After refine(), ICL selects ", selected_NB_refined$q, " clusters.")
+selected_NB_refined <- best_model(NB_prot_subtype, "ICL")
+paste0("After refine(), ICL selects ", n_clusters(selected_NB_refined), " clusters.")
 #> [1] "After refine(), ICL selects 28 clusters."
 ```
 
@@ -314,7 +314,7 @@ iteration cap with a warning; they are not shown here.
 
 ``` r
 
-group_selected <- model.matrix(~ 0 + factor(selected_NB_refined$clustering))
+group_selected <- model.matrix(~ 0 + factor(clustering(selected_NB_refined)))
 NB_prot_sparse <- normal_block(data_subtype, blocks = group_selected, sparsity = TRUE,
                                control = NB_control(min_ratio = 0.001, verbose = FALSE))
 ```
@@ -331,8 +331,8 @@ many of the possible edges.
 
 ``` r
 
-sparse_ebic <- NB_prot_sparse$get_best_model("EBIC")
-paste0("EBIC keeps ", sparse_ebic$n_edges, " edges out of ", choose(sparse_ebic$q, 2), ".")
+sparse_ebic <- best_model(NB_prot_sparse, "EBIC")
+paste0("EBIC keeps ", n_edges(sparse_ebic), " edges out of ", choose(n_clusters(sparse_ebic), 2), ".")
 #> [1] "EBIC keeps 180 edges out of 378."
 ```
 
@@ -344,15 +344,15 @@ enough:
 ``` r
 
 set.seed(1)
-sparse_stars <- NB_prot_sparse$get_best_model("StARS")
-paste0("StARS keeps ", sparse_stars$n_edges, " edges.")
+sparse_stars <- best_model(NB_prot_sparse, "StARS")
+paste0("StARS keeps ", n_edges(sparse_stars), " edges.")
 #> [1] "StARS keeps 51 edges."
 ```
 
 ``` r
 
-sparse_stars$plot_network(node.labels = seq_len(sparse_stars$q), remove.isolated = TRUE,
-                          layout = igraph::layout_with_fr)
+plot_network(sparse_stars, node.labels = seq_len(n_clusters(sparse_stars)), remove.isolated = TRUE,
+             layout = igraph::layout_with_fr)
 ```
 
 ![](breast-cancer-proteomics_files/figure-html/plot-network-sparse-1.png)

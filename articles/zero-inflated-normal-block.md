@@ -215,14 +215,14 @@ optimum than a neighboring number of clusters’ solution would.
 [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
 tries a short split/merge trial from each model’s already-fitted
 neighbors and keeps it only if it strictly improves. See
-[`?NormalBlockVarCollectionClusters`](https://jchiquet.github.io/normalblockr/reference/NormalBlockVarCollectionClusters.md)
+[`?refine`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
 for the full rationale.
 [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
 runs it by default; since we turned it off above, we call it explicitly:
 
 ``` r
 
-out$refine()
+refine(out)
 #>   refine: q = 3 -- deviance 27235.92 -> 27194.75 (improved via split )
 #>   refine: q = 4 -- no improvement found ( split )
 #>   refine: q = 5 -- no improvement found ( split )
@@ -244,13 +244,15 @@ plot(out, criteria = c("BIC", "EBIC", "deviance"))
 
 As with non-zero-inflated collections, a specific model is retrieved
 with
-[`get_model()`](https://jchiquet.github.io/normalblockr/reference/get_model.md)
-(by number of clusters) or `get_best_model()` (by criterion):
+[`pick_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+(by number of clusters) or
+[`best_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+(by criterion):
 
 ``` r
 
-myModel <- out$get_best_model("EBIC")
-myModel$q
+myModel <- best_model(out, "EBIC")
+n_clusters(myModel)
 #> [1] 4
 ```
 
@@ -321,7 +323,7 @@ $`\ell_1`$ penalties on the network:
 
 ``` r
 
-C_selected <- model.matrix(~ 0 + factor(myModel$clustering))
+C_selected <- model.matrix(~ 0 + factor(clustering(myModel)))
 out_sp <- normal_block(data, blocks = C_selected, sparsity = TRUE, zero_inflation = TRUE,
                        control = NB_control(verbose = FALSE))
 plot(out_sp, criteria = c("BIC", "EBIC", "deviance"))
@@ -338,14 +340,14 @@ keeps the smallest penalty whose network is stable enough.
 ``` r
 
 set.seed(1)
-sparse_zi <- out_sp$get_best_model("StARS")
-paste0("StARS keeps ", sparse_zi$n_edges, " edges out of ", choose(myModel$q, 2), ".")
+sparse_zi <- best_model(out_sp, "StARS")
+paste0("StARS keeps ", n_edges(sparse_zi), " edges out of ", choose(n_clusters(myModel), 2), ".")
 #> [1] "StARS keeps 3 edges out of 6."
 ```
 
 ``` r
 
-sparse_zi$plot_network(node.labels = seq_len(sparse_zi$q), layout = igraph::layout_with_fr)
+plot_network(sparse_zi, node.labels = seq_len(n_clusters(sparse_zi)), layout = igraph::layout_with_fr)
 ```
 
 ![](zero-inflated-normal-block_files/figure-html/network-zi-1.png)

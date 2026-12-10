@@ -59,11 +59,11 @@ models <- normal_block(data, blocks = 2:5, model = "mean")
 #> DONE
 plot(models, criteria = c("BIC", "ICL"))
 
-models$get_best_model()
+best_model(models)
 #> A diagonal normal-block-mean model with 3 unknown clusters.
 #> ===========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>        25 3       0        0 -1984.862 3969.724 4074.679 4077.595 4074.679
+#>        25 3       0        0 -1436.551 2873.101 2978.056 2979.035 2978.056
 #>  niter
 #>      1
 #> ===========================================================================

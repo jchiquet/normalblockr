@@ -111,8 +111,9 @@ NB_control(
   [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
   afterwards. Default `TRUE`: the split and merge search repairs the
   poor local optima that independent fits can leave, at a few times the
-  cost of the collection. With `FALSE`, `collection$refine()` can be
-  called later.
+  cost of the collection. With `FALSE`,
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  can be called later on the collection.
 
 - acceleration:
 
@@ -143,7 +144,7 @@ summary(collection)
 #>     q ranging from 2 to 4 
 #> ===========================================================================
 #>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-#>        44 2       1        0 -562.340 1124.681 1295.894 1295.894 1297.280    11
-#>        48 3       3        0 -467.614  935.229 1121.173 1121.173 1127.765     7
-#>        53 4       6        0 -467.618  935.235 1139.824 1139.824 1156.459    34
+#>        44 2       1        0 -673.677 1347.354 1518.567 1518.567 1519.953    10
+#>        48 3       3        0 -582.783 1165.566 1351.510 1351.510 1358.102    11
+#>        53 4       6        0 -572.438 1144.876 1349.464 1349.537 1366.100    14
 ```

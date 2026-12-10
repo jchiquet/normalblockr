@@ -90,7 +90,7 @@ fit
 #>                         unknown clusters
 #>   variance-block stage: 2 clusters -- diagonal normal-block-var model with 2
 #>                         unknown clusters
-#>   ARI between the two partitions: -0.001 
+#>   ARI between the two partitions: -0.002 
 #>   (near 0 means the two structures are unrelated, as is usual)
 #> ===========================================================================
 #> * Each stage: stage(x, "mean"), stage(x, "var")

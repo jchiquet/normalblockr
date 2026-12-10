@@ -58,13 +58,13 @@ models <- normal_block(data, blocks = 2:4, sparsity = TRUE, model = "mean",
 #> DONE
 plot(models, criterion = "BIC")
 
-models$get_best_model("BIC")
+best_model(models, "BIC")
 #> A full normal-block-mean model with 3 unknown clusters.
 #> ===========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>        86 3      61    0.844 -2236.571 4473.143 4832.046 4833.154 5197.526
+#>        75 3      50     0.21 -1556.738 3113.476 3427.342 3428.273 3726.915
 #>  niter
-#>      7
+#>      8
 #> ===========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()

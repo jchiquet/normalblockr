@@ -53,11 +53,10 @@ normal_block(
 - model:
 
   the model family: `"var"` (the default) clusters the variables by how
-  they covary, and infers a network between clusters (see
-  [NormalBlockVarBase](https://jchiquet.github.io/normalblockr/reference/NormalBlockVarBase.md));
-  `"mean"` clusters them by how they respond to the covariates,
-  `mu_i = C B' X_i` (see
-  [NormalBlockMeanBase](https://jchiquet.github.io/normalblockr/reference/NormalBlockMeanBase.md)).
+  they covary, and infers a network between clusters; `"mean"` clusters
+  them by how they respond to the covariates, `mu_i = C B' X_i`, and
+  infers a network between variables (see
+  [normal_block_models](https://jchiquet.github.io/normalblockr/reference/normal_block_models.md)).
   Every combination of the other arguments is available for both
   families, except a penalty together with zero-inflation for the
   mean-block family, whose zero-inflated models have a diagonal or
@@ -65,8 +64,11 @@ normal_block(
 
 ## Value
 
-a fitted model (an R6 object, see the classes listed in the reference
-index), or a collection of fitted models.
+a fitted model
+([normal_block_models](https://jchiquet.github.io/normalblockr/reference/normal_block_models.md))
+or a collection of fitted models
+([normal_block_collections](https://jchiquet.github.io/normalblockr/reference/normal_block_collections.md)):
+R6 objects, explored with the functions listed in these pages.
 
 ## Examples
 
@@ -76,12 +78,12 @@ ex_data <- generate_normal_block_var_data(n = 100, p = 30, d = 1, q = 3)
 data <- NormalBlockData$new(ex_data$Y, ex_data$X)
 my_normal_block <- normal_block(data, blocks = 1:5)
 #> Fitting a collection of diagonal normal-block-var models over q 
-#>   refine(): improved 1 of 5 models
+#>   refine(): improved 5 of 5 models
 #> 
 #> DONE
 plot(my_normal_block)
 
-best <- my_normal_block$get_best_model("ICL")
+best <- best_model(my_normal_block, "ICL")
 plot(ex_data$Y, fitted(best)); abline(0, 1)
 
 ## the same with zero-inflation
@@ -100,6 +102,6 @@ my_mean_block <- normal_block(mean_data, blocks = 3, model = "mean")
 #> 
 #> DONE
 coef(my_mean_block)
-#>       Cluster_1 Cluster_2 Cluster_3
-#> [1,] 0.07150008 0.7300571 0.4140871
+#>      Cluster_1 Cluster_2 Cluster_3
+#> [1,] 0.2431591 0.6659432  0.282737
 ```

@@ -1,11 +1,8 @@
 # Select a Model in a Collection
 
-Functions equivalent to the methods of the collections returned by
-[`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md):
-`best_model()` selects a model by a criterion, `pick_model()` by its
-number of clusters or its penalty, `refine()` runs the split and merge
-search over a collection over q, and `stability_selection()` computes
-the StARS stability along a sparsity path.
+`best_model()` selects a model of a collection by a criterion,
+`pick_model()` by its number of clusters or its penalty. `refine()` and
+`stability_selection()` improve a collection over q and a sparsity path.
 
 ## Usage
 
@@ -35,10 +32,19 @@ stability_selection(x, ...)
 
 - ...:
 
-  passed to the R6 method: `stability` for `best_model(crit = "StARS")`;
-  `trial_niter`, `max_candidates`, `directions`, `verbose` and
-  `split_rule` for `refine()`; `subsamples` and `n_subsamples` for
-  `stability_selection()`.
+  further arguments, passed to the R6 method:
+
+  - `best_model()`: `stability`, the stability required by StARS (0.9 by
+    default);
+
+  - `refine()`: `trial_niter`, the number of iterations of the brief
+    optimization of each candidate; `max_candidates`, the number of
+    pairs of clusters tried for a merge; `directions`, `"split"`,
+    `"merge"` or both; `split_rule`, `"kmeans"` or `"noise"`; `verbose`;
+
+  - `stability_selection()`: `n_subsamples`, the number of subsamples
+    (10 by default), or `subsamples`, a list of vectors of observation
+    indices.
 
 - q:
 
@@ -63,6 +69,27 @@ stability_selection(x, ...)
   modify the collection in place (R6 objects are references), so that
   `refine(fits)` and `fits <- refine(fits)` are equivalent.
 
+## Details
+
+`refine()` seeds each model of a collection over q from its neighbours,
+by splitting a cluster of the model with q - 1 clusters and merging two
+clusters of the model with q + 1. A candidate replaces the model only if
+it lowers the deviance.
+[`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
+calls it by default.
+
+`stability_selection()` refits a sparsity path on subsamples of the
+observations, with the clustering held fixed (StARS, Liu et al., 2010).
+`best_model(x, "StARS")` then returns the model with the smallest
+penalty whose network is stable enough, and runs `stability_selection()`
+first if needed.
+
+## References
+
+Liu, H., Roeder, K. and Wasserman, L. (2010). Stability approach to
+regularization selection (StARS) for high dimensional graphical models.
+*Advances in Neural Information Processing Systems*, 23.
+
 ## Examples
 
 ``` r
@@ -80,5 +107,5 @@ path <- normal_block(data, blocks = 3, sparsity = TRUE,
                      control = NB_control(verbose = FALSE, n_sparsity_penalties = 5))
 stability_selection(path, n_subsamples = 5)
 n_edges(best_model(path, "StARS"))
-#> [1] 2
+#> [1] 3
 ```

@@ -48,8 +48,8 @@ model <- normal_block(data, blocks = 3, sparsity = 0.1,
 latent_network(model, "support")
 #> 3 x 3 sparse Matrix of class "dsCMatrix"
 #>           Cluster_1 Cluster_2 Cluster_3
-#> Cluster_1         .         1         .
-#> Cluster_2         1         .         .
-#> Cluster_3         .         .         .
+#> Cluster_1         .         .         .
+#> Cluster_2         .         .         1
+#> Cluster_3         .         1         .
 plot_network(model)
 ```

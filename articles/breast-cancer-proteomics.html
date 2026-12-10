@@ -218,7 +218,7 @@ as two blocks linked by a negative association.
 empirical correlations of the residuals with the ones the fitted model
 implies:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">NB_prot_group</span><span class="op">$</span><span class="fu">within_block_correlations</span><span class="op">(</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/within_block_correlations.html">within_block_correlations</a></span><span class="op">(</span><span class="va">NB_prot_group</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   block size   mean_cor    min_cor prop_negative model_cor</span></span>
 <span><span class="co">#&gt; 1     1   18 0.23721985 -0.2016547    0.14379085 0.2679674</span></span>
 <span><span class="co">#&gt; 2     2   34 0.27230730 -0.1436343    0.05882353 0.3422232</span></span>
@@ -260,8 +260,8 @@ and keeps the best-ELBO fit, at extra cost. Worth it when
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">NB_prot_subtype</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"deviance"</span>, <span class="st">"BIC"</span>, <span class="st">"ICL"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="breast-cancer-proteomics_files/figure-html/plotting-criteria-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">selected_NB</span> <span class="op">&lt;-</span> <span class="va">NB_prot_subtype</span><span class="op">$</span><span class="fu">get_best_model</span><span class="op">(</span><span class="st">"ICL"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"ICL selects "</span>, <span class="va">selected_NB</span><span class="op">$</span><span class="va">q</span>, <span class="st">" clusters."</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">selected_NB</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">NB_prot_subtype</span>, <span class="st">"ICL"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"ICL selects "</span>, <span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">selected_NB</span><span class="op">)</span>, <span class="st">" clusters."</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "ICL selects 25 clusters."</span></span></code></pre></div>
 </div>
 </div>
@@ -285,7 +285,7 @@ touches. <code><a href="../reference/normal_block.html">normal_block()</a></code
 (<code>NB_control(refine = TRUE)</code>); since we turned it off above,
 we call it explicitly:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">NB_prot_subtype</span><span class="op">$</span><span class="fu">refine</span><span class="op">(</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/model_selection.html">refine</a></span><span class="op">(</span><span class="va">NB_prot_subtype</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   refine: q = 2 -- deviance 146766.1 -&gt; 146766.1 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 3 -- deviance 142087.1 -&gt; 142087.1 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 4 -- no improvement found ( split )</span></span>
@@ -348,8 +348,8 @@ we call it explicitly:</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">NB_prot_subtype</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"deviance"</span>, <span class="st">"BIC"</span>, <span class="st">"ICL"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="breast-cancer-proteomics_files/figure-html/plotting-criteria-refined-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">selected_NB_refined</span> <span class="op">&lt;-</span> <span class="va">NB_prot_subtype</span><span class="op">$</span><span class="fu">get_best_model</span><span class="op">(</span><span class="st">"ICL"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"After refine(), ICL selects "</span>, <span class="va">selected_NB_refined</span><span class="op">$</span><span class="va">q</span>, <span class="st">" clusters."</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">selected_NB_refined</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">NB_prot_subtype</span>, <span class="st">"ICL"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"After refine(), ICL selects "</span>, <span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">selected_NB_refined</span><span class="op">)</span>, <span class="st">" clusters."</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "After refine(), ICL selects 28 clusters."</span></span></code></pre></div>
 <p>On this dataset, <code><a href="../reference/model_selection.html">refine()</a></code> moves the ICL-selected number
 of clusters, a reminder that the collection-wide local search is not
@@ -371,7 +371,7 @@ explored over a path of values (<code>sparsity = TRUE</code>). Along
 such a path, some fits may stop at the iteration cap with a warning;
 they are not shown here.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">group_selected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">0</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">selected_NB_refined</span><span class="op">$</span><span class="va">clustering</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">group_selected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">0</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">selected_NB_refined</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">NB_prot_sparse</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data_subtype</span>, blocks <span class="op">=</span> <span class="va">group_selected</span>, sparsity <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                               control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>min_ratio <span class="op">=</span> <span class="fl">0.001</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
@@ -380,8 +380,8 @@ they are not shown here.</p>
 <p>The criteria favour weak penalties, hence dense networks: the EBIC
 keeps many of the possible edges.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sparse_ebic</span> <span class="op">&lt;-</span> <span class="va">NB_prot_sparse</span><span class="op">$</span><span class="fu">get_best_model</span><span class="op">(</span><span class="st">"EBIC"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"EBIC keeps "</span>, <span class="va">sparse_ebic</span><span class="op">$</span><span class="va">n_edges</span>, <span class="st">" edges out of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html" class="external-link">choose</a></span><span class="op">(</span><span class="va">sparse_ebic</span><span class="op">$</span><span class="va">q</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"."</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">sparse_ebic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">NB_prot_sparse</span>, <span class="st">"EBIC"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"EBIC keeps "</span>, <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">sparse_ebic</span><span class="op">)</span>, <span class="st">" edges out of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html" class="external-link">choose</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">sparse_ebic</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"."</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "EBIC keeps 180 edges out of 378."</span></span></code></pre></div>
 <p>Stability selection (StARS) is better suited to reading the network.
 It refits the path on subsamples of the observations, the clustering
@@ -389,12 +389,12 @@ being held fixed, and keeps the smallest penalty whose network is stable
 enough:</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">sparse_stars</span> <span class="op">&lt;-</span> <span class="va">NB_prot_sparse</span><span class="op">$</span><span class="fu">get_best_model</span><span class="op">(</span><span class="st">"StARS"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"StARS keeps "</span>, <span class="va">sparse_stars</span><span class="op">$</span><span class="va">n_edges</span>, <span class="st">" edges."</span><span class="op">)</span></span>
+<span><span class="va">sparse_stars</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">NB_prot_sparse</span>, <span class="st">"StARS"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"StARS keeps "</span>, <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">sparse_stars</span><span class="op">)</span>, <span class="st">" edges."</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "StARS keeps 51 edges."</span></span></code></pre></div>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">sparse_stars</span><span class="op">$</span><span class="fu">plot_network</span><span class="op">(</span>node.labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">sparse_stars</span><span class="op">$</span><span class="va">q</span><span class="op">)</span>, remove.isolated <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>                          layout <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/layout_with_fr.html" class="external-link">layout_with_fr</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/latent_network.html">plot_network</a></span><span class="op">(</span><span class="va">sparse_stars</span>, node.labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">sparse_stars</span><span class="op">)</span><span class="op">)</span>, remove.isolated <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>             layout <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/layout_with_fr.html" class="external-link">layout_with_fr</a></span><span class="op">)</span></span></code></pre></div>
 <p><img src="breast-cancer-proteomics_files/figure-html/plot-network-sparse-1.png" class="r-plt" alt="" width="576"></p>
 <p>The width of an edge is proportional to the absolute partial
 correlation between the two clusters, positive in red and negative in

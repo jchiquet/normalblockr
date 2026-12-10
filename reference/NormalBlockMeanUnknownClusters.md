@@ -112,6 +112,6 @@ model <- normal_block(data, blocks = 3, model = "mean")
 #> Fitting a diagonal normal-block-mean model with 3 unknown clusters 
 #> 
 #> DONE
-model$clustering
-#>  [1] 1 2 1 2 2 2 2 2 1 1 2 2 2 2 2 1 1 2 2 1
+clustering(model)
+#>  [1] 1 1 3 3 2 3 1 1 2 2 2 3 3 1 1 2 1 3 1 3
 ```
