@@ -95,23 +95,38 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
             class = c("normal_block_cv", "data.frame"))
 }
 
-#' @title Summarize a Cross-Validated Log-Likelihood
-#' @description The selected numbers of clusters and the table of held-out
-#' log-likelihoods.
-#' @param object an object of class `normal_block_cv`, from [normal_block_cv()]
-#' @param x an object of class `summary.normal_block_cv`
+#' Methods for a Cross-Validated Log-Likelihood
+#'
+#' The usual methods for the output of [normal_block_cv()].
+#'
+#' @details
+#' - `print()`, `summary()`: the held-out log-likelihood of each number of
+#'   clusters q, and the q selected.
+#' - `plot()`: the held-out log-likelihood against q, with one standard
+#'   error on either side.
+#'
+#' @param object,x the output of [normal_block_cv()]; for
+#' `print.summary.normal_block_cv()`, the output of `summary()`.
 #' @param ... not used, only here for S3 compatibility
-#' @return `summary()`: an object of class `summary.normal_block_cv`, a list
-#' with the q selected by the one-standard-error rule (`best`), the q
-#' maximizing the held-out log-likelihood (`best_max`), the number of
-#' observations and of folds, and the `table` of held-out log-likelihoods.
-#' `print()`: `x`, invisibly.
+#' @return
+#' - `summary()`: an object of class `summary.normal_block_cv`, a list with
+#'   the q selected by the one-standard-error rule (`best`), the q maximizing
+#'   the held-out log-likelihood (`best_max`), and the `table` of held-out
+#'   log-likelihoods.
+#' - `print()`: `x`, invisibly.
+#' - `plot()`: a [ggplot2::ggplot] object.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' set.seed(1)
 #' cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
+#' cv
 #' summary(cv)
+#' plot(cv)
+#' @name cv_methods
+NULL
+
+#' @rdname cv_methods
 #' @export
 summary.normal_block_cv <- function(object, ...) {
   structure(list(best = attr(object, "best"), best_max = attr(object, "best_max"),
@@ -120,7 +135,7 @@ summary.normal_block_cv <- function(object, ...) {
             class = "summary.normal_block_cv")
 }
 
-#' @rdname summary.normal_block_cv
+#' @rdname cv_methods
 #' @export
 print.summary.normal_block_cv <- function(x, ...) {
   cat("Cross-validated log-likelihood over", x$n, "observations,", x$n_folds, "folds\n")
@@ -130,16 +145,7 @@ print.summary.normal_block_cv <- function(x, ...) {
   invisible(x)
 }
 
-#' @title Print a Cross-Validated Log-Likelihood
-#' @param x an object of class `normal_block_cv`, from [normal_block_cv()]
-#' @param ... not used, only here for S3 compatibility
-#' @return Invisibly returns `x`.
-#' @examples
-#' ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
-#' set.seed(1)
-#' cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
-#' print(cv)
+#' @rdname cv_methods
 #' @export
 print.normal_block_cv <- function(x, ...) {
   cat("Cross-validated log-likelihood,", length(unique(attr(x, "folds"))), "folds",
@@ -150,18 +156,7 @@ print.normal_block_cv <- function(x, ...) {
   invisible(x)
 }
 
-#' @title Plot a Cross-Validated Log-Likelihood
-#' @description The held-out log-likelihood against the number of clusters,
-#' with one standard error on either side.
-#' @param x an object of class `normal_block_cv`, from [normal_block_cv()]
-#' @param ... not used, only here for S3 compatibility
-#' @return a [`ggplot2::ggplot`] graph
-#' @examples
-#' ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
-#' set.seed(1)
-#' cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
-#' plot(cv)
+#' @rdname cv_methods
 #' @export
 plot.normal_block_cv <- function(x, ...) {
   d <- as.data.frame(unclass(x))

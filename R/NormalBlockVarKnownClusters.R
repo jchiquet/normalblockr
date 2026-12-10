@@ -9,8 +9,8 @@
 #' ex <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = ex$parameters$C, control = NB_control(verbose = FALSE))
-#' model$clustering
-#' @export
+#' clustering(model)
+#' @keywords internal
 NormalBlockVarKnownClusters <- R6::R6Class(
   classname = "NormalBlockVarKnownClusters",
   inherit   = NormalBlockVarBase,

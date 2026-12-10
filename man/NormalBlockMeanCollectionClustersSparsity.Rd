@@ -15,8 +15,9 @@ data <- NormalBlockData$new(ex$Y, ex$X)
 models <- normal_block(data, blocks = 2:4, sparsity = TRUE, model = "mean",
                        control = NB_control(n_sparsity_penalties = 4))
 plot(models, criterion = "BIC")
-models$get_best_model("BIC")
+best_model(models, "BIC")
 }
+\keyword{internal}
 \section{Super classes}{
 \code{\link[normalblockr:NormalBlockCollection]{NormalBlockCollection}} -> \code{\link[normalblockr:NormalBlockCollectionClustersSparsity]{NormalBlockCollectionClustersSparsity}} -> \code{NormalBlockMeanCollectionClustersSparsity}
 }

@@ -31,12 +31,13 @@ collection along a path of penalties (see \code{\link[=NB_control]{NB_control()}
 \item{control}{a list of settings, built with \code{\link[=NB_control]{NB_control()}}.}
 
 \item{model}{the model family: \code{"var"} (the default) clusters the
-variables by how they covary, and infers a network between clusters (see
-\link{NormalBlockVarBase}); \code{"mean"} clusters them by how they respond to the
-covariates, \verb{mu_i = C B' X_i} (see \link{NormalBlockMeanBase}). Every
-combination of the other arguments is available for both families, except
-a penalty together with zero-inflation for the mean-block family, whose
-zero-inflated models have a diagonal or spherical Sigma.}
+variables by how they covary, and infers a network between clusters;
+\code{"mean"} clusters them by how they respond to the covariates,
+\verb{mu_i = C B' X_i}, and infers a network between variables (see
+\link{normal_block_models}). Every combination of the other arguments is
+available for both families, except a penalty together with
+zero-inflation for the mean-block family, whose zero-inflated models have
+a diagonal or spherical Sigma.}
 }
 \value{
 an R6 object: a model or a collection of models, not optimized yet.

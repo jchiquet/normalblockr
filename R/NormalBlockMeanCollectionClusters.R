@@ -13,8 +13,8 @@
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' models <- normal_block(data, blocks = 2:5, model = "mean")
 #' plot(models, criteria = c("BIC", "ICL"))
-#' models$get_best_model()
-#' @export
+#' best_model(models)
+#' @keywords internal
 NormalBlockMeanCollectionClusters <- R6::R6Class(
   classname = "NormalBlockMeanCollectionClusters",
   inherit   = NormalBlockCollectionClusters,

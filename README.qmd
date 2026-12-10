@@ -72,6 +72,7 @@ We illustrate the known-/unknown-clusters and sparse variants on `brca_rppa`[^3]
 
 ```{r load}
 library(normalblockr)
+set.seed(1)
 data(brca_rppa)
 Y    <- as.matrix(brca_rppa$expr)
 X    <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
@@ -94,12 +95,12 @@ m_known
 Leave the clustering for the model to infer, over a range of candidate cluster counts explored as a collection (each model initialized by `kmeans`, then the whole collection polished by `refine()`), then select by ICL.
 
 ```{r unknown}
-m_unknown <- normal_block(data, blocks = 2:20)
+m_unknown <- normal_block(data, blocks = 2:30)
 plot(m_unknown)
 ```
 
 ```{r unknown-best}
-m_unknown$get_best_model("EBIC")
+best_model(m_unknown, "ICL")
 ```
 
 ### Sparse network
@@ -108,8 +109,8 @@ Treating a clustering as fixed (known, or selected above), explore a path of gra
 
 ```{r sparse}
 m_sparse <- normal_block(data, blocks = group, sparsity = TRUE)
-sp_best  <- m_sparse$get_best_model("BIC")
-sp_best$plot_network()
+sp_best  <- best_model(m_sparse, "BIC")
+plot_network(sp_best)
 ```
 
 ### Zero-inflated data
@@ -124,7 +125,7 @@ X_zi    <- model.matrix(~ 1 + temperature_med, data = onema$covariates)
 Y_zi    <- log(1 + onema$biomass)
 data_zi <- NormalBlockData$new(Y_zi, X_zi)
 m_zi    <- normal_block(data_zi, blocks = 2:8, zero_inflation = TRUE)
-m_zi$get_best_model("ICL")
+best_model(m_zi, "ICL")
 ```
 
 ## Learning more

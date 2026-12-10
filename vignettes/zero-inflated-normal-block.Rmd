@@ -125,20 +125,20 @@ plot(out, criteria = c("BIC", "EBIC", "deviance"))
 
 ## Refining the collection
 
-Each model in the collection above is initialized independently (a heuristic clustering on the zero-inflation-aware residuals, see `?NB_control`'s `clustering_init`), which can occasionally settle into a milder local optimum than a neighboring number of clusters' solution would. `refine()` tries a short split/merge trial from each model's already-fitted neighbors and keeps it only if it strictly improves. See `?NormalBlockVarCollectionClusters` for the full rationale. `normal_block()` runs it by default; since we turned it off above, we call it explicitly:
+Each model in the collection above is initialized independently (a heuristic clustering on the zero-inflation-aware residuals, see `?NB_control`'s `clustering_init`), which can occasionally settle into a milder local optimum than a neighboring number of clusters' solution would. `refine()` tries a short split/merge trial from each model's already-fitted neighbors and keeps it only if it strictly improves. See `?refine` for the full rationale. `normal_block()` runs it by default; since we turned it off above, we call it explicitly:
 
 ```{r, refine-zi}
-out$refine()
+refine(out)
 plot(out, criteria = c("BIC", "EBIC", "deviance"))
 ```
 
 ## Selecting a model and inspecting the clustering
 
-As with non-zero-inflated collections, a specific model is retrieved with `get_model()` (by number of clusters) or `get_best_model()` (by criterion):
+As with non-zero-inflated collections, a specific model is retrieved with `pick_model()` (by number of clusters) or `best_model()` (by criterion):
 
 ```{r, select-zi}
-myModel <- out$get_best_model("EBIC")
-myModel$q
+myModel <- best_model(out, "EBIC")
+n_clusters(myModel)
 ```
 
 `elements_per_cluster` lists, for each inferred block, the species it groups together:
@@ -174,22 +174,22 @@ sort(round(kappa_hat, 2))[1:5]                    # almost always present in som
 Once a model is chosen, its network between clusters can be sparsified as in the non-zero-inflated case [see @tous2026]. Treating the selected clustering as known, `sparsity = TRUE` explores a path of $\ell_1$ penalties on the network:
 
 ```{r, sparsify-zi, warning = FALSE}
-C_selected <- model.matrix(~ 0 + factor(myModel$clustering))
+C_selected <- model.matrix(~ 0 + factor(clustering(myModel)))
 out_sp <- normal_block(data, blocks = C_selected, sparsity = TRUE, zero_inflation = TRUE,
                        control = NB_control(verbose = FALSE))
 plot(out_sp, criteria = c("BIC", "EBIC", "deviance"))
 ```
 
-With only `r choose(myModel$q, 2)` possible edges, each edge costs little in BIC and EBIC, which pick one of the weakest penalties, at the end of the path. Stability selection (StARS) is more informative here: it refits the path on subsamples of the stations, the clustering being held fixed, and keeps the smallest penalty whose network is stable enough.
+With only `r choose(n_clusters(myModel), 2)` possible edges, each edge costs little in BIC and EBIC, which pick one of the weakest penalties, at the end of the path. Stability selection (StARS) is more informative here: it refits the path on subsamples of the stations, the clustering being held fixed, and keeps the smallest penalty whose network is stable enough.
 
 ```{r, stars-zi, warning = FALSE}
 set.seed(1)
-sparse_zi <- out_sp$get_best_model("StARS")
-paste0("StARS keeps ", sparse_zi$n_edges, " edges out of ", choose(myModel$q, 2), ".")
+sparse_zi <- best_model(out_sp, "StARS")
+paste0("StARS keeps ", n_edges(sparse_zi), " edges out of ", choose(n_clusters(myModel), 2), ".")
 ```
 
 ```{r, network-zi, fig.width=5, fig.height=5}
-sparse_zi$plot_network(node.labels = seq_len(sparse_zi$q), layout = igraph::layout_with_fr)
+plot_network(sparse_zi, node.labels = seq_len(n_clusters(sparse_zi)), layout = igraph::layout_with_fr)
 ```
 
 # References

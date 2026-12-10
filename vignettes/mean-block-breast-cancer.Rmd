@@ -94,8 +94,8 @@ plot(NB_means, criteria = c("deviance", "ICL"))
 ```
 
 ```{r, collection-selection}
-selected <- NB_means$get_best_model("ICL")
-paste0("ICL selects ", selected$q, " clusters.")
+selected <- best_model(NB_means, "ICL")
+paste0("ICL selects ", n_clusters(selected), " clusters.")
 ```
 
 The model groups 163 proteins into a few dozen clusters, i.e. only a handful of proteins per cluster. It is saying that subtype signatures are largely protein-specific here, with limited sharing, a substantive finding about this dataset, not a failure of the fit. The criteria do turn: they reach an interior minimum and rise again afterwards, which is what makes the selection meaningful.
@@ -105,7 +105,7 @@ The model groups 163 proteins into a few dozen clusters, i.e. only a handful of 
 ## Reading the clusters
 
 ```{r, clusters}
-table(selected$clustering)
+table(clustering(selected))
 ```
 
 Each cluster's profile across the five subtypes is a column of `coef()`. A heatmap of these profiles, clusters ordered by a hierarchical clustering of their profiles, is the most direct summary of what the model found. The profiles differ above all by their overall level, since a cluster shares its whole profile, level included; centred on their mean, they show the contrasts between subtypes.
@@ -139,13 +139,13 @@ The default is deliberate. A full $\Sigma$ costs $p(p+1)/2 \approx 13{,}000$ par
 ```{r, covariance-shapes}
 shapes <- c("diagonal", "spherical", "full")
 fits   <- lapply(shapes, function(s)
-  normal_block(nb_data, blocks = selected$q, model = "mean",
+  normal_block(nb_data, blocks = n_clusters(selected), model = "mean",
                control = NB_control(verbose = FALSE, noise_covariance = s)))
 data.frame(
   covariance = shapes,
-  nb_param   = sapply(fits, `[[`, "nb_param"),
-  loglik     = round(sapply(fits, `[[`, "loglik"), 1),
-  BIC        = round(sapply(fits, `[[`, "BIC"), 1)
+  nb_param   = sapply(fits, function(fit) attr(logLik(fit), "df")),
+  loglik     = round(sapply(fits, logLik), 1),
+  BIC        = round(sapply(fits, BIC), 1)
 )
 ```
 
@@ -156,17 +156,17 @@ BIC agrees with the default here. That is not a reason to forget the full $\Sigm
 If the residual associations *are* the object of interest, the full $\Sigma$ is required. Asking for `sparsity > 0` selects it automatically, since a penalty on a diagonal precision matrix would have nothing to act on. A dense $163 \times 163$ precision matrix is unreadable though, and poorly determined from 346 observations. Keeping the selected clustering fixed, a graphical-lasso penalty on $\Sigma^{-1}$ addresses both at once, turning it into a network of *conditional* associations between proteins, given the subtype and the cluster structure.
 
 ```{r, sparse-fit}
-C_selected <- model.matrix(~ 0 + factor(selected$clustering))
+C_selected <- model.matrix(~ 0 + factor(clustering(selected)))
 NB_sparse  <- normal_block(nb_data, blocks = C_selected, sparsity = 0.4,
                            model = "mean", control = NB_control(verbose = FALSE))
-NB_sparse$model_par$Omega |> dim()
-paste0(NB_sparse$n_edges, " edges out of ", choose(ncol(Y), 2), " possible ones.")
+latent_network(NB_sparse) |> dim()
+paste0(n_edges(NB_sparse), " edges out of ", choose(ncol(Y), 2), " possible ones.")
 ```
 
 The network relates the proteins themselves; drawn without its isolated proteins, it reads as a few small modules:
 
 ```{r, sparse-network, fig.width=7, fig.height=6}
-NB_sparse$plot_network(remove.isolated = TRUE, layout = igraph::layout_with_fr)
+plot_network(NB_sparse, remove.isolated = TRUE, layout = igraph::layout_with_fr)
 ```
 
 Passing `sparsity = TRUE` instead of a single value explores a whole path of penalties and returns a collection, selected by BIC or EBIC as usual. Be aware that each penalty triggers a graphical lasso on a $p \times p$ matrix at *every* EM iteration: on this dataset a full path costs a couple of orders of magnitude more than the single fit above, which is why a fixed penalty is used here.

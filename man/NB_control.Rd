@@ -79,7 +79,7 @@ between variables are of interest.}
 families): whether \code{optimize()} automatically calls \code{refine()} afterwards.
 Default \code{TRUE}: the split and merge search repairs the poor local optima
 that independent fits can leave, at a few times the cost of the
-collection. With \code{FALSE}, \code{collection$refine()} can be called later.}
+collection. With \code{FALSE}, \code{\link[=refine]{refine()}} can be called later on the collection.}
 
 \item{acceleration}{whether the (V)EM is accelerated by SQUAREM
 (Varadhan & Roland, 2008), an extrapolation built on two successive (V)EM

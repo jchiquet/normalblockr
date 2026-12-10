@@ -4,34 +4,64 @@
 ##
 ## ===================================================================================
 
-#' @title Check if an Object is a Normal-Block Model
-#' @description Checks if a model is of class [NormalBlockBase()], i.e. any
-#' normal-block model (variance-block or mean-block family).
-#' @param object An R object.
-#' @return A boolean telling whether object inherits from the NormalBlockBase class.
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' isNB(model)
-#' @export
-isNB <- function(object) {inherits(object, "NormalBlockBase")}
-
-#' @title Extract Model Coefficients
-#' @description Extract the regression coefficients B of a normal-block model.
-#' For the variance-block models, one column per variable, on the original
-#' scale of Y even when the variables were rescaled for the fit. For the
-#' mean-block models, one column per cluster, on the scale of the fit (the
-#' original one by default), since a profile is shared by variables of
-#' different scales.
-#' @param object An object of class NormalBlockBase.
+#' Methods for a Normal-Block Model
+#'
+#' The usual methods of \pkg{stats} and base R for a model fitted by
+#' [normal_block()], of either family (see [normal_block_models]).
+#'
+#' @details
+#' - `coef()`: the regression coefficients B, one column per variable for the
+#'   variance-block models (on the original scale of Y), one column per
+#'   cluster for the mean-block models.
+#' - `sigma()`: the covariance `Omega^-1`, between the latent block signals
+#'   for the variance-block models (on the scale of the fit), between the
+#'   variables for the mean-block models.
+#' - `fitted()`: the fitted values on the original scale of Y, `X B + E[W] C'`
+#'   for the variance-block models, `X B C'` for the mean-block models; the
+#'   observed zeros of zero-inflated models are set to 0. `residuals()`
+#'   returns `Y - fitted(object)`.
+#' - `predict()`: the mean of Y for new covariates, without the latent block
+#'   signals of the variance-block models.
+#' - `logLik()`: the (variational) log-likelihood, on the scale of the fit;
+#'   [heldout_loglik()] gives it on the original scale of Y.
+#' - `BIC()`: the (variational) BIC, whose penalty charges each group of
+#'   parameters the log of the number of observations informing it, unlike
+#'   [stats::BIC()] computed from `logLik()`.
+#' - `print()`, `summary()`: the model, its criteria, the cluster sizes and
+#'   the density of the network.
+#' - `plot()`: the objective along the iterations of the algorithm.
+#'
+#' @param object,x a model fitted by [normal_block()]; for
+#' `print.summary.NormalBlockBase()`, the output of `summary()`.
+#' @param new_X a matrix of covariates for new observations, with the columns
+#' of the design matrix X.
 #' @param ... not used, only here for S3 compatibility
-#' @return A d x p (variance-block) or d x q (mean-block) matrix.
+#' @return
+#' - `coef()`: a d x p (variance-block) or d x q (mean-block) matrix.
+#' - `sigma()`: a q x q (variance-block) or p x p (mean-block) matrix.
+#' - `fitted()`, `residuals()`, `predict()`: a matrix with p columns.
+#' - `logLik()`: an object of class `"logLik"`.
+#' - `BIC()`: a number.
+#' - `summary()`: an object of class `summary.NormalBlockBase`.
+#' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
+#' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
+#' data <- NormalBlockData$new(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
+#' model
+#' summary(model)
 #' coef(model)[, 1:5]
+#' sigma(model)
+#' head(fitted(model)[, 1:5])
+#' head(residuals(model)[, 1:5])
+#' predict(model, ex$X[1:3, , drop = FALSE])[, 1:5]
+#' logLik(model)
+#' BIC(model)
+#' plot(model)
+#' @name model_methods
+NULL
+
+#' @rdname model_methods
 #' @export
 coef.NormalBlockBase <- function(object, ...){
   stopifnot(isNB(object))
@@ -45,22 +75,8 @@ coef.NormalBlockBase <- function(object, ...){
   with_dimnames(B, colnames(object$data$X), cols)
 }
 
-#' @title Extract the Covariance Matrix
-#' @description Extract the covariance matrix `Omega^-1`. For the
-#' variance-block models, the q x q covariance of the latent block signals,
-#' on the scale of the fit (it has no original-scale counterpart when the
-#' variables of a block were rescaled by different factors). For the
-#' mean-block models, the p x p residual covariance between variables, on
-#' the original scale of Y.
-#' @param object An object of class NormalBlockBase.
-#' @param ... not used, only here for S3 compatibility
-#' @return The covariance matrix, of size q x q or p x p depending on the model.
+#' @rdname model_methods
 #' @importFrom stats sigma
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' sigma(model)
 #' @export
 sigma.NormalBlockBase <- function(object, ...){
   stopifnot(isNB(object))
@@ -69,31 +85,14 @@ sigma.NormalBlockBase <- function(object, ...){
   with_dimnames(S, network_nodes_names(object), network_nodes_names(object))
 }
 
-#' @title Extract Fitted Values and Residuals
-#' @description Extract the fitted values of a normal-block model, on the
-#' original scale of Y. For the variance-block models, they include the
-#' posterior mean of the latent block signals, `X B + E[W] C'`; for the
-#' mean-block models, they are `X B C'` (with the posterior cluster
-#' probabilities when the clustering is unknown). Zero-inflated models set
-#' the observed zeros to 0.
-#' @param object An object of class NormalBlockBase.
-#' @param ... not used, only here for S3 compatibility
-#' @return An n x p matrix of fitted values, or of residuals.
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' head(fitted(model)[, 1:5])
-#' head(residuals(model)[, 1:5])
+#' @rdname model_methods
 #' @export
 fitted.NormalBlockBase <- function(object, ...){
   stopifnot(isNB(object))
   with_dimnames(object$fitted, rownames(object$data$Y), colnames(object$data$Y))
 }
 
-#' @rdname fitted.NormalBlockBase
-#' @description `residuals()` returns `Y - fitted(object)`, on the original
-#' scale of Y.
+#' @rdname model_methods
 #' @importFrom stats residuals
 #' @export
 residuals.NormalBlockBase <- function(object, ...){
@@ -102,107 +101,39 @@ residuals.NormalBlockBase <- function(object, ...){
                 rownames(object$data$Y), colnames(object$data$Y))
 }
 
-
-#' @title Predict Method for Normal-Block Models
-#' @description Predicts the mean of the observations Y for new covariates X,
-#' on the original scale of Y: `B' X` for the variance-block models (the
-#' latent block signals, centered, average out; unlike [fitted()], which adds
-#' their posterior mean for the training observations), `C B' X` for the
-#' mean-block models. For zero-inflated models, the mean of the Gaussian
-#' component.
-#' @param object An object of class NormalBlockBase.
-#' @param new_X New set of covariates.
-#' @param ... not used, only here for S3 compatibility
-#' @return A n*p prediction matrix for new observations
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' predict(model, ex_data$X[1:3, , drop = FALSE])[, 1:5]
+#' @rdname model_methods
 #' @export
 predict.NormalBlockBase <- function(object, new_X, ...){
   stopifnot(isNB(object))
   with_dimnames(object$predict(new_X), rownames(new_X), colnames(object$data$Y))
 }
 
-#' @title Extract Log-Likelihood of a Normal-Block Model
-#' @description Returns the (variational) log-likelihood of a fitted
-#' normal-block model as a `"logLik"` object, compatible with [stats::AIC()]
-#' and [stats::BIC()].
-#' @param object An object of class NormalBlockBase.
-#' @param ... not used, only here for S3 compatibility
-#' @return An object of class `"logLik"`. The numeric value is the
-#' log-likelihood or its variational lower bound (ELBO), on the scale of the
-#' data the model was fitted on (rescaled or not, see [NormalBlockData]); use
-#' the `heldout_loglik()` method for a log-likelihood on Y's original scale.
-#' Attributes `df` and `nobs` hold the number of parameters and observations.
+#' @rdname model_methods
 #' @importFrom stats logLik
 #' @export
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' logLik(model)
 logLik.NormalBlockBase <- function(object, ...) {
   stopifnot(isNB(object))
   structure(object$loglik, class = "logLik", df = object$nb_param, nobs = object$n)
 }
 
-#' @title Bayesian Information Criterion for a Normal-Block Model
-#' @description Extracts the (variational) BIC of a fitted normal-block
-#' model, computed as `deviance + penalty` (lower is better). The penalty
-#' charges each group of parameters the log of the number of observations
-#' informing it (see the `penalty_terms` field of [NormalBlockBase]), so it
-#' differs from `stats::BIC()`'s default `log(nobs) * df` computed from
-#' [logLik()].
-#' @param object An object of class NormalBlockBase.
-#' @param ... not used, only here for S3 compatibility
-#' @return A scalar: the (variational) BIC.
+#' @rdname model_methods
 #' @importFrom stats BIC
 #' @export
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' BIC(model)
 BIC.NormalBlockBase <- function(object, ...) {
   stopifnot(isNB(object))
   object$BIC
 }
 
-#' @title Print a Normal-Block Model
-#' @description Print a short summary of a fitted normal-block model: model
-#' type, goodness-of-fit criteria, and the functions to explore it further.
-#' @param x An object of class NormalBlockBase.
-#' @param ... not used, only here for S3 compatibility
-#' @return Invisibly returns `x`.
+#' @rdname model_methods
 #' @export
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' print(model)
 print.NormalBlockBase <- function(x, ...) {
   stopifnot(isNB(x))
   x$print()
   invisible(x)
 }
 
-#' @title Summarize a Normal-Block Model
-#' @description Summarizes a fitted normal-block model: model type,
-#' goodness-of-fit criteria, cluster sizes, and the density of the inferred
-#' network between blocks.
-#' @param object An object of class NormalBlockBase.
-#' @param ... not used, only here for S3 compatibility
-#' @return An object of class `summary.NormalBlockBase` (a list with the
-#' model's `who_am_I`, `criteria`, `cluster_sizes` and network `density`),
-#' printed with a dedicated [print.summary.NormalBlockBase()] method.
+#' @rdname model_methods
 #' @export
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' summary(model)
 summary.NormalBlockBase <- function(object, ...) {
   stopifnot(isNB(object))
   ## the network lives on Omega: q x q (variance-block) or p x p (mean-block)
@@ -218,16 +149,7 @@ summary.NormalBlockBase <- function(object, ...) {
   res
 }
 
-#' @title Print a Normal-Block Model Summary
-#' @description Print method for objects returned by [summary.NormalBlockBase()].
-#' @param x An object of class `summary.NormalBlockBase`.
-#' @param ... not used, only here for S3 compatibility
-#' @return Invisibly returns `x`.
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' print(summary(model))
+#' @rdname model_methods
 #' @export
 print.summary.NormalBlockBase <- function(x, ...) {
   cat(paste0("A ", x$who_am_I, ".\n"))
@@ -240,20 +162,8 @@ print.summary.NormalBlockBase <- function(x, ...) {
   invisible(x)
 }
 
-#' @title Plot a Normal-Block Model
-#' @description Plots the evolution of the objective (log-likelihood or
-#' ELBO) across the (V)EM iterations of the last call to `optimize()`, see
-#' `$plot_loglik()`.
-#' @param x An object of class NormalBlockBase.
-#' @param ... not used, only here for S3 compatibility
-#' @return Invisibly returns the [ggplot2::ggplot] object; called for its
-#' side effect of plotting.
+#' @rdname model_methods
 #' @export
-#' @examples
-#' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' plot(model)
 plot.NormalBlockBase <- function(x, ...) {
   stopifnot(isNB(x))
   p <- x$plot()

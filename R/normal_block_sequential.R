@@ -92,17 +92,40 @@ fitted_mean_stage <- function(fit, data, zero_inflation, pick) {
   pick(fit)
 }
 
-#' @title Print a Sequential Mean-then-Variance Fit
-#' @description Reports both stages and, when \pkg{aricode} is available, how
-#' related the two partitions are.
-#' @param x an object of class `normal_block_sequential`
+#' Methods for a Sequential Mean-then-Variance Fit
+#'
+#' The usual methods for a fit of [normal_block_sequential()]. Each stage,
+#' extracted by [stage()], is a model ([normal_block_models]).
+#'
+#' @details
+#' - `fitted()`: the sum of the fitted values of the two stages.
+#'   `residuals()` returns `Y - fitted(object)`; those of the first stage
+#'   alone are `residuals(stage(object, "mean"))`.
+#' - `print()`, `summary()`: both stages and, when \pkg{aricode} is
+#'   available, the adjusted Rand index between their partitions.
+#' - `plot()`: the number of variables in each pair of a mean-block cluster
+#'   and a variance-block cluster.
+#'
+#' @param object,x a fit of [normal_block_sequential()]; for
+#' `print.summary.normal_block_sequential()`, the output of `summary()`.
 #' @param ... not used, only here for S3 compatibility
-#' @return Invisibly returns `x`.
+#' @return
+#' - `fitted()`, `residuals()`: an n x p matrix.
+#' - `summary()`: an object of class `summary.normal_block_sequential`.
+#' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
 #' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
-#' print(fit)
+#' fit
+#' summary(fit)
+#' head(fitted(fit)[, 1:5])
+#' head(residuals(fit)[, 1:5])
+#' plot(fit)
+#' @name sequential_methods
+NULL
+
+#' @rdname sequential_methods
 #' @export
 print.normal_block_sequential <- function(x, ...) {
   cat("A sequential mean-then-variance normal-block fit\n")
@@ -126,47 +149,19 @@ partition_ari <- function(x) {
   aricode::ARI(x$mean$clustering, x$var$clustering)
 }
 
-#' @title Fitted Values and Residuals of a Sequential Fit
-#' @description The fitted values of a sequential fit add those of the two
-#' stages: the mean-block fit, and the variance-block fit of its residuals.
-#' The residuals are what remains, `Y - fitted(object)`. Both are on the
-#' original scale of Y. The residuals of the first stage alone are those of
-#' its model, `residuals(stage(object, "mean"))`.
-#' @param object an object of class `normal_block_sequential`
-#' @param ... not used, only here for S3 compatibility
-#' @return an n x p matrix.
-#' @examples
-#' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
-#' fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
-#' head(fitted(fit)[, 1:5])
-#' head(residuals(fit)[, 1:5])
+#' @rdname sequential_methods
 #' @export
 fitted.normal_block_sequential <- function(object, ...) {
   fitted(object$mean) + fitted(object$var)
 }
 
-#' @rdname fitted.normal_block_sequential
+#' @rdname sequential_methods
 #' @export
 residuals.normal_block_sequential <- function(object, ...) {
   object$residuals - fitted(object$var)
 }
 
-#' @title Summarize a Sequential Fit
-#' @description The summaries of the two stages ([summary.NormalBlockBase()])
-#' and, when \pkg{aricode} is available, the adjusted Rand index between
-#' their partitions.
-#' @param object an object of class `normal_block_sequential`
-#' @param x an object of class `summary.normal_block_sequential`
-#' @param ... not used, only here for S3 compatibility
-#' @return `summary()`: an object of class `summary.normal_block_sequential`,
-#' a list with the summaries of the `mean` and `var` stages and their `ARI`.
-#' `print()`: `x`, invisibly.
-#' @examples
-#' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
-#' fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
-#' summary(fit)
+#' @rdname sequential_methods
 #' @export
 summary.normal_block_sequential <- function(object, ...) {
   structure(list(mean = summary(object$mean), var = summary(object$var),
@@ -174,7 +169,7 @@ summary.normal_block_sequential <- function(object, ...) {
             class = "summary.normal_block_sequential")
 }
 
-#' @rdname summary.normal_block_sequential
+#' @rdname sequential_methods
 #' @export
 print.summary.normal_block_sequential <- function(x, ...) {
   cat("Mean-block stage\n")
@@ -186,19 +181,7 @@ print.summary.normal_block_sequential <- function(x, ...) {
   invisible(x)
 }
 
-#' @title Plot a Sequential Fit
-#' @description Crosses the partitions of the two stages: the number of
-#' variables in each pair of a mean-block cluster and a variance-block
-#' cluster. Unrelated partitions spread each row over all the columns.
-#' @param x an object of class `normal_block_sequential`
-#' @param ... not used, only here for S3 compatibility
-#' @return Invisibly returns the [ggplot2::ggplot] object; called for its
-#' side effect of plotting.
-#' @examples
-#' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
-#' fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
-#' plot(fit)
+#' @rdname sequential_methods
 #' @export
 plot.normal_block_sequential <- function(x, ...) {
   tab <- as.data.frame(table(mean = factor(x$mean$clustering, seq_len(x$mean$q)),

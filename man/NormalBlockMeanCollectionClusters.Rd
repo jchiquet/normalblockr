@@ -14,8 +14,9 @@ ex <- generate_normal_block_mean_data(n = 50, p = 20, d = 1, q = 3)
 data <- NormalBlockData$new(ex$Y, ex$X)
 models <- normal_block(data, blocks = 2:5, model = "mean")
 plot(models, criteria = c("BIC", "ICL"))
-models$get_best_model()
+best_model(models)
 }
+\keyword{internal}
 \section{Super classes}{
 \code{\link[normalblockr:NormalBlockCollection]{NormalBlockCollection}} -> \code{\link[normalblockr:NormalBlockCollectionClusters]{NormalBlockCollectionClusters}} -> \code{NormalBlockMeanCollectionClusters}
 }

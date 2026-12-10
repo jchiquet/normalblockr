@@ -16,21 +16,23 @@
 #' @param zero_inflation whether to model an excess of exact zeros in Y.
 #' @param control a list of settings, built with [NB_control()].
 #' @param model the model family: `"var"` (the default) clusters the
-#' variables by how they covary, and infers a network between clusters (see
-#' [NormalBlockVarBase]); `"mean"` clusters them by how they respond to the
-#' covariates, `mu_i = C B' X_i` (see [NormalBlockMeanBase]). Every
-#' combination of the other arguments is available for both families, except
-#' a penalty together with zero-inflation for the mean-block family, whose
-#' zero-inflated models have a diagonal or spherical Sigma.
-#' @return a fitted model (an R6 object, see the classes listed in the
-#' reference index), or a collection of fitted models.
+#' variables by how they covary, and infers a network between clusters;
+#' `"mean"` clusters them by how they respond to the covariates,
+#' `mu_i = C B' X_i`, and infers a network between variables (see
+#' [normal_block_models]). Every combination of the other arguments is
+#' available for both families, except a penalty together with
+#' zero-inflation for the mean-block family, whose zero-inflated models have
+#' a diagonal or spherical Sigma.
+#' @return a fitted model ([normal_block_models]) or a collection of fitted
+#' models ([normal_block_collections]): R6 objects, explored with the
+#' functions listed in these pages.
 #' @examples
 #' ## Variance-block models over a range of q
 #' ex_data <- generate_normal_block_var_data(n = 100, p = 30, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
 #' my_normal_block <- normal_block(data, blocks = 1:5)
 #' plot(my_normal_block)
-#' best <- my_normal_block$get_best_model("ICL")
+#' best <- best_model(my_normal_block, "ICL")
 #' plot(ex_data$Y, fitted(best)); abline(0, 1)
 #' ## the same with zero-inflation
 #' ex_data_zi <- generate_normal_block_var_data(n = 50, p = 30, d = 1, q = 3,
@@ -138,7 +140,7 @@ normal_block <- function(data,
 #' families): whether `optimize()` automatically calls `refine()` afterwards.
 #' Default `TRUE`: the split and merge search repairs the poor local optima
 #' that independent fits can leave, at a few times the cost of the
-#' collection. With `FALSE`, `collection$refine()` can be called later.
+#' collection. With `FALSE`, [refine()] can be called later on the collection.
 #' @param acceleration whether the (V)EM is accelerated by SQUAREM
 #' (Varadhan & Roland, 2008), an extrapolation built on two successive (V)EM
 #' steps and accepted only if it does not lower the objective. Default `NULL`:
