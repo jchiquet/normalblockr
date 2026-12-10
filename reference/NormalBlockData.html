@@ -39,7 +39,7 @@ normal-block model."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Data Container for Normal-Block Models</h1>
-      <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/v1.0.0/R/NormalBlockData.R" class="external-link"><code>R/NormalBlockData.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/master/R/NormalBlockData.R" class="external-link"><code>R/NormalBlockData.R</code></a></small>
       <div class="d-none name"><code>NormalBlockData.Rd</code></div>
     </div>
 
@@ -181,10 +181,13 @@ for the family default (see <code>for_family()</code>)</p></dd>
 </div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>Y</code></dt>
-<dd><p>the matrix of responses (called Y in the model).</p></dd>
+<dd><p>the matrix of responses (called Y in the model), or a data
+frame of numeric columns. Missing values are not handled: remove or
+impute them first.</p></dd>
 
       <dt><code>X</code></dt>
-<dd><p>design matrix (called X in the model).</p></dd>
+<dd><p>design matrix (called X in the model), or a data frame of
+numeric columns.</p></dd>
 
       <dt><code>X0</code></dt>
 <dd><p>zero-inflation design matrix, if applicable.</p></dd>

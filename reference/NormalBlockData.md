@@ -148,11 +148,14 @@ Create a new `NormalBlockData` object.
 
 - `Y`:
 
-  the matrix of responses (called Y in the model).
+  the matrix of responses (called Y in the model), or a data frame of
+  numeric columns. Missing values are not handled: remove or impute them
+  first.
 
 - `X`:
 
-  design matrix (called X in the model).
+  design matrix (called X in the model), or a data frame of numeric
+  columns.
 
 - `X0`:
 

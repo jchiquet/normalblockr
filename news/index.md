@@ -1,5 +1,25 @@
 # Changelog
 
+## normalblockr (development version)
+
+### Checks of the arguments
+
+- The exported functions check their arguments before fitting, and stop
+  with a message that names the argument, what was expected and what was
+  received:
+  [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
+  (`data`, `blocks`, `sparsity`, `zero_inflation`, `control`), every
+  argument of
+  [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md),
+  [`normal_block_cv()`](https://jchiquet.github.io/normalblockr/reference/normal_block_cv.md),
+  [`normal_block_sequential()`](https://jchiquet.github.io/normalblockr/reference/normal_block_sequential.md),
+  the data generators, and the `refine()`, `get_best_model()` and
+  `stability_selection()` methods of collections. A number of clusters
+  must be a whole number between 1 and p, and a known clustering a p x q
+  indicator matrix.
+- `NormalBlockData$new()` refuses missing and infinite values, which the
+  models do not handle, and accepts data frames of numeric columns.
+
 ## normalblockr 1.0.0
 
 CRAN release: 2026-11-23
