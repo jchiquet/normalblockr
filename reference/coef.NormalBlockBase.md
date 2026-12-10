@@ -35,5 +35,5 @@ ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 data <- NormalBlockData$new(ex_data$Y, ex_data$X)
 model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 coef(model)[, 1:5]
-#> [1] -0.006372421  1.151054089  0.117281271  1.252053215  1.084841873
+#> [1] 0.1399344 0.4655460 0.4324745 0.8243478 0.1846977
 ```

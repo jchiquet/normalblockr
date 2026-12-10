@@ -12,7 +12,9 @@ each sample’s PAM50 molecular subtype. See the `normal-block` vignette
 for a general introduction to the package on simulated data; this one
 focuses on a single real dataset, illustrated first with a known
 clustering of the proteins, then with the clustering left for the model
-to infer, and finally with the post-hoc `refine()` step.[^1]
+to infer, and finally with the post-hoc
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+step.[^1]
 
 #### Requirements
 
@@ -48,12 +50,14 @@ cluster share the *same* latent factor: their covariance is driven
 entirely by $`\mathrm{Var}(W_k) = (\Omega^{-1})_{kk}`$, a single value
 for the whole cluster, rather than by a separate pairwise term for every
 pair of proteins. $`\Omega`$, the latent factors’ precision matrix, is
-what `plot_network()` displays: the inferred association network
-*between clusters*, not between individual proteins. In its plain
-(non-regularized) form, that network is dense and not very informative
-to look at directly – we only visualize it at the end of this vignette,
-after regularizing it with a graphical lasso penalty. See Tous and
-Chiquet (2026) for the model itself and for the full estimation details.
+what
+[`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
+displays: the inferred association network *between clusters*, not
+between individual proteins. In its plain (non-regularized) form, that
+network is dense and not very informative to look at directly – we only
+visualize it at the end of this vignette, after regularizing it with a
+graphical lasso penalty. See Tous and Chiquet (2026) for the model
+itself and for the full estimation details.
 
 ## The data
 
@@ -131,11 +135,10 @@ print(NB_prot_group)
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL   EBIC niter
 #>       999 6      15        0 -70387.84 140775.7 146616.3 146616.3 146670    14
 #> ===========================================================================
-#> * Useful fields
-#>     $model_par, $posterior_par / $var_par, $clustering 
-#>     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-#> * Useful S3 methods
-#>     print(), summary(), plot(), coef(), sigma(), fitted(), predict()
+#> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+#>     n_edges(), criteria(), latent_network(), plot_network()
+#> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+#>     predict(), logLik(), BIC(), nobs()
 ```
 
 A known clustering should be checked against one property of the model:
@@ -143,8 +146,9 @@ within a block, two variables are noisy copies of the same latent
 signal, so their correlation is necessarily positive. A block gathering
 anticorrelated proteins is misspecified, and would be better described
 as two blocks linked by a negative association.
-`within_block_correlations()` compares, block by block, the empirical
-correlations of the residuals with the ones the fitted model implies:
+[`within_block_correlations()`](https://jchiquet.github.io/normalblockr/reference/within_block_correlations.md)
+compares, block by block, the empirical correlations of the residuals
+with the ones the fitted model implies:
 
 ``` r
 
@@ -167,8 +171,11 @@ When the clustering is left unknown,
 accepts a range of candidate cluster counts and returns a collection of
 models, one per $`q`$, fitted independently, each cold-started from a
 clustering heuristic on the residuals (`kmeans` by default), then
-polished by `refine()` (see below). We turn `refine()` off here, to show
-what it changes in the next section.[^2]
+polished by
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+(see below). We turn
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+off here, to show what it changes in the next section.[^2]
 
 ``` r
 
@@ -199,13 +206,15 @@ paste0("ICL selects ", selected_NB$q, " clusters.")
 Every model in the collection above was fitted independently,
 cold-started from its own clustering heuristic: on real data, it can
 settle into a milder local optimum than an incremental, neighbor-seeded
-search would. `refine()` tries, for every $`q`$ beyond the collection’s
-extremes, a short split-and-reoptimize trial seeded from its
-already-fitted $`q-1`$ neighbor and/or a short merge-and-reoptimize
-trial seeded from its $`q+1`$ neighbor, keeping a candidate only if it
-strictly improves the deviance. It runs unconditionally over the whole
-range and discards whatever doesn’t help, so it can only improve (or
-leave unchanged) each model it touches.
+search would.
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+tries, for every $`q`$ beyond the collection’s extremes, a short
+split-and-reoptimize trial seeded from its already-fitted $`q-1`$
+neighbor and/or a short merge-and-reoptimize trial seeded from its
+$`q+1`$ neighbor, keeping a candidate only if it strictly improves the
+deviance. It runs unconditionally over the whole range and discards
+whatever doesn’t help, so it can only improve (or leave unchanged) each
+model it touches.
 [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
 runs it by default (`NB_control(refine = TRUE)`); since we turned it off
 above, we call it explicitly:
@@ -287,11 +296,12 @@ paste0("After refine(), ICL selects ", selected_NB_refined$q, " clusters.")
 #> [1] "After refine(), ICL selects 28 clusters."
 ```
 
-On this dataset, `refine()` moves the ICL-selected number of clusters, a
-reminder that the collection-wide local search is not just cosmetic: a
-clustering that looked locally optimal in isolation can still be
-improved once its neighbors in $`q`$ are available as alternative
-starting points.
+On this dataset,
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+moves the ICL-selected number of clusters, a reminder that the
+collection-wide local search is not just cosmetic: a clustering that
+looked locally optimal in isolation can still be improved once its
+neighbors in $`q`$ are available as alternative starting points.
 
 ## Sparsifying the network of the selected clustering
 
@@ -370,6 +380,8 @@ Clustering and Association Network Inference.” *Computational Statistics
 [^2]: Different heuristics can converge to substantially different (V)EM
     local optima at the same $`q`$;
     `NB_control(clustering_init = "best_of_inits")` tries several and
-    keeps the best-ELBO fit, at extra cost. Worth it when `refine()` is
-    turned off, but on this dataset’s full range `refine()` alone
-    already recovers what it would add.
+    keeps the best-ELBO fit, at extra cost. Worth it when
+    [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+    is turned off, but on this dataset’s full range
+    [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+    alone already recovers what it would add.

@@ -236,11 +236,10 @@ an input to <code><a href="../reference/normal_block.html">normal_block()</a></c
 <span><span class="co">#&gt;  nb_param q n_edges sparsity    loglik deviance      BIC      ICL    EBIC niter</span></span>
 <span><span class="co">#&gt;       141 6      15        0 -3018.334 6036.668 6685.997 6685.997 6739.75    11</span></span>
 <span><span class="co">#&gt; ===========================================================================</span></span>
-<span><span class="co">#&gt; * Useful fields</span></span>
-<span><span class="co">#&gt;     $model_par, $posterior_par / $var_par, $clustering </span></span>
-<span><span class="co">#&gt;     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria</span></span>
-<span><span class="co">#&gt; * Useful S3 methods</span></span>
-<span><span class="co">#&gt;     print(), summary(), plot(), coef(), sigma(), fitted(), predict()</span></span></code></pre></div>
+<span><span class="co">#&gt; * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),</span></span>
+<span><span class="co">#&gt;     n_edges(), criteria(), latent_network(), plot_network()</span></span>
+<span><span class="co">#&gt; * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),</span></span>
+<span><span class="co">#&gt;     predict(), logLik(), BIC(), nobs()</span></span></code></pre></div>
 <p><code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> adds the cluster sizes and the density of the
 network, and the usual extractors give the estimated parameters:
 <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> the regression coefficients B (one column per
@@ -279,7 +278,7 @@ one row and column per cluster), <code><a href="https://rdrr.io/r/stats/fitted.v
 <span><span class="co">#&gt; Cluster_5  0.10503483</span></span>
 <span><span class="co">#&gt; Cluster_6  0.54858562</span></span></code></pre></div>
 <p>Within a cluster, the model makes every pair of variables co-vary
-positively. <code>within_block_correlations()</code> compares the
+positively. <code><a href="../reference/within_block_correlations.html">within_block_correlations()</a></code> compares the
 empirical correlations of the residuals with those the model implies,
 block by block, to check this on a given clustering:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
@@ -292,8 +291,8 @@ block by block, to check this on a given clustering:</p>
 <span><span class="co">#&gt; 5     5    8 0.6946831 0.6030269             0 0.6857087</span></span>
 <span><span class="co">#&gt; 6     6    7 0.7171248 0.6187491             0 0.7111590</span></span></code></pre></div>
 <p>The inter-cluster association network can be visualized with the
-<code>plot_network()</code> function, or extracted as a matrix with
-<code>latent_network()</code>.</p>
+<code><a href="../reference/latent_network.html">plot_network()</a></code> function, or extracted as a matrix with
+<code><a href="../reference/latent_network.html">latent_network()</a></code>.</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span> <span class="va">my_NB</span><span class="op">$</span><span class="fu">plot_network</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="normal-block_files/figure-html/simulation1-NB1-plot_network-1.png" class="r-plt" alt="" width="700"></p>
@@ -317,11 +316,10 @@ simply be fixed via the <code>blocks</code> argument.</p>
 <span><span class="co">#&gt;  niter</span></span>
 <span><span class="co">#&gt;     13</span></span>
 <span><span class="co">#&gt; ===========================================================================</span></span>
-<span><span class="co">#&gt; * Useful fields</span></span>
-<span><span class="co">#&gt;     $model_par, $posterior_par / $var_par, $clustering </span></span>
-<span><span class="co">#&gt;     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria</span></span>
-<span><span class="co">#&gt; * Useful S3 methods</span></span>
-<span><span class="co">#&gt;     print(), summary(), plot(), coef(), sigma(), fitted(), predict()</span></span>
+<span><span class="co">#&gt; * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),</span></span>
+<span><span class="co">#&gt;     n_edges(), criteria(), latent_network(), plot_network()</span></span>
+<span><span class="co">#&gt; * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),</span></span>
+<span><span class="co">#&gt;     predict(), logLik(), BIC(), nobs()</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_NB</span><span class="op">)</span></span></code></pre></div>
 <p><img src="normal-block_files/figure-html/simulation1-NB2-1.png" class="r-plt" alt="" width="700">
 The clustering inferred by <code><a href="../reference/normal_block.html">normal_block()</a></code> can be compared
@@ -347,7 +345,7 @@ of Normal-Block models, one per number of clusters.</p>
 clustering (a
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-means
 on the residuals, see <code><a href="../reference/NB_control.html">NB_control()</a></code>), then the whole
-collection is polished by <code>refine()</code>: for every
+collection is polished by <code><a href="../reference/model_selection.html">refine()</a></code>: for every
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
 it tries to split a cluster of the model with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q-1</annotation></semantics></math>
@@ -365,10 +363,9 @@ signals a poor local optimum: <code><a href="https://rdrr.io/r/base/print.html" 
 <span><span class="co">#&gt;   7 model(s) explored</span></span>
 <span><span class="co">#&gt;     q ranging from 2 to 8 </span></span>
 <span><span class="co">#&gt; ===========================================================================</span></span>
-<span><span class="co">#&gt; * Useful fields</span></span>
-<span><span class="co">#&gt;     $models, $criteria</span></span>
-<span><span class="co">#&gt; * Useful methods</span></span>
-<span><span class="co">#&gt;     print(), summary(), plot(), $get_best_model()</span></span>
+<span><span class="co">#&gt; * Select a model: best_model(), pick_model()</span></span>
+<span><span class="co">#&gt; * Accessors: n_clusters(), n_edges(), criteria(), clustering()</span></span>
+<span><span class="co">#&gt; * Methods: summary(), plot(), logLik(), BIC(), nobs()</span></span>
 <span><span class="co">#&gt; * Warning: the deviance increases with q at q = 7, 8 </span></span>
 <span><span class="co">#&gt;     (nested models: a sign of poor local optima that refine() did not repair).</span></span></code></pre></div>
 <p>Here, a violation remains at q = 7, 8, at the edge of the explored
@@ -503,10 +500,9 @@ clusters, from which a penalty is selected as above.</p>
 <span><span class="co">#&gt;   30 model(s) explored</span></span>
 <span><span class="co">#&gt;     sparsity ranging from 0.00457 to 0.457 </span></span>
 <span><span class="co">#&gt; ===========================================================================</span></span>
-<span><span class="co">#&gt; * Useful fields</span></span>
-<span><span class="co">#&gt;     $models, $criteria</span></span>
-<span><span class="co">#&gt; * Useful methods</span></span>
-<span><span class="co">#&gt;     print(), summary(), plot(), $get_best_model()</span></span></code></pre></div>
+<span><span class="co">#&gt; * Select a model: best_model(), pick_model()</span></span>
+<span><span class="co">#&gt; * Accessors: n_clusters(), n_edges(), criteria(), clustering()</span></span>
+<span><span class="co">#&gt; * Methods: summary(), plot(), logLik(), BIC(), nobs()</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">

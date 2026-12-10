@@ -38,9 +38,9 @@ model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 summary(model)
 #> A diagonal normal-block-var model with 3 unknown clusters.
 #> ===========================================================================
-#>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-#>        48 3       3        0 -667.394 1334.787 1520.732 1520.732 1527.323    10
+#>  nb_param q n_edges sparsity   loglik deviance     BIC     ICL    EBIC niter
+#>        48 3       3        0 -393.205   786.41 972.354 972.354 978.946     8
 #> ===========================================================================
-#> * Cluster sizes: 5, 10, 5
+#> * Cluster sizes: 5, 6, 9
 #> * Network: 3 edge(s), density = 1
 ```

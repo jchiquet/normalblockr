@@ -74,7 +74,7 @@ and <code><a href="https://rdrr.io/r/stats/AIC.html" class="external-link">stats
     <p>An object of class <code>"logLik"</code>. The numeric value is the
 log-likelihood or its variational lower bound (ELBO), on the scale of the
 data the model was fitted on (rescaled or not, see <a href="NormalBlockData.html">NormalBlockData</a>); use
-the <code>heldout_loglik()</code> method for a log-likelihood on Y's original scale.
+the <code><a href="heldout_loglik.html">heldout_loglik()</a></code> method for a log-likelihood on Y's original scale.
 Attributes <code>df</code> and <code>nobs</code> hold the number of parameters and observations.</p>
     </div>
 
@@ -84,7 +84,7 @@ Attributes <code>df</code> and <code>nobs</code> hold the number of parameters a
 <span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va"><a href="NormalBlockData.html">NormalBlockData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">ex_data</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex_data</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">3</span>, control <span class="op">=</span> <span class="fu"><a href="NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/logLik.html" class="external-link">logLik</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 'log Lik.' -640.7911 (df=48)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 'log Lik.' -495.0613 (df=48)</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

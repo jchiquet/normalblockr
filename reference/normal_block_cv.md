@@ -3,7 +3,9 @@
 Splits the observations into folds, fits
 [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
 on all but one fold and evaluates the held-out log-likelihood of the
-left-out fold (see `heldout_loglik()` in
+left-out fold (see
+[`heldout_loglik()`](https://jchiquet.github.io/normalblockr/reference/heldout_loglik.md)
+in
 [NormalBlockBase](https://jchiquet.github.io/normalblockr/reference/NormalBlockBase.md)),
 for every model of the collection. It selects the number of clusters
 without a penalty, and compares models of different families, shapes of
@@ -81,8 +83,8 @@ cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 cv
 #> Cross-validated log-likelihood, 3 folds (larger is better)
 #>  q    loglik       se
-#>  2 -1597.146 31.19902
-#>  3 -1582.757 30.23785
-#>  4 -1595.184 32.54808
-#> Best: q = 2 (one-standard-error rule; maximum at q = 3)
+#>  2 -1672.869 33.37722
+#>  3 -1629.115 28.37433
+#>  4 -1629.360 29.58480
+#> Best: q = 3 (one-standard-error rule; maximum at q = 3)
 ```

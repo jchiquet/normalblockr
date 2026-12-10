@@ -52,7 +52,7 @@ compares models of different families, shapes of Sigma or scalings."></head><bod
     <div class="ref-description section level2">
     <p>Splits the observations into folds, fits <code><a href="normal_block.html">normal_block()</a></code> on all but one
 fold and evaluates the held-out log-likelihood of the left-out fold (see
-<code>heldout_loglik()</code> in <a href="NormalBlockBase.html">NormalBlockBase</a>), for every model of the
+<code><a href="heldout_loglik.html">heldout_loglik()</a></code> in <a href="NormalBlockBase.html">NormalBlockBase</a>), for every model of the
 collection. It selects the number of clusters without a penalty, and
 compares models of different families, shapes of Sigma or scalings.</p>
     </div>
@@ -123,10 +123,10 @@ tends to over-select.</p>
 <span class="r-in"><span><span class="va">cv</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Cross-validated log-likelihood, 3 folds (larger is better)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  q    loglik       se</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2 -1597.146 31.19902</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3 -1582.757 30.23785</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4 -1595.184 32.54808</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Best: q = 2 (one-standard-error rule; maximum at q = 3)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2 -1672.869 33.37722</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3 -1629.115 28.37433</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4 -1629.360 29.58480</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Best: q = 3 (one-standard-error rule; maximum at q = 3)</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

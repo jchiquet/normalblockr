@@ -202,11 +202,10 @@ print(my_NB)
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL    EBIC niter
 #>       141 6      15        0 -3018.334 6036.668 6685.997 6685.997 6739.75    11
 #> ===========================================================================
-#> * Useful fields
-#>     $model_par, $posterior_par / $var_par, $clustering 
-#>     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-#> * Useful S3 methods
-#>     print(), summary(), plot(), coef(), sigma(), fitted(), predict()
+#> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+#>     n_edges(), criteria(), latent_network(), plot_network()
+#> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+#>     predict(), logLik(), BIC(), nobs()
 ```
 
 [`summary()`](https://rdrr.io/r/base/summary.html) adds the cluster
@@ -252,9 +251,10 @@ sigma(my_NB)
 ```
 
 Within a cluster, the model makes every pair of variables co-vary
-positively. `within_block_correlations()` compares the empirical
-correlations of the residuals with those the model implies, block by
-block, to check this on a given clustering:
+positively.
+[`within_block_correlations()`](https://jchiquet.github.io/normalblockr/reference/within_block_correlations.md)
+compares the empirical correlations of the residuals with those the
+model implies, block by block, to check this on a given clustering:
 
 ``` r
 
@@ -269,8 +269,9 @@ my_NB$within_block_correlations()
 ```
 
 The inter-cluster association network can be visualized with the
-`plot_network()` function, or extracted as a matrix with
-`latent_network()`.
+[`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
+function, or extracted as a matrix with
+[`latent_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md).
 
 ``` r
 
@@ -299,11 +300,10 @@ print(my_NB)
 #>  niter
 #>     13
 #> ===========================================================================
-#> * Useful fields
-#>     $model_par, $posterior_par / $var_par, $clustering 
-#>     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-#> * Useful S3 methods
-#>     print(), summary(), plot(), coef(), sigma(), fitted(), predict()
+#> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+#>     n_edges(), criteria(), latent_network(), plot_network()
+#> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+#>     predict(), logLik(), BIC(), nobs()
 plot(my_NB)
 ```
 
@@ -338,11 +338,12 @@ my_NB_unknown <- normal_block(data = my_data,
 Each model of the collection is first fitted from its own initial
 clustering (a $`k`$-means on the residuals, see
 [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)),
-then the whole collection is polished by `refine()`: for every $`q`$, it
-tries to split a cluster of the model with $`q-1`$ clusters and to merge
-two clusters of the model with $`q+1`$, and keeps a candidate when it
-lowers the deviance. Since the models are nested, a deviance that
-increases with $`q`$ signals a poor local optimum:
+then the whole collection is polished by
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md):
+for every $`q`$, it tries to split a cluster of the model with $`q-1`$
+clusters and to merge two clusters of the model with $`q+1`$, and keeps
+a candidate when it lowers the deviance. Since the models are nested, a
+deviance that increases with $`q`$ signals a poor local optimum:
 [`print()`](https://rdrr.io/r/base/print.html) reports such cases
 (`deviance_violations`).
 
@@ -354,10 +355,9 @@ my_NB_unknown
 #>   7 model(s) explored
 #>     q ranging from 2 to 8 
 #> ===========================================================================
-#> * Useful fields
-#>     $models, $criteria
-#> * Useful methods
-#>     print(), summary(), plot(), $get_best_model()
+#> * Select a model: best_model(), pick_model()
+#> * Accessors: n_clusters(), n_edges(), criteria(), clustering()
+#> * Methods: summary(), plot(), logLik(), BIC(), nobs()
 #> * Warning: the deviance increases with q at q = 7, 8 
 #>     (nested models: a sign of poor local optima that refine() did not repair).
 ```
@@ -529,10 +529,9 @@ my_NB_sparse_unknown$get_model(6)
 #>   30 model(s) explored
 #>     sparsity ranging from 0.00457 to 0.457 
 #> ===========================================================================
-#> * Useful fields
-#>     $models, $criteria
-#> * Useful methods
-#>     print(), summary(), plot(), $get_best_model()
+#> * Select a model: best_model(), pick_model()
+#> * Accessors: n_clusters(), n_edges(), criteria(), clustering()
+#> * Methods: summary(), plot(), logLik(), BIC(), nobs()
 ```
 
 ### With zero-inflated data

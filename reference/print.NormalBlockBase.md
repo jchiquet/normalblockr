@@ -1,8 +1,7 @@
 # Print a Normal-Block Model
 
 Print a short summary of a fitted normal-block model: model type,
-goodness-of-fit criteria, and the useful fields/methods to explore it
-further.
+goodness-of-fit criteria, and the functions to explore it further.
 
 ## Usage
 
@@ -35,11 +34,10 @@ print(model)
 #> A diagonal normal-block-var model with 3 unknown clusters.
 #> ===========================================================================
 #>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL    EBIC niter
-#>        48 3       3        0 -616.642 1233.284 1419.228 1419.228 1425.82    10
+#>        48 3       3        0 -658.902 1317.804 1503.749 1503.749 1510.34    11
 #> ===========================================================================
-#> * Useful fields
-#>     $model_par, $posterior_par / $var_par, $clustering 
-#>     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-#> * Useful S3 methods
-#>     print(), summary(), plot(), coef(), sigma(), fitted(), predict() 
+#> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+#>     n_edges(), criteria(), latent_network(), plot_network()
+#> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+#>     predict(), logLik(), BIC(), nobs()
 ```

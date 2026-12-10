@@ -51,8 +51,9 @@ share the *same* latent factor: their covariance is driven entirely by
 $`\mathrm{Var}(W_k) = (\Omega^{-1})_{kk}`$, a single value for the whole
 cluster, rather than by a separate pairwise term for every pair of
 variables. $`\Omega`$, the latent factors’ precision matrix, is what
-`plot_network()` displays: the inferred association network *between
-clusters*, not between individual species.
+[`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
+displays: the inferred association network *between clusters*, not
+between individual species.
 
 ### Zero-inflation extension
 
@@ -183,8 +184,10 @@ models, one per number of clusters. Two settings depart from the
 defaults. The initial clustering uses `ward2` rather than `kmeans`: on
 zero-inflated abundance data such as these, it reaches better fits (see
 [`?NB_control`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)).
-And `refine()`, normally run on every collection, is turned off to show
-what it changes in the next section:
+And
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
+normally run on every collection, is turned off to show what it changes
+in the next section:
 
 ``` r
 
@@ -209,8 +212,9 @@ heuristic clustering on the zero-inflation-aware residuals, see
 [`?NB_control`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)‘s
 `clustering_init`), which can occasionally settle into a milder local
 optimum than a neighboring number of clusters’ solution would.
-`refine()` tries a short split/merge trial from each model’s
-already-fitted neighbors and keeps it only if it strictly improves. See
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+tries a short split/merge trial from each model’s already-fitted
+neighbors and keeps it only if it strictly improves. See
 [`?NormalBlockVarCollectionClusters`](https://jchiquet.github.io/normalblockr/reference/NormalBlockVarCollectionClusters.md)
 for the full rationale.
 [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)

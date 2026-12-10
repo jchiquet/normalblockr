@@ -125,8 +125,9 @@ A diagonal normal-block-var model with fixed clusters.
 
 Leave the clustering for the model to infer, over a range of candidate
 cluster counts explored as a collection (each model initialized by
-`kmeans`, then the whole collection polished by `refine()`), then select
-by ICL.
+`kmeans`, then the whole collection polished by
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)),
+then select by ICL.
 
 ``` r
 
@@ -248,8 +249,9 @@ A zero-inflated diagonal normal-block-var model with 4 unknown clusters.
 - [`breast-cancer-proteomics`](https://jchiquet.github.io/normalblockr/articles/breast-cancer-proteomics.html)
   ([`vignette("breast-cancer-proteomics")`](https://jchiquet.github.io/normalblockr/articles/breast-cancer-proteomics.md)):
   a full worked example on `brca_rppa` – known vs. inferred clustering,
-  model selection, the post-hoc `refine()` step, sparsifying the
-  selected network.
+  model selection, the post-hoc
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  step, sparsifying the selected network.
 - [`mean-block-breast-cancer`](https://jchiquet.github.io/normalblockr/articles/mean-block-breast-cancer.html)
   ([`vignette("mean-block-breast-cancer")`](https://jchiquet.github.io/normalblockr/articles/mean-block-breast-cancer.md)):
   the mean-block family on `brca_rppa` – clustering proteins by their

@@ -2,6 +2,52 @@
 
 ## normalblockr (development version)
 
+### Accessors and methods
+
+- New accessors, for models, collections and, where they apply,
+  sequential fits and cross-validations:
+  [`n_clusters()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
+  [`clustering()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
+  [`memberships()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
+  [`cluster_sizes()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
+  [`n_edges()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
+  and
+  [`criteria()`](https://jchiquet.github.io/normalblockr/reference/accessors.md).
+  They return the corresponding fields, which remain available with `$`.
+- New functions equivalent to the R6 methods meant for users:
+  [`best_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  and
+  [`pick_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  (`$get_best_model()`, `$get_model()`),
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
+  [`latent_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md),
+  [`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md),
+  [`within_block_correlations()`](https://jchiquet.github.io/normalblockr/reference/within_block_correlations.md)
+  and
+  [`heldout_loglik()`](https://jchiquet.github.io/normalblockr/reference/heldout_loglik.md).
+- New methods: [`residuals()`](https://rdrr.io/r/stats/residuals.html)
+  and [`nobs()`](https://rdrr.io/r/stats/nobs.html) for models;
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) for collections;
+  [`summary()`](https://rdrr.io/r/base/summary.html),
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) (the
+  cross-tabulation of the two partitions),
+  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html),
+  [`residuals()`](https://rdrr.io/r/stats/residuals.html) and
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) for sequential fits,
+  whose stages are extracted with
+  [`stage()`](https://jchiquet.github.io/normalblockr/reference/stage.md);
+  [`summary()`](https://rdrr.io/r/base/summary.html) and
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) for cross-validations; a
+  readable [`print()`](https://rdrr.io/r/base/print.html) for
+  `NormalBlockData`.
+- The printed models and collections list these functions instead of
+  their fields.
+- [`get_model()`](https://jchiquet.github.io/normalblockr/reference/get_model.md),
+  which builds the model
+  [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
+  fits without fitting it, is no longer exported.
+
 ### Checks of the arguments
 
 - The exported functions check their arguments before fitting, and stop
@@ -13,10 +59,12 @@
   [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md),
   [`normal_block_cv()`](https://jchiquet.github.io/normalblockr/reference/normal_block_cv.md),
   [`normal_block_sequential()`](https://jchiquet.github.io/normalblockr/reference/normal_block_sequential.md),
-  the data generators, and the `refine()`, `get_best_model()` and
-  `stability_selection()` methods of collections. A number of clusters
-  must be a whole number between 1 and p, and a known clustering a p x q
-  indicator matrix.
+  the data generators, and the
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
+  `get_best_model()` and
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  methods of collections. A number of clusters must be a whole number
+  between 1 and p, and a known clustering a p x q indicator matrix.
 - `NormalBlockData$new()` refuses missing and infinite values, which the
   models do not handle, and accepts data frames of numeric columns.
 
@@ -45,13 +93,15 @@ Users of 0.3.0 will see different results on the same calls:
   deviation, mean-block models no longer do (rescaling breaks the mean
   profile shared within a block). `TRUE` or `FALSE` forces either for
   both families.
-- **One initialization for both families, followed by `refine()`.** The
-  default `clustering_init` is `"kmeans"` for both families (it was
+- **One initialization for both families, followed by
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md).**
+  The default `clustering_init` is `"kmeans"` for both families (it was
   `"ward2"` for variance-block models), and collections over a range of
-  q are polished by the split and merge search of `refine()` after their
-  cold-started fit (`NB_control(refine = TRUE)`; `FALSE` restores the
-  former behavior). `"ward2"` remains a good choice for zero-inflated
-  abundances.
+  q are polished by the split and merge search of
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  after their cold-started fit (`NB_control(refine = TRUE)`; `FALSE`
+  restores the former behavior). `"ward2"` remains a good choice for
+  zero-inflated abundances.
 - **SQUAREM off for mean-block models with a diagonal or spherical
   Sigma.** Their EM is exact and converges in a few dozen iterations, so
   the extrapolations only cost time. `NB_control(acceleration = NULL)`,
@@ -71,9 +121,10 @@ Users of 0.3.0 will see different results on the same calls:
   [`sigma()`](https://rdrr.io/r/stats/sigma.html),
   [`fitted()`](https://rdrr.io/r/stats/fitted.values.html),
   [`predict()`](https://rdrr.io/r/stats/predict.html) and
-  `latent_network()` keep the names of the variables and covariates, and
-  name the clusters `Cluster_1`, … (also in the network plots and the
-  StARS stability path).
+  [`latent_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
+  keep the names of the variables and covariates, and name the clusters
+  `Cluster_1`, … (also in the network plots and the StARS stability
+  path).
 
 ### New features
 
@@ -90,26 +141,31 @@ Users of 0.3.0 will see different results on the same calls:
   [`print()`](https://rdrr.io/r/base/print.html) and
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods.
 - **StARS for mean-block sparsity paths.** `get_best_model("StARS")` and
-  `stability_selection()` apply to both families, the clustering being
-  held fixed on the subsamples.
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  apply to both families, the clustering being held fixed on the
+  subsamples.
 - **Sequential fits from a fitted mean-block model.**
   [`normal_block_sequential()`](https://jchiquet.github.io/normalblockr/reference/normal_block_sequential.md)
   accepts, as `blocks_mean`, a mean-block model or collection already
   fitted on the same data, which is then not refitted.
-- **Diagnostics.** `within_block_correlations()` compares, for each
-  block of a variance-block model, the empirical correlations of the
-  residuals with the positive correlation the model implies: a block
-  holding anticorrelated variables, typically from a known clustering
-  taken from an annotation, is misspecified. Collections over q gain a
-  `deviance_violations` field (values of q whose deviance exceeds the
-  previous one, a sign of a poor local optimum), reported by
-  [`print()`](https://rdrr.io/r/base/print.html).
-- **Split rules in `refine()`.**
+- **Diagnostics.**
+  [`within_block_correlations()`](https://jchiquet.github.io/normalblockr/reference/within_block_correlations.md)
+  compares, for each block of a variance-block model, the empirical
+  correlations of the residuals with the positive correlation the model
+  implies: a block holding anticorrelated variables, typically from a
+  known clustering taken from an annotation, is misspecified.
+  Collections over q gain a `deviance_violations` field (values of q
+  whose deviance exceeds the previous one, a sign of a poor local
+  optimum), reported by [`print()`](https://rdrr.io/r/base/print.html).
+- **Split rules in
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md).**
   [`split()`](https://rdrr.io/r/base/split.html) gains a `rule` argument
-  and `refine()` / `candidates_split()` a `split_rule` one: `"kmeans"`
-  (a 2-means on the members’ residuals or least-squares trajectories,
-  the default for the variance-block family) or `"noise"` (a cut at the
-  median of the noise variances, the default for the mean-block family).
+  and
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  / `candidates_split()` a `split_rule` one: `"kmeans"` (a 2-means on
+  the members’ residuals or least-squares trajectories, the default for
+  the variance-block family) or `"noise"` (a cut at the median of the
+  noise variances, the default for the mean-block family).
   Variance-block merge candidates are ranked by the signed correlation
   between the latent block signals, since a block can only gather
   positively co-varying variables.
@@ -136,8 +192,9 @@ Users of 0.3.0 will see different results on the same calls:
   derived their own grid from each subsample, so the selection
   probabilities were filed under penalties that had not produced them),
   and keep the zero-inflation design `X0` and the `scale` request.
-- `plot_network()` computes the layout without the signed edge weights,
-  so that force-directed layouts such as
+- [`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
+  computes the layout without the signed edge weights, so that
+  force-directed layouts such as
   [`igraph::layout_with_fr`](https://r.igraph.org/reference/layout_with_fr.html)
   work; `layout` may also be a matrix of coordinates. Mean-block
   networks are labeled with the variable names.
@@ -150,11 +207,14 @@ Users of 0.3.0 will see different results on the same calls:
   `sparsity_weights` left some pairs unpenalized; such pairs are now
   ignored by the default penalty grid.
 - A constant column of Y made the variance-block fit diverge, and
-  `refine()` then failed: `NormalBlockData$new()` now refuses such
-  columns, naming them
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  then failed: `NormalBlockData$new()` now refuses such columns, naming
+  them
   ([`normal_block_cv()`](https://jchiquet.github.io/normalblockr/reference/normal_block_cv.md)
   names the fold where it happens). A split or merge candidate whose fit
-  fails is discarded by `refine()` instead of aborting it.
+  fails is discarded by
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  instead of aborting it.
 - [`generate_normal_block_var_data()`](https://jchiquet.github.io/normalblockr/reference/generate_normal_block_var_data.md)
   and
   [`generate_normal_block_mean_data()`](https://jchiquet.github.io/normalblockr/reference/generate_normal_block_mean_data.md)
@@ -187,7 +247,10 @@ Users of 0.3.0 will see different results on the same calls:
 - The progress line of a collection, rewritten in place, is only printed
   in an interactive session (it made one long line in documents and
   logs). [`print()`](https://rdrr.io/r/base/print.html) of a collection
-  no longer suggests `refine()` for a deviance increase that `refine()`
+  no longer suggests
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  for a deviance increase that
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
   has already failed to repair.
 - Printed outputs speak of clusters of variables rather than blocks.
 - Vignettes and README build a known clustering with
@@ -323,9 +386,10 @@ First CRAN submission
 - Several clustering-initialization heuristics (`ward2`, `kmeans`,
   `spectral`, `sbm`, selectable via `NB_control(clustering_init = )`),
   and `best_of_inits()` to try several and keep the best-ELBO fit.
-- `refine()` on `NormalBlockVarCollectionClusters`: post-hoc split/merge
-  search seeded from neighboring cluster counts, to escape mediocre
-  local optima left by independent per-q cold starts.
+- [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  on `NormalBlockVarCollectionClusters`: post-hoc split/merge search
+  seeded from neighboring cluster counts, to escape mediocre local
+  optima left by independent per-q cold starts.
 - New real datasets: `brca_rppa` (breast cancer proteomics), `onema`
   (French stream fish biomass, zero-inflated), `university` (WebKB text
   data), each with a dedicated vignette.

@@ -37,9 +37,10 @@ print(fit)
 #>                         unknown clusters
 #>   variance-block stage: 2 clusters -- diagonal normal-block-var model with 2
 #>                         unknown clusters
-#>   ARI between the two partitions: -0.024 
+#>   ARI between the two partitions: -0.029 
 #>   (near 0 means the two structures are unrelated, as is usual)
 #> ===========================================================================
-#> * Useful fields
-#>     $mean, $var (both ordinary fitted models), $residuals 
+#> * Each stage: stage(x, "mean"), stage(x, "var")
+#> * Both stages: n_clusters(), clustering(), cluster_sizes(), summary(), plot()
+#> * Whole fit: fitted(), residuals()
 ```

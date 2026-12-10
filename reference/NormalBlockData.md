@@ -118,6 +118,8 @@ block).
 
 - [`NormalBlockData$subset()`](#method-NormalBlockData-subset)
 
+- [`NormalBlockData$print()`](#method-NormalBlockData-print)
+
 - [`NormalBlockData$ols_fit()`](#method-NormalBlockData-ols_fit)
 
 - [`NormalBlockData$zi_ols_fit()`](#method-NormalBlockData-zi_ols_fit)
@@ -181,7 +183,7 @@ Create a new `NormalBlockData` object.
 
   whether to refuse constant columns of Y, which carry no information to
   cluster on. `FALSE` for data only used to evaluate a fitted model (see
-  `heldout_loglik()`).
+  [`heldout_loglik()`](https://jchiquet.github.io/normalblockr/reference/heldout_loglik.md)).
 
 ------------------------------------------------------------------------
 
@@ -232,6 +234,17 @@ these rows).
 #### Returns
 
 a `NormalBlockData` object
+
+------------------------------------------------------------------------
+
+### `NormalBlockData$print()`
+
+Prints the dimensions of the data, the covariates, the rescaling
+requested for Y and the proportion of zeros in Y.
+
+#### Usage
+
+    NormalBlockData$print()
 
 ------------------------------------------------------------------------
 

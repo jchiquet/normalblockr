@@ -104,11 +104,10 @@ NB_go
 #>  niter
 #>     31
 #> ===========================================================================
-#> * Useful fields
-#>     $model_par, $posterior_par / $var_par, $clustering 
-#>     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-#> * Useful S3 methods
-#>     print(), summary(), plot(), coef(), sigma(), fitted(), predict()
+#> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+#>     n_edges(), criteria(), latent_network(), plot_network()
+#> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+#>     predict(), logLik(), BIC(), nobs()
 ```
 
 The fitted `B` is a $`5 \times q`$ matrix of subtype profiles, one
@@ -172,12 +171,13 @@ turn: they reach an interior minimum and rise again afterwards, which is
 what makes the selection meaningful.
 
 [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
-polishes every collection with `refine()`, which tries for each $`q`$ a
-short split-and-reoptimize seeded from its $`q-1`$ neighbour and a merge
-from its $`q+1`$ one, keeping a candidate only if it strictly lowers the
-deviance. It needs a contiguous range; on the coarse grid above there
-are no adjacent $`q`$ to seed from, so it leaves this collection
-unchanged.
+polishes every collection with
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
+which tries for each $`q`$ a short split-and-reoptimize seeded from its
+$`q-1`$ neighbour and a merge from its $`q+1`$ one, keeping a candidate
+only if it strictly lowers the deviance. It needs a contiguous range; on
+the coarse grid above there are no adjacent $`q`$ to seed from, so it
+leaves this collection unchanged.
 
 ### Reading the clusters
 
@@ -204,6 +204,11 @@ contrasts between subtypes.
 ``` r
 
 library(ggplot2)
+#> 
+#> Attaching package: 'ggplot2'
+#> The following object is masked from 'package:normalblockr':
+#> 
+#>     stage
 profiles <- coef(selected)
 subtypes <- sub("PAM50_SUBTYPE", "", rownames(profiles))
 ord <- hclust(dist(t(profiles)), "ward.D2")$order

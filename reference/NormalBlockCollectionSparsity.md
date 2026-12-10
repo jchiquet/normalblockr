@@ -44,17 +44,23 @@ the nodes of its network (`private$network_nodes()`).
 - `criteria`:
 
   a data frame with the criteria of every model of the path, plus its
-  StARS stability once `stability_selection()` has run
+  StARS stability once
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  has run
 
 - `stability_path`:
 
   selection probability of every edge at every penalty (StARS), `NULL`
-  until `stability_selection()` has run
+  until
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  has run
 
 - `stability`:
 
   mean edge stability along the penalty path, `1 - mean(4 p (1 - p))`
-  over the edges; `NA` until `stability_selection()` has run
+  over the edges; `NA` until
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  has run
 
 ## Methods
 

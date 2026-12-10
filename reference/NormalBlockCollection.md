@@ -42,8 +42,7 @@ Concrete subclasses set
 
   not defined for a collection: accessing it raises an informative
   error. Use [`logLik()`](https://rdrr.io/r/stats/logLik.html) for every
-  model's log-likelihood, or `$get_best_model()$loglik` for a single
-  one.
+  model's log-likelihood, or `logLik(best_model(x))` for a single one.
 
 ## Methods
 

@@ -100,6 +100,6 @@ my_mean_block <- normal_block(mean_data, blocks = 3, model = "mean")
 #> 
 #> DONE
 coef(my_mean_block)
-#>      Cluster_1 Cluster_2 Cluster_3
-#> [1,]  0.960217 0.5271684 0.7654264
+#>       Cluster_1 Cluster_2 Cluster_3
+#> [1,] 0.07150008 0.7300571 0.4140871
 ```

@@ -132,7 +132,7 @@
 <div class="section level3">
 <h3 id="unknown-number-of-clusters">Unknown number of clusters<a class="anchor" aria-label="anchor" href="#unknown-number-of-clusters"></a>
 </h3>
-<p>Leave the clustering for the model to infer, over a range of candidate cluster counts explored as a collection (each model initialized by <code>kmeans</code>, then the whole collection polished by <code>refine()</code>), then select by ICL.</p>
+<p>Leave the clustering for the model to infer, over a range of candidate cluster counts explored as a collection (each model initialized by <code>kmeans</code>, then the whole collection polished by <code><a href="reference/model_selection.html">refine()</a></code>), then select by ICL.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m_unknown</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">20</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>Fitting a collection of diagonal normal<span class="sc">-</span>block<span class="sc">-</span>var models over q </span>
@@ -208,7 +208,7 @@
 <li>
 <a href="https://jchiquet.github.io/normalblockr/articles/zero-inflated-normal-block.html"><code>zero-inflated-normal-block</code></a> (<code><a href="articles/zero-inflated-normal-block.html">vignette("zero-inflated-normal-block")</a></code>): a full worked example on <code>onema</code>, with the math behind the zero-inflation extension.</li>
 <li>
-<a href="https://jchiquet.github.io/normalblockr/articles/breast-cancer-proteomics.html"><code>breast-cancer-proteomics</code></a> (<code><a href="articles/breast-cancer-proteomics.html">vignette("breast-cancer-proteomics")</a></code>): a full worked example on <code>brca_rppa</code> – known vs. inferred clustering, model selection, the post-hoc <code>refine()</code> step, sparsifying the selected network.</li>
+<a href="https://jchiquet.github.io/normalblockr/articles/breast-cancer-proteomics.html"><code>breast-cancer-proteomics</code></a> (<code><a href="articles/breast-cancer-proteomics.html">vignette("breast-cancer-proteomics")</a></code>): a full worked example on <code>brca_rppa</code> – known vs. inferred clustering, model selection, the post-hoc <code><a href="reference/model_selection.html">refine()</a></code> step, sparsifying the selected network.</li>
 <li>
 <a href="https://jchiquet.github.io/normalblockr/articles/mean-block-breast-cancer.html"><code>mean-block-breast-cancer</code></a> (<code><a href="articles/mean-block-breast-cancer.html">vignette("mean-block-breast-cancer")</a></code>): the mean-block family on <code>brca_rppa</code> – clustering proteins by their subtype signature, choosing the shape of the residual covariance, sparsifying it.</li>
 <li>The <a href="https://jchiquet.github.io/normalblockr/normal_block_models.pdf">technical report</a> (<code>inst/normal_block_models.qmd</code> in the package sources): a reference card in two parts, the models (both families, with their criteria and E/M or VE/M updates) and the implementation notes.</li>

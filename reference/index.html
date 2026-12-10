@@ -91,6 +91,64 @@
         </dt>
         <dd>Simulate Data from a Normal-Block-Mean Model</dd>
       </dl></div><div class="section level2">
+      <h2 id="exploring-a-fit">Exploring a fit<a class="anchor" aria-label="anchor" href="#exploring-a-fit"></a></h2>
+
+      <div class="section-desc"><p>Accessors and functions to select a model in a collection, read its network and check it, for the objects returned by normal_block(), normal_block_sequential() and normal_block_cv()</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="accessors.html">n_clusters()</a></code> <code><a href="accessors.html">clustering()</a></code> <code><a href="accessors.html">memberships()</a></code> <code><a href="accessors.html">cluster_sizes()</a></code> <code><a href="accessors.html">n_edges()</a></code> <code><a href="accessors.html">criteria()</a></code>
+
+        </dt>
+        <dd>Accessors to Normal-Block Models and Collections</dd>
+
+        <dt>
+
+          <code><a href="model_selection.html">best_model()</a></code> <code><a href="model_selection.html">pick_model()</a></code> <code><a href="model_selection.html">refine()</a></code> <code><a href="model_selection.html">stability_selection()</a></code>
+
+        </dt>
+        <dd>Select a Model in a Collection</dd>
+
+        <dt>
+
+          <code><a href="latent_network.html">latent_network()</a></code> <code><a href="latent_network.html">plot_network()</a></code>
+
+        </dt>
+        <dd>Network of a Normal-Block Model</dd>
+
+        <dt>
+
+          <code><a href="within_block_correlations.html">within_block_correlations()</a></code>
+
+        </dt>
+        <dd>Within-Block Correlations of a Variance-Block Model</dd>
+
+        <dt>
+
+          <code><a href="heldout_loglik.html">heldout_loglik()</a></code>
+
+        </dt>
+        <dd>Held-Out Log-Likelihood of a Normal-Block Model</dd>
+
+        <dt>
+
+          <code><a href="stage.html">stage()</a></code>
+
+        </dt>
+        <dd>One Stage of a Sequential Fit</dd>
+
+        <dt>
+
+          <code><a href="nobs.NormalBlockBase.html">nobs(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="nobs.NormalBlockBase.html">nobs(<i>&lt;NormalBlockCollection&gt;</i>)</a></code> <code><a href="nobs.NormalBlockBase.html">nobs(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="nobs.NormalBlockBase.html">nobs(<i>&lt;normal_block_cv&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Number of Observations of a Normal-Block Fit</dd>
+      </dl></div><div class="section level2">
       <h2 id="model-and-data-classes">Model and data classes<a class="anchor" aria-label="anchor" href="#model-and-data-classes"></a></h2>
 
       <div class="section-desc"><p>R6 classes returned by normal_block(). NormalBlockData wraps the responses and design matrix; NormalBlock{Var,Mean}<em>Clusters (optionally ZI-prefixed) are single fitted models, with a known or unknown clustering; NormalBlock{Var,Mean}Collection</em> are collections of models explored over a range of q and/or sparsity penalties.</p></div>
@@ -253,10 +311,10 @@
 
         <dt>
 
-          <code><a href="fitted.NormalBlockBase.html">fitted(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
+          <code><a href="fitted.NormalBlockBase.html">fitted(<i>&lt;NormalBlockBase&gt;</i>)</a></code> <code><a href="fitted.NormalBlockBase.html">residuals(<i>&lt;NormalBlockBase&gt;</i>)</a></code>
 
         </dt>
-        <dd>Extract Fitted Values</dd>
+        <dd>Extract Fitted Values and Residuals</dd>
 
         <dt>
 
@@ -365,10 +423,38 @@
 
         <dt>
 
+          <code><a href="summary.normal_block_sequential.html">summary(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="summary.normal_block_sequential.html">print(<i>&lt;summary.normal_block_sequential&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Summarize a Sequential Fit</dd>
+
+        <dt>
+
+          <code><a href="fitted.normal_block_sequential.html">fitted(<i>&lt;normal_block_sequential&gt;</i>)</a></code> <code><a href="fitted.normal_block_sequential.html">residuals(<i>&lt;normal_block_sequential&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Fitted Values and Residuals of a Sequential Fit</dd>
+
+        <dt>
+
+          <code><a href="plot.normal_block_sequential.html">plot(<i>&lt;normal_block_sequential&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot a Sequential Fit</dd>
+
+        <dt>
+
           <code><a href="print.normal_block_cv.html">print(<i>&lt;normal_block_cv&gt;</i>)</a></code>
 
         </dt>
         <dd>Print a Cross-Validated Log-Likelihood</dd>
+
+        <dt>
+
+          <code><a href="summary.normal_block_cv.html">summary(<i>&lt;normal_block_cv&gt;</i>)</a></code> <code><a href="summary.normal_block_cv.html">print(<i>&lt;summary.normal_block_cv&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Summarize a Cross-Validated Log-Likelihood</dd>
 
         <dt>
 

@@ -5,7 +5,8 @@ Shared scaffolding for
 and
 [NormalBlockMeanCollectionClusters](https://jchiquet.github.io/normalblockr/reference/NormalBlockMeanCollectionClusters.md):
 the models of the collection, one per q in increasing order, model
-lookup and selection, the criteria plot and the split/merge `refine()`
+lookup and selection, the criteria plot and the split/merge
+[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
 search. Concrete subclasses only name the model family.
 
 ## Super class
@@ -23,7 +24,9 @@ search. Concrete subclasses only name the model family.
 
   the values of q whose deviance is higher than at the previous q of the
   collection. The models being nested, each one signals a poor local
-  optimum, which `refine()` can repair.
+  optimum, which
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  can repair.
 
 ## Methods
 

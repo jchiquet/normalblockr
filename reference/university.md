@@ -65,13 +65,14 @@ out <- normal_block(nb_data, 2:6, control = NB_control(verbose = FALSE))
 out$get_best_model("ICL")
 #> A diagonal normal-block-var model with 6 unknown clusters.
 #> ===========================================================================
-#>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-#>       226 6      15        0 -71145.3 142290.6 143688.8 143688.9 143742.6    64
+#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
+#>       226 6      15        0 -71119.81 142239.6 143637.8 143637.9 143691.6
+#>  niter
+#>    186
 #> ===========================================================================
-#> * Useful fields
-#>     $model_par, $posterior_par / $var_par, $clustering 
-#>     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria
-#> * Useful S3 methods
-#>     print(), summary(), plot(), coef(), sigma(), fitted(), predict() 
+#> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
+#>     n_edges(), criteria(), latent_network(), plot_network()
+#> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
+#>     predict(), logLik(), BIC(), nobs()
 # }
 ```

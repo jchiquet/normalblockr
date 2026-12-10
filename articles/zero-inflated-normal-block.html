@@ -137,7 +137,7 @@ a single value for the whole cluster, rather than by a separate pairwise
 term for every pair of variables.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>,
 the latent factors’ precision matrix, is what
-<code>plot_network()</code> displays: the inferred association network
+<code><a href="../reference/latent_network.html">plot_network()</a></code> displays: the inferred association network
 <em>between clusters</em>, not between individual species.</p>
 </div>
 <div class="section level3">
@@ -287,7 +287,7 @@ fitted models, one per number of clusters. Two settings depart from the
 defaults. The initial clustering uses <code>ward2</code> rather than
 <code>kmeans</code>: on zero-inflated abundance data such as these, it
 reaches better fits (see <code><a href="../reference/NB_control.html">?NB_control</a></code>). And
-<code>refine()</code>, normally run on every collection, is turned off
+<code><a href="../reference/model_selection.html">refine()</a></code>, normally run on every collection, is turned off
 to show what it changes in the next section:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">8</span>, zero_inflation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -305,7 +305,7 @@ to show what it changes in the next section:</p>
 heuristic clustering on the zero-inflation-aware residuals, see
 <code><a href="../reference/NB_control.html">?NB_control</a></code>‘s <code>clustering_init</code>), which can
 occasionally settle into a milder local optimum than a neighboring
-number of clusters’ solution would. <code>refine()</code> tries a short
+number of clusters’ solution would. <code><a href="../reference/model_selection.html">refine()</a></code> tries a short
 split/merge trial from each model’s already-fitted neighbors and keeps
 it only if it strictly improves. See
 <code><a href="../reference/NormalBlockVarCollectionClusters.html">?NormalBlockVarCollectionClusters</a></code> for the full rationale.

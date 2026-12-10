@@ -196,11 +196,10 @@ are estimated.</p>
 <span><span class="co">#&gt;  niter</span></span>
 <span><span class="co">#&gt;     31</span></span>
 <span><span class="co">#&gt; ===========================================================================</span></span>
-<span><span class="co">#&gt; * Useful fields</span></span>
-<span><span class="co">#&gt;     $model_par, $posterior_par / $var_par, $clustering </span></span>
-<span><span class="co">#&gt;     $loglik, $BIC, $ICL, $objective, $nb_param, $criteria</span></span>
-<span><span class="co">#&gt; * Useful S3 methods</span></span>
-<span><span class="co">#&gt;     print(), summary(), plot(), coef(), sigma(), fitted(), predict()</span></span></code></pre></div>
+<span><span class="co">#&gt; * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),</span></span>
+<span><span class="co">#&gt;     n_edges(), criteria(), latent_network(), plot_network()</span></span>
+<span><span class="co">#&gt; * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),</span></span>
+<span><span class="co">#&gt;     predict(), logLik(), BIC(), nobs()</span></span></code></pre></div>
 <p>The fitted <code>B</code> is a
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">5 \times q</annotation></semantics></math>
 matrix of subtype profiles, one column per GO term, and
@@ -251,7 +250,7 @@ finding about this dataset, not a failure of the fit. The criteria do
 turn: they reach an interior minimum and rise again afterwards, which is
 what makes the selection meaningful.</p>
 <p><code><a href="../reference/normal_block.html">normal_block()</a></code> polishes every collection with
-<code>refine()</code>, which tries for each
+<code><a href="../reference/model_selection.html">refine()</a></code>, which tries for each
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
 a short split-and-reoptimize seeded from its
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q-1</annotation></semantics></math>
@@ -282,6 +281,11 @@ level, since a cluster shares its whole profile, level included; centred
 on their mean, they show the contrasts between subtypes.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Attaching package: 'ggplot2'</span></span>
+<span><span class="co">#&gt; The following object is masked from 'package:normalblockr':</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;     stage</span></span>
 <span><span class="va">profiles</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">selected</span><span class="op">)</span></span>
 <span><span class="va">subtypes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"PAM50_SUBTYPE"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">profiles</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ord</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/hclust.html" class="external-link">hclust</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">profiles</span><span class="op">)</span><span class="op">)</span>, <span class="st">"ward.D2"</span><span class="op">)</span><span class="op">$</span><span class="va">order</span></span>

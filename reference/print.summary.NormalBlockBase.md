@@ -34,8 +34,8 @@ print(summary(model))
 #> A diagonal normal-block-var model with 3 unknown clusters.
 #> ===========================================================================
 #>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-#>        48 3       3        0 -415.005   830.01 1015.954 1015.954 1022.546    10
+#>        48 3       3        0 -635.054 1270.109 1456.053 1456.053 1462.645    93
 #> ===========================================================================
-#> * Cluster sizes: 4, 8, 8
+#> * Cluster sizes: 7, 10, 3
 #> * Network: 3 edge(s), density = 1
 ```

@@ -107,10 +107,12 @@ NB_control(
 
   for collections over a range of cluster counts (both families):
   whether [`optimize()`](https://rdrr.io/r/stats/optimize.html)
-  automatically calls `refine()` afterwards. Default `TRUE`: the split
-  and merge search repairs the poor local optima that independent fits
-  can leave, at a few times the cost of the collection. With `FALSE`,
-  `collection$refine()` can be called later.
+  automatically calls
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  afterwards. Default `TRUE`: the split and merge search repairs the
+  poor local optima that independent fits can leave, at a few times the
+  cost of the collection. With `FALSE`, `collection$refine()` can be
+  called later.
 
 - acceleration:
 

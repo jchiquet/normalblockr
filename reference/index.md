@@ -17,6 +17,39 @@ Main entry points for fitting a Normal-Block model and simulating data
 - [`generate_normal_block_mean_data()`](https://jchiquet.github.io/normalblockr/reference/generate_normal_block_mean_data.md)
   : Simulate Data from a Normal-Block-Mean Model
 
+## Exploring a fit
+
+Accessors and functions to select a model in a collection, read its
+network and check it, for the objects returned by normal_block(),
+normal_block_sequential() and normal_block_cv()
+
+- [`n_clusters()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
+  [`clustering()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
+  [`memberships()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
+  [`cluster_sizes()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
+  [`n_edges()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
+  [`criteria()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
+  : Accessors to Normal-Block Models and Collections
+- [`best_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  [`pick_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  : Select a Model in a Collection
+- [`latent_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
+  [`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
+  : Network of a Normal-Block Model
+- [`within_block_correlations()`](https://jchiquet.github.io/normalblockr/reference/within_block_correlations.md)
+  : Within-Block Correlations of a Variance-Block Model
+- [`heldout_loglik()`](https://jchiquet.github.io/normalblockr/reference/heldout_loglik.md)
+  : Held-Out Log-Likelihood of a Normal-Block Model
+- [`stage()`](https://jchiquet.github.io/normalblockr/reference/stage.md)
+  : One Stage of a Sequential Fit
+- [`nobs(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
+  [`nobs(`*`<NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
+  [`nobs(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
+  [`nobs(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
+  : Number of Observations of a Normal-Block Fit
+
 ## Model and data classes
 
 R6 classes returned by normal_block(). NormalBlockData wraps the
@@ -78,7 +111,8 @@ subclass)
 - [`coef(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/coef.NormalBlockBase.md)
   : Extract Model Coefficients
 - [`fitted(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/fitted.NormalBlockBase.md)
-  : Extract Fitted Values
+  [`residuals(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/fitted.NormalBlockBase.md)
+  : Extract Fitted Values and Residuals
 - [`predict(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/predict.NormalBlockBase.md)
   : Predict Method for Normal-Block Models
 - [`sigma(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/sigma.NormalBlockBase.md)
@@ -110,8 +144,19 @@ subclass)
   Models
 - [`print(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/print.normal_block_sequential.md)
   : Print a Sequential Mean-then-Variance Fit
+- [`summary(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/summary.normal_block_sequential.md)
+  [`print(`*`<summary.normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/summary.normal_block_sequential.md)
+  : Summarize a Sequential Fit
+- [`fitted(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/fitted.normal_block_sequential.md)
+  [`residuals(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/fitted.normal_block_sequential.md)
+  : Fitted Values and Residuals of a Sequential Fit
+- [`plot(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/plot.normal_block_sequential.md)
+  : Plot a Sequential Fit
 - [`print(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/print.normal_block_cv.md)
   : Print a Cross-Validated Log-Likelihood
+- [`summary(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/summary.normal_block_cv.md)
+  [`print(`*`<summary.normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/summary.normal_block_cv.md)
+  : Summarize a Cross-Validated Log-Likelihood
 - [`plot(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/plot.normal_block_cv.md)
   : Plot a Cross-Validated Log-Likelihood
 

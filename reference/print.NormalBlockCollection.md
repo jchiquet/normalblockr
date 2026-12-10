@@ -38,8 +38,7 @@ print(models)
 #>   4 model(s) explored
 #>     q ranging from 2 to 5 
 #> ===========================================================================
-#> * Useful fields
-#>     $models, $criteria
-#> * Useful methods
-#>     print(), summary(), plot(), $get_best_model()
+#> * Select a model: best_model(), pick_model()
+#> * Accessors: n_clusters(), n_edges(), criteria(), clustering()
+#> * Methods: summary(), plot(), logLik(), BIC(), nobs()
 ```
