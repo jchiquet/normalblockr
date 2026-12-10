@@ -99,7 +99,7 @@ plot(m_unknown)
 ```
 
 ```{r unknown-best}
-m_unknown$get_best_model("EBIC")
+best_model(m_unknown, "EBIC")
 ```
 
 ### Sparse network
@@ -108,8 +108,8 @@ Treating a clustering as fixed (known, or selected above), explore a path of gra
 
 ```{r sparse}
 m_sparse <- normal_block(data, blocks = group, sparsity = TRUE)
-sp_best  <- m_sparse$get_best_model("BIC")
-sp_best$plot_network()
+sp_best  <- best_model(m_sparse, "BIC")
+plot_network(sp_best)
 ```
 
 ### Zero-inflated data
@@ -124,7 +124,7 @@ X_zi    <- model.matrix(~ 1 + temperature_med, data = onema$covariates)
 Y_zi    <- log(1 + onema$biomass)
 data_zi <- NormalBlockData$new(Y_zi, X_zi)
 m_zi    <- normal_block(data_zi, blocks = 2:8, zero_inflation = TRUE)
-m_zi$get_best_model("ICL")
+best_model(m_zi, "ICL")
 ```
 
 ## Learning more

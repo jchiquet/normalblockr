@@ -161,13 +161,13 @@ sigma(my_NB)
 Within a cluster, the model makes every pair of variables co-vary positively. `within_block_correlations()` compares the empirical correlations of the residuals with those the model implies, block by block, to check this on a given clustering:
 
 ```{r, simulation1-NB1-within}
-my_NB$within_block_correlations()
+within_block_correlations(my_NB)
 ```
 
 The inter-cluster association network can be visualized with the `plot_network()` function, or extracted as a matrix with `latent_network()`.
 
 ```{r, simulation1-NB1-plot_network}
- my_NB$plot_network()
+plot_network(my_NB)
 ```
 
 
@@ -180,10 +180,10 @@ my_NB <- normal_block(data = my_data,
 print(my_NB)
 plot(my_NB)
 ```
-The clustering inferred by `normal_block()` can be compared with the true clustering, when it is known:
+The clustering inferred by `normal_block()`, returned by `clustering()`, can be compared with the true clustering, when it is known:
 
 ```{r, simulation1-ARI}
-aricode::ARI(my_NB$clustering, apply(my_nb_data$parameters$C, 1, which.max))
+aricode::ARI(clustering(my_NB), apply(my_nb_data$parameters$C, 1, which.max))
 ```
 
 
@@ -208,12 +208,12 @@ A specific model can be selected either by its number of clusters or as the best
 plot(my_NB_unknown)
 ```
 
-Model selection is done with `get_model()` when a specific number of clusters is required, and with `get_best_model()` to select the best model for a given criterion.
+Model selection is done with `pick_model()` when a specific number of clusters is required, and with `best_model()` to select the best model for a given criterion. `n_clusters()` gives the number of clusters of a model, or of every model of a collection.
 
 ```{r, simulation1-NB3-model-selection}
-myNB_6   <- my_NB_unknown$get_model(6)
-myNB_BIC <- my_NB_unknown$get_best_model("BIC")
-myNB_BIC$q
+myNB_6   <- pick_model(my_NB_unknown, q = 6)
+myNB_BIC <- best_model(my_NB_unknown, "BIC")
+n_clusters(myNB_BIC)
 ```
 
 The criteria above rest on penalties. Cross-validation offers a penalty-free alternative: `normal_block_cv()` fits the collection on all folds but one and computes the exact log-likelihood of the left-out observations (for the variance-block model, the marginal over the latent factors, computed at the selected partition). It typically plateaus beyond the true number of clusters, so the one-standard-error rule picks the smallest $q$ within one standard error of the best.
@@ -241,7 +241,7 @@ my_NB_sparse_high <- normal_block(data = my_data,
                                   blocks = my_nb_data$parameters$C,
                                   sparsity = 0.2,
                                   control = NB_control(verbose = FALSE))
-c(low = my_NB_sparse_low$n_edges, high = my_NB_sparse_high$n_edges)
+c(low = n_edges(my_NB_sparse_low), high = n_edges(my_NB_sparse_high))
 ```
 
 It is usually hard to know a priori which penalty is best. `normal_block()` can instead explore a range of penalties by setting `sparsity = TRUE`, which returns a collection of Normal-Block models, one per penalty. The criteria can then be plotted as a function of the penalty, using `plot()`.
@@ -254,35 +254,35 @@ my_NB_sparse <- normal_block(data = my_data,
 plot(my_NB_sparse)
 ```
 
-A penalty is selected as a number of clusters is, with `get_model()` and `get_best_model()`. The penalized criteria tend to favour weak penalties, hence dense networks. Stability selection (StARS) refits the path on subsamples of the observations, the clustering being held fixed, and keeps the smallest penalty whose network is stable enough; it is usually better suited to reading the network.
+A penalty is selected as a number of clusters is, with `pick_model()` and `best_model()`. The penalized criteria tend to favour weak penalties, hence dense networks. Stability selection (StARS) refits the path on subsamples of the observations, the clustering being held fixed, and keeps the smallest penalty whose network is stable enough; it is usually better suited to reading the network.
 
 ```{r, simulation1-NB-changing-sparsity-model-selection, warning = FALSE}
-myNB_sparse_BIC   <- my_NB_sparse$get_best_model("BIC")
+myNB_sparse_BIC   <- best_model(my_NB_sparse, "BIC")
 set.seed(1)
-myNB_sparse_StARS <- my_NB_sparse$get_best_model("StARS")
-c(BIC = myNB_sparse_BIC$n_edges, StARS = myNB_sparse_StARS$n_edges)
+myNB_sparse_StARS <- best_model(my_NB_sparse, "StARS")
+c(BIC = n_edges(myNB_sparse_BIC), StARS = n_edges(myNB_sparse_StARS))
 ```
 
 The edges selected by StARS can be compared with those of the simulated network:
 
 ```{r, simulation1-NB-stars-vs-truth}
 true_net  <- my_nb_data$parameters$Omega != 0
-stars_net <- as.matrix(myNB_sparse_StARS$latent_network("support")) != 0
+stars_net <- as.matrix(latent_network(myNB_sparse_StARS, "support")) != 0
 table(simulated = true_net[upper.tri(true_net)], StARS = stars_net[upper.tri(stars_net)])
 ```
 
 ```{r, simulation1-NB-stars-network}
-myNB_sparse_StARS$plot_network(layout = igraph::layout_with_fr)
+plot_network(myNB_sparse_StARS, layout = igraph::layout_with_fr)
 ```
 
-The penalty and the number of clusters can also vary jointly, by passing a range of values to `blocks` together with `sparsity = TRUE`. `get_model(q)` then returns the path of penalties for $q$ clusters, from which a penalty is selected as above.
+The penalty and the number of clusters can also vary jointly, by passing a range of values to `blocks` together with `sparsity = TRUE`. `pick_model(x, q = )` then returns the path of penalties for $q$ clusters, from which a penalty is selected as above.
 
 ```{r, simulation1-NB-sparse_unknown, warning = FALSE}
 my_NB_sparse_unknown <- normal_block(data = my_data,
                                      blocks = 5:7,
                                      sparsity = TRUE,
                                      control = NB_control(verbose = FALSE))
-my_NB_sparse_unknown$get_model(6)
+pick_model(my_NB_sparse_unknown, q = 6)
 ```
 
 ## With zero-inflated data
@@ -302,7 +302,7 @@ plot(my_NB_zi)
 
 The clustering inference may also be harder.
 ```{r, simulation2-ARI}
-aricode::ARI(my_NB_zi$clustering,
+aricode::ARI(clustering(my_NB_zi),
              apply(my_nb_data_zi$parameters$C, 1, which.max))
 ```
 

@@ -10,8 +10,8 @@
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = ex$parameters$C, zero_inflation = TRUE,
 #'                       control = NB_control(verbose = FALSE))
-#' model$clustering
-#' @export
+#' clustering(model)
+#' @keywords internal
 ZINormalBlockVarKnownClusters <- R6::R6Class(
   classname = "ZINormalBlockVarKnownClusters",
   inherit   = NormalBlockVarBase,

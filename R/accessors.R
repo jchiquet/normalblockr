@@ -205,10 +205,47 @@ nobs.normal_block_cv <- function(object, ...) nrow(attr(object, "per_observation
 #' sparsity path, or over q and the penalty; the closest penalty of the
 #' path when it is not on it. With a collection over q and the penalty,
 #' leaving it out gives the whole sparsity path at that q.
-#' @param ... passed to the R6 method: `stability` for `best_model(crit =
-#' "StARS")`; `trial_niter`, `max_candidates`, `directions`, `verbose` and
-#' `split_rule` for `refine()`; `subsamples` and `n_subsamples` for
-#' `stability_selection()`.
+#' @param ... further arguments, listed in the sections below:
+#' `stability` for `best_model(crit = "StARS")`; `trial_niter`,
+#' `max_candidates`, `directions`, `split_rule` and `verbose` for `refine()`;
+#' `subsamples` and `n_subsamples` for `stability_selection()`.
+#'
+#' @section Refining a collection over q:
+#' The models of a collection over q are fitted independently, each from its
+#' own initial clustering, and can stop at a poor local optimum. `refine()`
+#' seeds each model from its neighbours: a cluster of the model with q - 1
+#' clusters is split, two clusters of the model with q + 1 are merged. A few
+#' candidates are optimized briefly, the best one fully, and it replaces the
+#' model only if it lowers the deviance, so `refine()` never degrades a
+#' model. Only the values of q whose neighbours are in the collection are
+#' refined. [normal_block()] calls it by default (`refine` in
+#' [NB_control()]). Its arguments are:
+#' - `trial_niter`: the number of iterations of the brief optimization of
+#'   each candidate (2 by default);
+#' - `max_candidates`: the number of pairs of clusters tried for a merge (30
+#'   by default), chosen as the most promising ones; `Inf` tries them all;
+#' - `directions`: `"split"`, `"merge"` or both (the default);
+#' - `split_rule`: how a cluster is split, `"kmeans"` (the default of the
+#'   variance-block family) or `"noise"` (that of the mean-block family);
+#' - `verbose`: whether to report, for each q, whether a candidate improved
+#'   the model. By default, the `verbose` setting of the collection.
+#'
+#' @section Stability selection along a sparsity path:
+#' The penalized criteria tend to keep many edges. StARS (Liu et al., 2010)
+#' refits the path on subsamples of the observations, with the clustering
+#' held fixed, and records how often each edge is selected at each penalty.
+#' `best_model(x, "StARS", stability = 0.9)` then returns the model with the
+#' smallest penalty whose network reaches the required stability, 0.9 by
+#' default, or the most stable model when none does. `stability_selection()`
+#' runs the subsampling, and `best_model()` calls it when it has not run
+#' yet. Its arguments are:
+#' - `n_subsamples`: the number of subsamples (10 by default), of size
+#'   `10 * sqrt(n)` when n is at least 144, `0.8 * n` otherwise;
+#' - `subsamples`: a list of vectors of observation indices, which replaces
+#'   the random subsamples.
+#' @references Liu, H., Roeder, K. and Wasserman, L. (2010). Stability
+#' approach to regularization selection (StARS) for high dimensional
+#' graphical models. *Advances in Neural Information Processing Systems*, 23.
 #' @return
 #' * `best_model()`, `pick_model()`: a fitted model (or, for `pick_model()`
 #'   without `sparsity` on a collection over q and the penalty, a sparsity

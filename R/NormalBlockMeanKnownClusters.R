@@ -10,7 +10,7 @@
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = ex$parameters$C, model = "mean")
 #' plot(model)
-#' @export
+#' @keywords internal
 NormalBlockMeanKnownClusters <- R6::R6Class(
   classname = "NormalBlockMeanKnownClusters",
   inherit   = NormalBlockMeanBase,

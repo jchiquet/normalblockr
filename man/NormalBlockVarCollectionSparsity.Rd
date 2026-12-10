@@ -13,8 +13,9 @@ ex <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 data <- NormalBlockData$new(ex$Y, ex$X)
 models <- normal_block(data, blocks = ex$parameters$C, sparsity = TRUE,
                        control = NB_control(verbose = FALSE, n_sparsity_penalties = 5))
-models$get_best_model("BIC")$sparsity
+best_model(models, "BIC")$sparsity
 }
+\keyword{internal}
 \section{Super classes}{
 \code{\link[normalblockr:NormalBlockCollection]{NormalBlockCollection}} -> \code{\link[normalblockr:NormalBlockCollectionSparsity]{NormalBlockCollectionSparsity}} -> \code{NormalBlockVarCollectionSparsity}
 }

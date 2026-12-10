@@ -12,16 +12,23 @@ navbar:
       href: normal_block_models.pdf
 
 reference:
-- title: 'User-facing functions'
+- title: 'Fitting'
   desc: >
-    Main entry points for fitting a Normal-Block model and simulating data
+    Fit a Normal-Block model or a collection of them, in one or two stages,
+    or select the number of clusters by cross-validation
   contents:
     - '`normal_block`'
     - '`normal_block_sequential`'
     - '`normal_block_cv`'
     - '`NB_control`'
-    - '`generate_normal_block_var_data`'
-    - '`generate_normal_block_mean_data`'
+    - '`NormalBlockData`'
+
+- title: 'Fitted objects'
+  desc: >
+    What normal_block() returns, and the functions that apply to it
+  contents:
+    - '`normal_block_models`'
+    - '`normal_block_collections`'
 
 - title: 'Exploring a fit'
   desc: >
@@ -37,29 +44,21 @@ reference:
     - '`stage`'
     - '`nobs.NormalBlockBase`'
 
-- title: 'Model and data classes'
+- title: 'S3 methods'
   desc: >
-    R6 classes returned by normal_block(). NormalBlockData wraps the
-    responses and design matrix; NormalBlock{Var,Mean}*Clusters (optionally
-    ZI-prefixed) are single fitted models, with a known or unknown
-    clustering; NormalBlock{Var,Mean}Collection* are collections of models
-    explored over a range of q and/or sparsity penalties.
+    Standard methods (print, summary, plot, coef, fitted, logLik...) for each
+    kind of fitted object
   contents:
-    - '`NormalBlockData`'
-    - '`NormalBlockVarKnownClusters`'
-    - '`NormalBlockVarUnknownClusters`'
-    - '`NormalBlockMeanKnownClusters`'
-    - '`NormalBlockMeanUnknownClusters`'
-    - '`ZINormalBlockVarKnownClusters`'
-    - '`ZINormalBlockVarUnknownClusters`'
-    - '`ZINormalBlockMeanKnownClusters`'
-    - '`ZINormalBlockMeanUnknownClusters`'
-    - '`NormalBlockVarCollectionClusters`'
-    - '`NormalBlockVarCollectionSparsity`'
-    - '`NormalBlockVarCollectionClustersSparsity`'
-    - '`NormalBlockMeanCollectionClusters`'
-    - '`NormalBlockMeanCollectionSparsity`'
-    - '`NormalBlockMeanCollectionClustersSparsity`'
+    - '`model_methods`'
+    - '`collection_methods`'
+    - '`sequential_methods`'
+    - '`cv_methods`'
+
+- title: 'Simulation'
+  desc: ~
+  contents:
+    - '`generate_normal_block_var_data`'
+    - '`generate_normal_block_mean_data`'
 
 - title: 'Data sets'
   desc: ~
@@ -67,47 +66,3 @@ reference:
     - '`brca_rppa`'
     - '`onema`'
     - '`university`'
-
-- title: 'S3 methods'
-  desc: >
-    Standard extractors and methods for a fitted model (any NormalBlockBase
-    subclass) and for a collection of models (any NormalBlockCollection subclass)
-  contents:
-    - '`coef.NormalBlockBase`'
-    - '`fitted.NormalBlockBase`'
-    - '`predict.NormalBlockBase`'
-    - '`sigma.NormalBlockBase`'
-    - '`print.NormalBlockBase`'
-    - '`summary.NormalBlockBase`'
-    - '`print.summary.NormalBlockBase`'
-    - '`plot.NormalBlockBase`'
-    - '`logLik.NormalBlockBase`'
-    - '`BIC.NormalBlockBase`'
-    - '`plot.NormalBlockCollection`'
-    - '`print.NormalBlockCollection`'
-    - '`summary.NormalBlockCollection`'
-    - '`print.summary.NormalBlockCollection`'
-    - '`logLik.NormalBlockCollection`'
-    - '`BIC.NormalBlockCollection`'
-    - '`print.normal_block_sequential`'
-    - '`summary.normal_block_sequential`'
-    - '`fitted.normal_block_sequential`'
-    - '`plot.normal_block_sequential`'
-    - '`print.normal_block_cv`'
-    - '`summary.normal_block_cv`'
-    - '`plot.normal_block_cv`'
-
-- title: 'Internal'
-  desc: >
-    Abstract base classes and low-level helpers, documented for developers
-    and for the methods their subclasses inherit
-  contents:
-    - '`NormalBlockBase`'
-    - '`NormalBlockVarBase`'
-    - '`NormalBlockMeanBase`'
-    - '`NormalBlockCollection`'
-    - '`NormalBlockCollectionClusters`'
-    - '`NormalBlockCollectionSparsity`'
-    - '`NormalBlockCollectionClustersSparsity`'
-    - '`get_model`'
-    - '`isNB`'

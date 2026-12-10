@@ -15,7 +15,7 @@
 #' models <- normal_block(data, blocks = 3, sparsity = TRUE, model = "mean",
 #'                        control = NB_control(n_sparsity_penalties = 5))
 #' plot(models, criteria = c("BIC", "EBIC"))
-#' @export
+#' @keywords internal
 NormalBlockMeanCollectionSparsity <- R6::R6Class(
   classname = "NormalBlockMeanCollectionSparsity",
   inherit   = NormalBlockCollectionSparsity,

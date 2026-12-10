@@ -13,8 +13,8 @@
 #' Y <- ex$Y; Y[runif(length(Y)) < 0.2] <- 0
 #' data <- NormalBlockData$new(Y, ex$X)
 #' model <- normal_block(data, blocks = 3, model = "mean", zero_inflation = TRUE)
-#' model$clustering
-#' @export
+#' clustering(model)
+#' @keywords internal
 ZINormalBlockMeanUnknownClusters <- R6::R6Class(
   classname = "ZINormalBlockMeanUnknownClusters",
   inherit   = NormalBlockMeanBase,

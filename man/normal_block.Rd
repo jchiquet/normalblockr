@@ -31,16 +31,18 @@ collection along a path of penalties (see \code{\link[=NB_control]{NB_control()}
 \item{control}{a list of settings, built with \code{\link[=NB_control]{NB_control()}}.}
 
 \item{model}{the model family: \code{"var"} (the default) clusters the
-variables by how they covary, and infers a network between clusters (see
-\link{NormalBlockVarBase}); \code{"mean"} clusters them by how they respond to the
-covariates, \verb{mu_i = C B' X_i} (see \link{NormalBlockMeanBase}). Every
-combination of the other arguments is available for both families, except
-a penalty together with zero-inflation for the mean-block family, whose
-zero-inflated models have a diagonal or spherical Sigma.}
+variables by how they covary, and infers a network between clusters;
+\code{"mean"} clusters them by how they respond to the covariates,
+\verb{mu_i = C B' X_i}, and infers a network between variables (see
+\link{normal_block_models}). Every combination of the other arguments is
+available for both families, except a penalty together with
+zero-inflation for the mean-block family, whose zero-inflated models have
+a diagonal or spherical Sigma.}
 }
 \value{
-a fitted model (an R6 object, see the classes listed in the
-reference index), or a collection of fitted models.
+a fitted model (\link{normal_block_models}) or a collection of fitted
+models (\link{normal_block_collections}): R6 objects, explored with the
+functions listed in these pages.
 }
 \description{
 Fits a Normal-Block model, or a collection of them, by (variational) EM.
@@ -48,13 +50,27 @@ The arguments select the model: the family (\code{model}), whether the
 clustering is known (\code{blocks}), whether the network is penalized
 (\code{sparsity}) and whether Y is zero-inflated (\code{zero_inflation}).
 }
+\details{
+\code{blocks} and \code{sparsity} decide whether a single model or a collection is
+fitted:\tabular{lll}{
+   \code{blocks} \tab \code{sparsity} \tab Result \cr
+   a p x q matrix \tab \code{0} or a number \tab a model with this clustering \cr
+   a number q \tab \code{0} or a number \tab a model with q clusters, inferred \cr
+   a range of q \tab \code{0} or a number \tab a collection, one model per q \cr
+   a matrix or a number \tab \code{TRUE} \tab a collection along a path of penalties \cr
+   a range of q \tab \code{TRUE} \tab a collection, one path of penalties per q \cr
+}
+
+
+\code{model} and \code{zero_inflation} choose the kind of model, in every case.
+}
 \examples{
 ## Variance-block models over a range of q
 ex_data <- generate_normal_block_var_data(n = 100, p = 30, d = 1, q = 3)
 data <- NormalBlockData$new(ex_data$Y, ex_data$X)
 my_normal_block <- normal_block(data, blocks = 1:5)
 plot(my_normal_block)
-best <- my_normal_block$get_best_model("ICL")
+best <- best_model(my_normal_block, "ICL")
 plot(ex_data$Y, fitted(best)); abline(0, 1)
 ## the same with zero-inflation
 ex_data_zi <- generate_normal_block_var_data(n = 50, p = 30, d = 1, q = 3,

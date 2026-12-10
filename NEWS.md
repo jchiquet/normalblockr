@@ -20,6 +20,23 @@
 * `get_model()`, which builds the model `normal_block()` fits without
   fitting it, is no longer exported.
 
+## Documentation
+
+* The generators of the R6 classes of models and collections
+  (`NormalBlockVarKnownClusters`, `NormalBlockVarCollectionClusters`...) are
+  no longer exported, since `normal_block()` creates these objects. Their
+  class names are unchanged, so that `inherits()` still applies, and their
+  pages remain available for developers. `NormalBlockData` is still exported.
+* Two pages describe the objects returned by `normal_block()` and the
+  functions that apply to them: `?normal_block_models` and
+  `?normal_block_collections`. The page of `normal_block()` shows which
+  combination of arguments fits which object.
+* The methods of each kind of object are documented on a single page:
+  `?model_methods`, `?collection_methods`, `?sequential_methods` and
+  `?cv_methods`.
+* The vignettes, the README and the examples use the accessors and the new
+  functions instead of the fields and methods of the R6 objects.
+
 ## Checks of the arguments
 
 * The exported functions check their arguments before fitting, and stop with

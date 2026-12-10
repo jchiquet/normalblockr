@@ -14,8 +14,9 @@ Y <- ex$Y; Y[runif(length(Y)) < 0.2] <- 0
 data <- NormalBlockData$new(Y, ex$X)
 model <- normal_block(data, blocks = ex$parameters$C, model = "mean",
                       zero_inflation = TRUE)
-model$clustering
+clustering(model)
 }
+\keyword{internal}
 \section{Super classes}{
 \code{\link[normalblockr:NormalBlockBase]{NormalBlockBase}} -> \code{\link[normalblockr:NormalBlockMeanBase]{NormalBlockMeanBase}} -> \code{ZINormalBlockMeanKnownClusters}
 }

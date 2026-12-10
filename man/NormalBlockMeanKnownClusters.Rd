@@ -12,6 +12,7 @@ data <- NormalBlockData$new(ex$Y, ex$X)
 model <- normal_block(data, blocks = ex$parameters$C, model = "mean")
 plot(model)
 }
+\keyword{internal}
 \section{Super classes}{
 \code{\link[normalblockr:NormalBlockBase]{NormalBlockBase}} -> \code{\link[normalblockr:NormalBlockMeanBase]{NormalBlockMeanBase}} -> \code{NormalBlockMeanKnownClusters}
 }

@@ -10,8 +10,8 @@
 #' ex <- generate_normal_block_mean_data(n = 50, p = 20, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = 3, model = "mean")
-#' model$clustering
-#' @export
+#' clustering(model)
+#' @keywords internal
 NormalBlockMeanUnknownClusters <- R6::R6Class(
   classname = "NormalBlockMeanUnknownClusters",
   inherit   = NormalBlockMeanBase,

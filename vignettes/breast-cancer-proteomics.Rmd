@@ -84,7 +84,7 @@ print(NB_prot_group)
 A known clustering should be checked against one property of the model: within a block, two variables are noisy copies of the same latent signal, so their correlation is necessarily positive. A block gathering anticorrelated proteins is misspecified, and would be better described as two blocks linked by a negative association. `within_block_correlations()` compares, block by block, the empirical correlations of the residuals with the ones the fitted model implies:
 
 ```{r, within-block-correlations}
-NB_prot_group$within_block_correlations()
+within_block_correlations(NB_prot_group)
 ```
 
 # Letting the model infer its own clustering
@@ -104,8 +104,8 @@ plot(NB_prot_subtype, criteria = c("deviance", "BIC", "ICL"))
 ```
 
 ```{r, model-selection}
-selected_NB <- NB_prot_subtype$get_best_model("ICL")
-paste0("ICL selects ", selected_NB$q, " clusters.")
+selected_NB <- best_model(NB_prot_subtype, "ICL")
+paste0("ICL selects ", n_clusters(selected_NB), " clusters.")
 ```
 
 # Refining the clustering
@@ -113,7 +113,7 @@ paste0("ICL selects ", selected_NB$q, " clusters.")
 Every model in the collection above was fitted independently, cold-started from its own clustering heuristic: on real data, it can settle into a milder local optimum than an incremental, neighbor-seeded search would. `refine()` tries, for every $q$ beyond the collection's extremes, a short split-and-reoptimize trial seeded from its already-fitted $q-1$ neighbor and/or a short merge-and-reoptimize trial seeded from its $q+1$ neighbor, keeping a candidate only if it strictly improves the deviance. It runs unconditionally over the whole range and discards whatever doesn't help, so it can only improve (or leave unchanged) each model it touches. `normal_block()` runs it by default (`NB_control(refine = TRUE)`); since we turned it off above, we call it explicitly:
 
 ```{r, refine}
-NB_prot_subtype$refine()
+refine(NB_prot_subtype)
 ```
 
 ```{r, plotting-criteria-refined, fig.width=7, fig.height=5}
@@ -121,8 +121,8 @@ plot(NB_prot_subtype, criteria = c("deviance", "BIC", "ICL"))
 ```
 
 ```{r, model-selection-refined}
-selected_NB_refined <- NB_prot_subtype$get_best_model("ICL")
-paste0("After refine(), ICL selects ", selected_NB_refined$q, " clusters.")
+selected_NB_refined <- best_model(NB_prot_subtype, "ICL")
+paste0("After refine(), ICL selects ", n_clusters(selected_NB_refined), " clusters.")
 ```
 
 On this dataset, `refine()` moves the ICL-selected number of clusters, a reminder that the collection-wide local search is not just cosmetic: a clustering that looked locally optimal in isolation can still be improved once its neighbors in $q$ are available as alternative starting points.
@@ -132,7 +132,7 @@ On this dataset, `refine()` moves the ICL-selected number of clusters, a reminde
 The association network $\Omega$ of the ICL-selected model above is dense (no penalty was applied), which makes it hard to read directly. Treating that clustering as fixed, we refit the model with the graphical-lasso penalty on $\Omega$ explored over a path of values (`sparsity = TRUE`). Along such a path, some fits may stop at the iteration cap with a warning; they are not shown here.
 
 ```{r, sparsify, warning = FALSE}
-group_selected <- model.matrix(~ 0 + factor(selected_NB_refined$clustering))
+group_selected <- model.matrix(~ 0 + factor(clustering(selected_NB_refined)))
 NB_prot_sparse <- normal_block(data_subtype, blocks = group_selected, sparsity = TRUE,
                                control = NB_control(min_ratio = 0.001, verbose = FALSE))
 ```
@@ -144,21 +144,21 @@ plot(NB_prot_sparse, c("EBIC", "deviance"))
 The criteria favour weak penalties, hence dense networks: the EBIC keeps many of the possible edges.
 
 ```{r, sparse-model-selection}
-sparse_ebic <- NB_prot_sparse$get_best_model("EBIC")
-paste0("EBIC keeps ", sparse_ebic$n_edges, " edges out of ", choose(sparse_ebic$q, 2), ".")
+sparse_ebic <- best_model(NB_prot_sparse, "EBIC")
+paste0("EBIC keeps ", n_edges(sparse_ebic), " edges out of ", choose(n_clusters(sparse_ebic), 2), ".")
 ```
 
 Stability selection (StARS) is better suited to reading the network. It refits the path on subsamples of the observations, the clustering being held fixed, and keeps the smallest penalty whose network is stable enough:
 
 ```{r, sparse-stars, warning = FALSE}
 set.seed(1)
-sparse_stars <- NB_prot_sparse$get_best_model("StARS")
-paste0("StARS keeps ", sparse_stars$n_edges, " edges.")
+sparse_stars <- best_model(NB_prot_sparse, "StARS")
+paste0("StARS keeps ", n_edges(sparse_stars), " edges.")
 ```
 
 ```{r, plot-network-sparse, fig.width=6, fig.height=5}
-sparse_stars$plot_network(node.labels = seq_len(sparse_stars$q), remove.isolated = TRUE,
-                          layout = igraph::layout_with_fr)
+plot_network(sparse_stars, node.labels = seq_len(n_clusters(sparse_stars)), remove.isolated = TRUE,
+             layout = igraph::layout_with_fr)
 ```
 
 The width of an edge is proportional to the absolute partial correlation between the two clusters, positive in red and negative in turquoise, and the size of a node to that of its cluster; isolated clusters are not drawn.

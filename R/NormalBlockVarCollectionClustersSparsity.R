@@ -13,8 +13,8 @@
 #' data <- NormalBlockData$new(ex$Y, ex$X)
 #' models <- normal_block(data, blocks = 2:3, sparsity = TRUE,
 #'                        control = NB_control(verbose = FALSE, n_sparsity_penalties = 3))
-#' models$get_best_model("BIC")$q
-#' @export
+#' n_clusters(best_model(models, "BIC"))
+#' @keywords internal
 NormalBlockVarCollectionClustersSparsity <- R6::R6Class(
   classname = "NormalBlockVarCollectionClustersSparsity",
   inherit   = NormalBlockCollectionClustersSparsity,

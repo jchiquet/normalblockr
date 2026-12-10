@@ -10,8 +10,9 @@ R6 class for a normal-block model with known clustering.
 ex <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 data <- NormalBlockData$new(ex$Y, ex$X)
 model <- normal_block(data, blocks = ex$parameters$C, control = NB_control(verbose = FALSE))
-model$clustering
+clustering(model)
 }
+\keyword{internal}
 \section{Super classes}{
 \code{\link[normalblockr:NormalBlockBase]{NormalBlockBase}} -> \code{\link[normalblockr:NormalBlockVarBase]{NormalBlockVarBase}} -> \code{NormalBlockVarKnownClusters}
 }
