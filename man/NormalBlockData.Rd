@@ -89,6 +89,7 @@ for the family default (see \code{for_family()})}
     \item \href{#method-NormalBlockData-initialize}{\code{NormalBlockData$new()}}
     \item \href{#method-NormalBlockData-for_family}{\code{NormalBlockData$for_family()}}
     \item \href{#method-NormalBlockData-subset}{\code{NormalBlockData$subset()}}
+    \item \href{#method-NormalBlockData-print}{\code{NormalBlockData$print()}}
     \item \href{#method-NormalBlockData-ols_fit}{\code{NormalBlockData$ols_fit()}}
     \item \href{#method-NormalBlockData-zi_ols_fit}{\code{NormalBlockData$zi_ols_fit()}}
     \item \href{#method-NormalBlockData-zi_fit}{\code{NormalBlockData$zi_fit()}}
@@ -183,6 +184,19 @@ again on these rows).
   }
   \subsection{Returns}{
     a \code{\link{NormalBlockData}} object
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-NormalBlockData-print"></a>}}
+\if{latex}{\out{\hypertarget{method-NormalBlockData-print}{}}}
+\subsection{\code{NormalBlockData$print()}}{
+  Prints the dimensions of the data, the covariates, the
+rescaling requested for Y and the proportion of zeros in Y.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{NormalBlockData$print()}
+    \if{html}{\out{</div>}}
   }
 }
 

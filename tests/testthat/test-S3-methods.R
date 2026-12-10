@@ -31,7 +31,7 @@ test_that("BIC.NormalBlockVarBase() matches model$BIC", {
 
 test_that("print.NormalBlockVarBase() reports the model type and criteria", {
   expect_output(print(model), model$who_am_I, fixed = TRUE)
-  expect_output(print(model), "Useful S3 methods")
+  expect_output(print(model), "Methods: summary\\(\\)")
   capture.output(expect_invisible(print(model)))
   ## the model type ends with a period, without a space
   expect_false(any(grepl(" \\.$", capture.output(print(model)))))

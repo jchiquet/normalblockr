@@ -16,8 +16,7 @@ Invisibly returns \code{x}.
 }
 \description{
 Print a short summary of a fitted normal-block model: model
-type, goodness-of-fit criteria, and the useful fields/methods to explore
-it further.
+type, goodness-of-fit criteria, and the functions to explore it further.
 }
 \examples{
 ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)

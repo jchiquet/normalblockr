@@ -95,6 +95,41 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
             class = c("normal_block_cv", "data.frame"))
 }
 
+#' @title Summarize a Cross-Validated Log-Likelihood
+#' @description The selected numbers of clusters and the table of held-out
+#' log-likelihoods.
+#' @param object an object of class `normal_block_cv`, from [normal_block_cv()]
+#' @param x an object of class `summary.normal_block_cv`
+#' @param ... not used, only here for S3 compatibility
+#' @return `summary()`: an object of class `summary.normal_block_cv`, a list
+#' with the q selected by the one-standard-error rule (`best`), the q
+#' maximizing the held-out log-likelihood (`best_max`), the number of
+#' observations and of folds, and the `table` of held-out log-likelihoods.
+#' `print()`: `x`, invisibly.
+#' @examples
+#' ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
+#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' set.seed(1)
+#' cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
+#' summary(cv)
+#' @export
+summary.normal_block_cv <- function(object, ...) {
+  structure(list(best = attr(object, "best"), best_max = attr(object, "best_max"),
+                 n = nobs(object), n_folds = length(unique(attr(object, "folds"))),
+                 table = as.data.frame(unclass(object))[c("q", "loglik", "se")]),
+            class = "summary.normal_block_cv")
+}
+
+#' @rdname summary.normal_block_cv
+#' @export
+print.summary.normal_block_cv <- function(x, ...) {
+  cat("Cross-validated log-likelihood over", x$n, "observations,", x$n_folds, "folds\n")
+  cat("  q selected (one-standard-error rule):", x$best, "\n")
+  cat("  q maximizing the held-out log-likelihood:", x$best_max, "\n")
+  print(x$table, row.names = FALSE)
+  invisible(x)
+}
+
 #' @title Print a Cross-Validated Log-Likelihood
 #' @param x an object of class `normal_block_cv`, from [normal_block_cv()]
 #' @param ... not used, only here for S3 compatibility

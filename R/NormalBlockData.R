@@ -197,6 +197,21 @@ NormalBlockData <- R6::R6Class(
                           check_constant = check_constant)
     },
 
+    #' @description Prints the dimensions of the data, the covariates, the
+    #' rescaling requested for Y and the proportion of zeros in Y.
+    print = function() {
+      scaling <- if (is.null(self$scale)) "model family default (variance-block: yes, mean-block: no)"
+                 else if (self$scale) "yes" else "no"
+      cat("Data for a normal-block model\n")
+      cat("===========================================================================\n")
+      cat("  n =", self$n, "observations, p =", self$p, "variables, d =", self$d, "covariates\n")
+      if (!is.null(colnames(self$X)))
+        cat_wrapped(paste(colnames(self$X), collapse = ", "), label = "  covariates: ", indent = 14)
+      cat("  Y rescaled:", scaling, "\n")
+      cat("  zeros in Y:", paste0(signif(100 * mean(self$zeros), 3), "%"), "\n")
+      invisible(self)
+    },
+
     #' @description Ordinary-least-squares fit of Y on X, with its residuals
     #' and their covariance. Computed once and memoized.
     #' @return a list with `B` (d x p), `R` (n x p residuals) and `Sigma`

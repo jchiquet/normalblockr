@@ -69,7 +69,7 @@ sigma.NormalBlockBase <- function(object, ...){
   with_dimnames(S, network_nodes_names(object), network_nodes_names(object))
 }
 
-#' @title Extract Fitted Values
+#' @title Extract Fitted Values and Residuals
 #' @description Extract the fitted values of a normal-block model, on the
 #' original scale of Y. For the variance-block models, they include the
 #' posterior mean of the latent block signals, `X B + E[W] C'`; for the
@@ -78,16 +78,28 @@ sigma.NormalBlockBase <- function(object, ...){
 #' the observed zeros to 0.
 #' @param object An object of class NormalBlockBase.
 #' @param ... not used, only here for S3 compatibility
-#' @return A matrix of fitted values extracted from the object.
+#' @return An n x p matrix of fitted values, or of residuals.
 #' @examples
 #' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 #' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
 #' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 #' head(fitted(model)[, 1:5])
+#' head(residuals(model)[, 1:5])
 #' @export
 fitted.NormalBlockBase <- function(object, ...){
   stopifnot(isNB(object))
   with_dimnames(object$fitted, rownames(object$data$Y), colnames(object$data$Y))
+}
+
+#' @rdname fitted.NormalBlockBase
+#' @description `residuals()` returns `Y - fitted(object)`, on the original
+#' scale of Y.
+#' @importFrom stats residuals
+#' @export
+residuals.NormalBlockBase <- function(object, ...){
+  stopifnot(isNB(object))
+  with_dimnames(object$data$Y_original - object$fitted,
+                rownames(object$data$Y), colnames(object$data$Y))
 }
 
 
@@ -160,8 +172,7 @@ BIC.NormalBlockBase <- function(object, ...) {
 
 #' @title Print a Normal-Block Model
 #' @description Print a short summary of a fitted normal-block model: model
-#' type, goodness-of-fit criteria, and the useful fields/methods to explore
-#' it further.
+#' type, goodness-of-fit criteria, and the functions to explore it further.
 #' @param x An object of class NormalBlockBase.
 #' @param ... not used, only here for S3 compatibility
 #' @return Invisibly returns `x`.

@@ -1,5 +1,25 @@
 # normalblockr (development version)
 
+## Accessors and methods
+
+* New accessors, for models, collections and, where they apply, sequential
+  fits and cross-validations: `n_clusters()`, `clustering()`,
+  `memberships()`, `cluster_sizes()`, `n_edges()` and `criteria()`. They
+  return the corresponding fields, which remain available with `$`.
+* New functions equivalent to the R6 methods meant for users: `best_model()`
+  and `pick_model()` (`$get_best_model()`, `$get_model()`), `refine()`,
+  `stability_selection()`, `latent_network()`, `plot_network()`,
+  `within_block_correlations()` and `heldout_loglik()`.
+* New methods: `residuals()` and `nobs()` for models; `nobs()` for
+  collections; `summary()`, `plot()` (the cross-tabulation of the two
+  partitions), `fitted()`, `residuals()` and `nobs()` for sequential fits,
+  whose stages are extracted with `stage()`; `summary()` and `nobs()` for
+  cross-validations; a readable `print()` for `NormalBlockData`.
+* The printed models and collections list these functions instead of their
+  fields.
+* `get_model()`, which builds the model `normal_block()` fits without
+  fitting it, is no longer exported.
+
 ## Checks of the arguments
 
 * The exported functions check their arguments before fitting, and stop with

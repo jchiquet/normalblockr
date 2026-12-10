@@ -45,10 +45,4 @@ an R6 object: a model or a collection of models, not optimized yet.
 Creates, without fitting it, the model (or collection of models) that
 \code{\link[=normal_block]{normal_block()}} would fit for the same arguments.
 }
-\examples{
-ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-## the model is created but not fitted, unlike with normal_block()
-model <- get_model(data, blocks = 3, control = NB_control(verbose = FALSE))
-class(model)
-}
+\keyword{internal}
