@@ -72,6 +72,7 @@ We illustrate the known-/unknown-clusters and sparse variants on `brca_rppa`[^3]
 
 ```{r load}
 library(normalblockr)
+set.seed(1)
 data(brca_rppa)
 Y    <- as.matrix(brca_rppa$expr)
 X    <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
@@ -94,12 +95,12 @@ m_known
 Leave the clustering for the model to infer, over a range of candidate cluster counts explored as a collection (each model initialized by `kmeans`, then the whole collection polished by `refine()`), then select by ICL.
 
 ```{r unknown}
-m_unknown <- normal_block(data, blocks = 2:20)
+m_unknown <- normal_block(data, blocks = 2:30)
 plot(m_unknown)
 ```
 
 ```{r unknown-best}
-best_model(m_unknown, "EBIC")
+best_model(m_unknown, "ICL")
 ```
 
 ### Sparse network

@@ -84,6 +84,7 @@ Atlas, together with each sample’s PAM50 molecular subtype.
 
 ``` r
 library(normalblockr)
+set.seed(1)
 data(brca_rppa)
 Y    <- as.matrix(brca_rppa$expr)
 X    <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
@@ -129,11 +130,11 @@ cluster counts explored as a collection (each model initialized by
 by ICL.
 
 ``` r
-m_unknown <- normal_block(data, blocks = 2:20)
+m_unknown <- normal_block(data, blocks = 2:30)
 ```
 
     Fitting a collection of diagonal normal-block-var models over q 
-         refine(): improved 16 of 19 models
+         refine(): improved 26 of 29 models
 
     DONE
 
@@ -144,15 +145,15 @@ plot(m_unknown)
 ![](man/figures/README-unknown-1.png)
 
 ``` r
-best_model(m_unknown, "EBIC")
+best_model(m_unknown, "ICL")
 ```
 
-    A diagonal normal-block-var model with 19 unknown clusters.
+    A diagonal normal-block-var model with 28 unknown clusters.
     ===========================================================================
      nb_param  q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-         1186 19     171        0 -66262.16 132524.3 139444.7 139444.7 140451.7
+         1411 28     378        0 -65263.36 130526.7 138755.7 138755.7 141274.9
      niter
-        18
+        26
     ===========================================================================
     * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
         n_edges(), criteria(), latent_network(), plot_network()
@@ -209,7 +210,7 @@ best_model(m_zi, "ICL")
     A zero-inflated diagonal normal-block-var model with 4 unknown clusters.
     ===========================================================================
      nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-          197 4       6        0 -13523.7  27047.4 28220.75 28241.19 28237.38     8
+          197 4       6        0 -13523.7  27047.4 28220.75 28241.19 28237.38     7
     ===========================================================================
     * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
         n_edges(), criteria(), latent_network(), plot_network()
