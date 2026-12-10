@@ -1,4 +1,10 @@
-# normalblockr (development version)
+# normalblockr 1.1.0
+
+This release changes the user interface, not the models: the fits are the
+same as with 1.0.0. Fitted objects are explored with accessors and functions
+instead of the fields and methods of the R6 objects, the arguments are
+checked before fitting, and the documentation is organized around the fitted
+objects.
 
 ## Accessors and methods
 
@@ -124,7 +130,7 @@ Users of 0.3.0 will see different results on the same calls:
   signals, since a block can only gather positively co-varying variables.
 * `plot()` method for collections of models: the criteria against q or the
   penalty, or a heatmap over both (it wraps the collections' `$plot()`). The
-  model selected by each criterion is marked on its curve and labelled with
+  model selected by each criterion is marked on its curve and labeled with
   the criterion and the selected q or penalty, so that it is clear which
   dashed line belongs to which criterion.
 * New fields `penalty_terms` and `penalty` (the BIC penalty, group by

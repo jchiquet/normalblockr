@@ -141,7 +141,7 @@ NB_prot_sparse <- normal_block(data_subtype, blocks = group_selected, sparsity =
 plot(NB_prot_sparse, c("EBIC", "deviance"))
 ```
 
-The criteria favour weak penalties, hence dense networks: the EBIC keeps many of the possible edges.
+The criteria favor weak penalties, hence dense networks: the EBIC keeps many of the possible edges.
 
 ```{r, sparse-model-selection}
 sparse_ebic <- best_model(NB_prot_sparse, "EBIC")
