@@ -2,7 +2,8 @@
 
 normalblockr 1.1.0 is a minor release. It follows the review of the Journal
 of Statistical Software submission describing the package, whose replication
-code requires this version. The models and their results are unchanged.
+code requires this version. On complete data, the fits are the same as
+with 1.0.0.
 
 Main changes since 1.0.0 (see NEWS.md):
 
@@ -13,7 +14,9 @@ Main changes since 1.0.0 (see NEWS.md):
 * checks of the arguments of the exported functions, with informative error
   messages;
 * documentation organized around the fitted objects; the generators of the
-  R6 classes, which users never call, are no longer exported.
+  R6 classes, which users never call, are no longer exported;
+* missing values in the responses, assumed missing at random, handled by the
+  mechanism of the zero-inflated models.
 
 ## Test environments
 

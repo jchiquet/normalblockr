@@ -1,10 +1,10 @@
 # normalblockr 1.1.0
 
-This release changes the user interface, not the models: the fits are the
-same as with 1.0.0. Fitted objects are explored with accessors and functions
-instead of the fields and methods of the R6 objects, the arguments are
-checked before fitting, and the documentation is organized around the fitted
-objects.
+This release mostly changes the user interface. Fitted objects are explored
+with accessors and functions instead of the fields and methods of the R6
+objects, the arguments are checked before fitting, and the documentation is
+organized around the fitted objects. It also handles missing values in Y.
+On complete data, the fits are the same as with 1.0.0.
 
 ## Accessors and methods
 
