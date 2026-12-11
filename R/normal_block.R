@@ -5,7 +5,9 @@
 #' clustering is known (`blocks`), whether the network is penalized
 #' (`sparsity`) and whether Y is zero-inflated (`zero_inflation`).
 #' @param data a [NormalBlockData] object, holding the responses (Y, n x p),
-#' possibly with missing values, and the covariates (X, n x d).
+#' possibly with missing values, and the covariates (X, n x d). Missing
+#' values are handled by the zero-inflation mechanism, hence a zero-inflated
+#' class for the model (see the section "Missing values" of [NormalBlockData]).
 #' @param blocks the clustering of the variables: a p x q indicator matrix
 #' for a known clustering (e.g. `model.matrix(~ 0 + factor(labels))`), a
 #' single integer q for an unknown clustering into q clusters, or a vector of

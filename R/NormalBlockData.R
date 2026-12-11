@@ -15,10 +15,16 @@
 #' when the matrix handed to the model is no longer the one carrying the zeros
 #' (typically the residuals of a first stage, see [normal_block_sequential()]).
 #' @section Missing values:
-#' Y may have missing values (`NA`), assumed missing at random. The models
-#' are then fitted on the observed entries only, and [fitted()] predicts the
-#' missing ones from the observed entries of their row. A mean-block model
-#' then has a diagonal or spherical residual covariance, and no penalty.
+#' Y may have missing values (`NA`), assumed missing at random. They are
+#' handled by the mechanism of the zero-inflated models, which fit the
+#' Gaussian part of the model on some entries of Y only: the missing entries
+#' are left out as the zeros are. A model fitted on such data is thus an
+#' object of a zero-inflated class (`ZINormalBlock...`), with
+#' `zero_inflation = FALSE` and no zero-inflation probabilities unless
+#' `zero_inflation = TRUE` is asked for. [fitted()] predicts the missing
+#' entries from the observed entries of their row. As for the zero-inflated
+#' models, a mean-block model then has a diagonal or spherical residual
+#' covariance, and no penalty.
 #' @section Rescaling Y (`scale`):
 #' Each column of Y can be divided by its own standard deviation before
 #' fitting. `scale = NULL` (the default) leaves the choice to the model

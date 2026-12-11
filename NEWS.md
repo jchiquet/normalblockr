@@ -52,11 +52,14 @@
 ## Missing values
 
 * Y may have missing values, assumed missing at random. The models are
-  fitted on the observed entries only, by the masked (V)EM the zero-inflated
-  models already used, and `fitted()` predicts the missing entries from the
-  observed entries of their row. All the functions apply, cross-validation
-  and stability selection included. Mean-block models then have a diagonal or
-  spherical residual covariance, and no penalty.
+  fitted on the observed entries only, by the mechanism of the zero-inflated
+  models, which leave the missing entries out as they leave the zeros out. A
+  model fitted on such data is thus of a zero-inflated class (`ZI...`), with
+  `zero_inflation = FALSE` unless asked otherwise. `fitted()` predicts the
+  missing entries from the observed entries of their row. All the functions
+  apply, cross-validation and stability selection included. As for the
+  zero-inflated models, mean-block models then have a diagonal or spherical
+  residual covariance, and no penalty.
 
 # normalblockr 1.0.0
 

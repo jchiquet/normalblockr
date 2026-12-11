@@ -9,10 +9,16 @@ normal-block model.
 }
 \section{Missing values}{
 
-Y may have missing values (\code{NA}), assumed missing at random. The models
-are then fitted on the observed entries only, and \code{\link[=fitted]{fitted()}} predicts the
-missing ones from the observed entries of their row. A mean-block model
-then has a diagonal or spherical residual covariance, and no penalty.
+Y may have missing values (\code{NA}), assumed missing at random. They are
+handled by the mechanism of the zero-inflated models, which fit the
+Gaussian part of the model on some entries of Y only: the missing entries
+are left out as the zeros are. A model fitted on such data is thus an
+object of a zero-inflated class (\code{ZINormalBlock...}), with
+\code{zero_inflation = FALSE} and no zero-inflation probabilities unless
+\code{zero_inflation = TRUE} is asked for. \code{\link[=fitted]{fitted()}} predicts the missing
+entries from the observed entries of their row. As for the zero-inflated
+models, a mean-block model then has a diagonal or spherical residual
+covariance, and no penalty.
 }
 
 \section{Rescaling Y (\code{scale})}{
