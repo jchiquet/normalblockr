@@ -153,9 +153,7 @@ summary.NormalBlockBase <- function(object, ...) {
 #' @export
 print.summary.NormalBlockBase <- function(x, ...) {
   cat(paste0("A ", x$who_am_I, ".\n"))
-  cat("===========================================================================\n")
-  print(as.data.frame(round(x$criteria, digits = 3), row.names = ""))
-  cat("===========================================================================\n")
+  cat_criteria_table(x$criteria)
   cat_wrapped(paste(x$cluster_sizes, collapse = ", "), label = "* Cluster sizes: ")
   cat("* Network: ", x$n_edges, " edge(s), density = ",
       if (is.na(x$density)) NA else round(x$density, 3), "\n", sep = "")

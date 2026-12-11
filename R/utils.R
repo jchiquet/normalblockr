@@ -278,11 +278,24 @@ clustering_inits <- function(mydata, q_list, family, zero_inflation, control) {
 # clustering_init is a list or an explicit clustering.
 uses_best_of_inits <- function(control) identical(control$clustering_init, "best_of_inits")
 
+## a progress line rewritten in place, for the console; "" clears it
+cat_progress <- function(...) {
+  cat("\r", format(paste("\t", ...), width = 60), "\r", sep = "")
+  utils::flush.console()
+}
+
 ## prints text wrapped at the console width, after a label kept as is;
 ## continuation lines are indented
 cat_wrapped <- function(text, label = "", indent = 4) {
   cat(strwrap(text, width = getOption("width"),
               initial = label, prefix = strrep(" ", indent)), sep = "\n")
+}
+
+## prints the criteria table of a model between two rules of its own width
+cat_criteria_table <- function(criteria) {
+  lines <- utils::capture.output(print(as.data.frame(round(criteria, digits = 3), row.names = "")))
+  rule  <- strrep("=", max(nchar(lines)))
+  cat(rule, lines, rule, sep = "\n")
 }
 
 # Spherical precision pooled over the non-zero cells, from the per-variable
