@@ -1,24 +1,27 @@
 ## Submission
 
-normalblockr 1.0.0 is a major release. It accompanies a submission to the
-Journal of Statistical Software describing the package, whose replication
-code requires this version.
+normalblockr 1.1.0 is a minor release. It follows the review of the Journal
+of Statistical Software submission describing the package, whose replication
+code requires this version. On complete data, the fits are the same as
+with 1.0.0.
 
-Main changes since 0.3.0 (see NEWS.md):
+Main changes since 1.0.0 (see NEWS.md):
 
-* model-selection criteria aligned with the literature (one BIC penalty per
-  group of parameters; ICL completing the partition only);
-* new penalty-free selection tools: held-out log-likelihood and K-fold
-  cross-validation (`normal_block_cv()`); StARS for both model families;
-* defaults unified across the two model families (initialization, rescaling
-  of the data, local search after fitting a collection);
-* extractors (`coef()`, `sigma()`, `fitted()`, `predict()`) consistently on
-  the original scale of the data, with names.
+* accessors and functions (`n_clusters()`, `clustering()`, `best_model()`,
+  `pick_model()`, ...) to explore fitted objects, and new methods
+  (`residuals()`, `nobs()`, methods for sequential fits and
+  cross-validations);
+* checks of the arguments of the exported functions, with informative error
+  messages;
+* documentation organized around the fitted objects; the generators of the
+  R6 classes, which users never call, are no longer exported;
+* missing values in the responses, assumed missing at random, handled by the
+  mechanism of the zero-inflated models.
 
 ## Test environments
 
 * local: Ubuntu 24.04, R-release, GCC (`R CMD check --as-cran`)
-* win-builder: R-release (4.6.2), R-oldrelease (4.5.3), R-devel (2026-11-17 r90926): Status OK
+* win-builder: R-release, R-oldrelease, R-devel: TO BE COMPLETED
 * GitHub Actions: Ubuntu 26.04 (R-release, R-devel, R-oldrel-1), macOS 26
   arm64 (R-release), Windows Server 2025 (R-release)
 
@@ -26,9 +29,6 @@ Main changes since 0.3.0 (see NEWS.md):
 
 0 errors | 0 warnings | 0 notes attributable to the package.
 
-## Previous submission
+## Reverse dependencies
 
-The 0.3.0 ERROR on r-devel-linux-x86_64-fedora-gcc (`could not find function
-"initRefFields"`, through `sbm::estimateSimpleSBM()` and blockmodels'
-Reference Classes) came from an r-devel regression in `methods`, since
-resolved: all flavors are OK for 0.3.0.
+None.
