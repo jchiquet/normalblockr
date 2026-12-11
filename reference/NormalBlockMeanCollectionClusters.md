@@ -54,19 +54,17 @@ ex <- generate_normal_block_mean_data(n = 50, p = 20, d = 1, q = 3)
 data <- NormalBlockData$new(ex$Y, ex$X)
 models <- normal_block(data, blocks = 2:5, model = "mean")
 #> Fitting a collection of diagonal normal-block-mean models over q 
-#>   refine(): improved 3 of 4 models
+#>   refine(): improved 1 of 4 models
 #> 
 #> DONE
 plot(models, criteria = c("BIC", "ICL"))
 
 best_model(models)
 #> A diagonal normal-block-mean model with 3 unknown clusters.
-#> ==========================================================================
-#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>        25 3       0        0 -1436.551 2873.101 2978.056 2979.035 2978.056
-#>  niter
-#>      1
-#> ==========================================================================
+#> ==============================================================================
+#>  nb_param q n_edges sparsity    loglik deviance     BIC      ICL    EBIC niter
+#>        25 3       0        0 -1439.132 2878.265 2983.22 2984.247 2983.22     1
+#> ==============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),

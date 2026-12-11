@@ -124,5 +124,5 @@ model <- normal_block(data, blocks = 3, model = "mean", zero_inflation = TRUE)
 #> 
 #> DONE
 clustering(model)
-#>  [1] 3 1 1 2 2 3 1 2 3 3 1 1 3 2 2 3 1 1 1 2
+#>  [1] 2 1 1 3 3 2 1 3 2 2 3 1 2 3 3 2 1 1 1 3
 ```

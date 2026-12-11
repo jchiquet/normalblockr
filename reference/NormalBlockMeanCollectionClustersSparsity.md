@@ -62,9 +62,9 @@ best_model(models, "BIC")
 #> A full normal-block-mean model with 3 unknown clusters.
 #> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>        75 3      50     0.21 -1556.738 3113.476 3427.342 3428.273 3726.915
+#>        79 3      54    0.212 -1555.015  3110.03 3440.273 3441.061 3763.812
 #>  niter
-#>      8
+#>      6
 #> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()

@@ -113,7 +113,7 @@ and a variance-block cluster.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                         unknown clusters</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   variance-block stage: 2 clusters -- diagonal normal-block-var model with 2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                         unknown clusters</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ARI between the two partitions: 0.26 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ARI between the two partitions: 0.38 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   (near 0 means the two structures are unrelated, as is usual)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ===========================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> * Each stage: stage(x, "mean"), stage(x, "var")</span>
@@ -124,7 +124,7 @@ and a variance-block cluster.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A diagonal normal-block-mean model with 3 unknown clusters.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        25 3       0        0 -2359.682 4719.363 4835.128 4835.128 4835.128</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        25 3       0        0 -2362.206 4724.411 4840.177 4840.177 4840.177</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  niter</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
@@ -135,30 +135,30 @@ and a variance-block cluster.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A diagonal normal-block-var model with 2 unknown clusters.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        44 2       1        0 -2156.839 4313.679 4505.102 4505.236 4506.488</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        44 2       1        0 -2149.396 4298.793 4490.216 4490.223 4491.602</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  niter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      8</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> * Cluster sizes: 10, 10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> * Cluster sizes: 11, 9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> * Network: 1 edge(s), density = 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ARI between the two partitions: 0.26 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ARI between the two partitions: 0.38 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            [,1]     [,2]       [,3]     [,4]     [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,]  0.9190092 1.764924  1.0371457 3.148625 3.153778</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] -0.3721649 1.464475 -0.1281293 2.363508 2.230422</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -1.0271173 1.025402 -0.7228571 1.445076 1.230666</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,]  0.9647102 2.552955  1.0860690 4.506797 4.504910</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,]  0.6560171 1.702311  0.7999004 2.990580 2.969863</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] -0.6899903 3.053176 -0.3987656 5.007398 4.810435</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,]  0.8510904 1.757777  0.9807954 3.083157 3.109594</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] -0.3442262 1.533613 -0.1342158 2.392507 2.295332</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.8998307 1.076008 -0.6551924 1.443954 1.284629</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,]  0.9962825 2.400079  1.1207267 4.247552 4.292374</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,]  0.6631172 1.510807  0.8052009 2.676420 2.712683</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] -0.6595904 3.146820 -0.4175470 5.070020 4.917198</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             [,1]       [,2]        [,3]       [,4]       [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,]  1.37986517  1.7263544  0.06054854  0.2474587 -0.8171508</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.02966594 -1.0980555 -1.06228198  0.6360176 -0.4209669</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,]  0.12489984 -0.4574031 -0.83736034  0.3874214 -0.2347667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,]  0.44699352  0.5913622  1.32258739 -0.1448107  1.7037442</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] -1.31698662  0.1747333  1.46092739 -0.3627013  1.1763776</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] -0.46372895 -0.3150338 -0.53576540  1.0091665  1.0285245</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             [,1]        [,2]       [,3]        [,4]        [,5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,]  1.35138484  1.79911087  0.4086825  0.61112087 -0.61376776</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] -0.75661886 -0.71915201 -0.8411108  1.14266483  0.04417036</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.65151220 -0.13341185 -0.9933130  0.61001873  0.07039561</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,]  1.27075466  0.25477384  1.5304699 -0.06758091  1.48689281</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] -0.88898064  0.09636127  0.9408894 -0.69638777  0.99355902</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] -0.05124361 -0.66005707 -0.3284051  0.90711244  0.72130148</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sequential_methods-1.png" alt="" width="700" height="433"></span>
 </code></pre></div>

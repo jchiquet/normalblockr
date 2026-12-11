@@ -232,12 +232,10 @@ an input to <code><a href="../reference/normal_block.html">normal_block()</a></c
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">my_NB</span><span class="op">)</span></span>
 <span><span class="co">#&gt; A diagonal normal-block-var model with fixed clusters.</span></span>
-<span><span class="co">#&gt; ==========================================================================</span></span>
-<span><span class="co">#&gt;  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span></span>
-<span><span class="co">#&gt;       141 6      15        0 -2992.436 5984.873 6634.202 6634.202 6687.955</span></span>
-<span><span class="co">#&gt;  niter</span></span>
-<span><span class="co">#&gt;     13</span></span>
-<span><span class="co">#&gt; ==========================================================================</span></span>
+<span><span class="co">#&gt; ===============================================================================</span></span>
+<span><span class="co">#&gt;  nb_param q n_edges sparsity    loglik deviance      BIC      ICL    EBIC niter</span></span>
+<span><span class="co">#&gt;       141 6      15        0 -3018.334 6036.668 6685.997 6685.997 6739.75    11</span></span>
+<span><span class="co">#&gt; ===============================================================================</span></span>
 <span><span class="co">#&gt; * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),</span></span>
 <span><span class="co">#&gt;     n_edges(), criteria(), latent_network(), plot_network()</span></span>
 <span><span class="co">#&gt; * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),</span></span>
@@ -254,33 +252,31 @@ one row and column per cluster), <code><a href="https://rdrr.io/r/stats/fitted.v
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">my_NB</span><span class="op">)</span></span>
 <span><span class="co">#&gt; A diagonal normal-block-var model with fixed clusters.</span></span>
-<span><span class="co">#&gt; ==========================================================================</span></span>
-<span><span class="co">#&gt;  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span></span>
-<span><span class="co">#&gt;       141 6      15        0 -2992.436 5984.873 6634.202 6634.202 6687.955</span></span>
-<span><span class="co">#&gt;  niter</span></span>
-<span><span class="co">#&gt;     13</span></span>
-<span><span class="co">#&gt; ==========================================================================</span></span>
+<span><span class="co">#&gt; ===============================================================================</span></span>
+<span><span class="co">#&gt;  nb_param q n_edges sparsity    loglik deviance      BIC      ICL    EBIC niter</span></span>
+<span><span class="co">#&gt;       141 6      15        0 -3018.334 6036.668 6685.997 6685.997 6739.75    11</span></span>
+<span><span class="co">#&gt; ===============================================================================</span></span>
 <span><span class="co">#&gt; * Cluster sizes: 8, 4, 2, 11, 8, 7</span></span>
 <span><span class="co">#&gt; * Network: 15 edge(s), density = 1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">my_NB</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span>
-<span><span class="co">#&gt;           [,1]        [,2]      [,3]       [,4]      [,5]      [,6]</span></span>
-<span><span class="co">#&gt; [1,] 0.5510776  0.12961371 0.2095235 0.13766687 0.2246628 0.2411492</span></span>
-<span><span class="co">#&gt; [2,] 0.3216399 -0.01122783 0.4754282 0.09068495 0.4059407 0.3810120</span></span>
+<span><span class="co">#&gt;           [,1]        [,2]      [,3]      [,4]      [,5]      [,6]</span></span>
+<span><span class="co">#&gt; [1,] 0.5197270 0.133801167 0.2137110 0.1418543 0.2401034 0.2453367</span></span>
+<span><span class="co">#&gt; [2,] 0.3284179 0.004461164 0.4911172 0.1063739 0.4263735 0.3967010</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/sigma.html" class="external-link">sigma</a></span><span class="op">(</span><span class="va">my_NB</span><span class="op">)</span></span>
-<span><span class="co">#&gt;             Cluster_1   Cluster_2   Cluster_3  Cluster_4   Cluster_5</span></span>
-<span><span class="co">#&gt; Cluster_1  0.62347796 -0.43623360 -0.32956864  0.4442867 -0.01058644</span></span>
-<span><span class="co">#&gt; Cluster_2 -0.43623360  0.57230092  0.25693858 -0.4080763 -0.09945198</span></span>
-<span><span class="co">#&gt; Cluster_3 -0.32956864  0.25693858  0.57923613 -0.3160607 -0.03490604</span></span>
-<span><span class="co">#&gt; Cluster_4  0.44428668 -0.40807627 -0.31606073  0.6733761 -0.10671166</span></span>
-<span><span class="co">#&gt; Cluster_5 -0.01058644 -0.09945198 -0.03490604 -0.1067117  0.48680948</span></span>
-<span><span class="co">#&gt; Cluster_6 -0.30325153  0.20757959 -0.01256348 -0.3155552  0.08694436</span></span>
+<span><span class="co">#&gt;              Cluster_1   Cluster_2    Cluster_3  Cluster_4    Cluster_5</span></span>
+<span><span class="co">#&gt; Cluster_1  0.625145335 -0.45789157 -0.330340796  0.4161182  0.004651783</span></span>
+<span><span class="co">#&gt; Cluster_2 -0.457891568  0.60628347  0.292195595 -0.4287843 -0.045843878</span></span>
+<span><span class="co">#&gt; Cluster_3 -0.330340796  0.29219560  0.579505187 -0.3188967 -0.003757869</span></span>
+<span><span class="co">#&gt; Cluster_4  0.416118245 -0.42878429 -0.318896689  0.6200838 -0.153078180</span></span>
+<span><span class="co">#&gt; Cluster_5  0.004651783 -0.04584388 -0.003757869 -0.1530782  0.482793595</span></span>
+<span><span class="co">#&gt; Cluster_6 -0.314160969  0.24460537  0.036044440 -0.3342293  0.105034825</span></span>
 <span><span class="co">#&gt;             Cluster_6</span></span>
-<span><span class="co">#&gt; Cluster_1 -0.30325153</span></span>
-<span><span class="co">#&gt; Cluster_2  0.20757959</span></span>
-<span><span class="co">#&gt; Cluster_3 -0.01256348</span></span>
-<span><span class="co">#&gt; Cluster_4 -0.31555521</span></span>
-<span><span class="co">#&gt; Cluster_5  0.08694436</span></span>
-<span><span class="co">#&gt; Cluster_6  0.53526603</span></span></code></pre></div>
+<span><span class="co">#&gt; Cluster_1 -0.31416097</span></span>
+<span><span class="co">#&gt; Cluster_2  0.24460537</span></span>
+<span><span class="co">#&gt; Cluster_3  0.03604444</span></span>
+<span><span class="co">#&gt; Cluster_4 -0.33422931</span></span>
+<span><span class="co">#&gt; Cluster_5  0.10503483</span></span>
+<span><span class="co">#&gt; Cluster_6  0.54858562</span></span></code></pre></div>
 <p>Within a cluster, the model makes every pair of variables co-vary
 positively. <code><a href="../reference/within_block_correlations.html">within_block_correlations()</a></code> compares the
 empirical correlations of the residuals with those the model implies,
@@ -288,12 +284,12 @@ block by block, to check this on a given clustering:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/within_block_correlations.html">within_block_correlations</a></span><span class="op">(</span><span class="va">my_NB</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   block size  mean_cor   min_cor prop_negative model_cor</span></span>
-<span><span class="co">#&gt; 1     1    8 0.7867946 0.7120794             0 0.7814502</span></span>
-<span><span class="co">#&gt; 2     2    4 0.7539069 0.6872990             0 0.7397235</span></span>
-<span><span class="co">#&gt; 3     3    2 0.7566673 0.7566673             0 0.7609835</span></span>
-<span><span class="co">#&gt; 4     4   11 0.8370525 0.7644505             0 0.8362278</span></span>
-<span><span class="co">#&gt; 5     5    8 0.6910361 0.5859204             0 0.6835181</span></span>
-<span><span class="co">#&gt; 6     6    7 0.6974817 0.5929725             0 0.6930091</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     1    8 0.7728622 0.6740550             0 0.7674209</span></span>
+<span><span class="co">#&gt; 2     2    4 0.7707950 0.7116610             0 0.7572499</span></span>
+<span><span class="co">#&gt; 3     3    2 0.7695656 0.7695656             0 0.7676822</span></span>
+<span><span class="co">#&gt; 4     4   11 0.8170062 0.7463831             0 0.8141878</span></span>
+<span><span class="co">#&gt; 5     5    8 0.6946831 0.6030269             0 0.6857087</span></span>
+<span><span class="co">#&gt; 6     6    7 0.7171248 0.6187491             0 0.7111590</span></span></code></pre></div>
 <p>The inter-cluster association network can be visualized with the
 <code><a href="../reference/latent_network.html">plot_network()</a></code> function, or extracted as a matrix with
 <code><a href="../reference/latent_network.html">latent_network()</a></code>.</p>
@@ -316,9 +312,9 @@ simply be fixed via the <code>blocks</code> argument.</p>
 <span><span class="co">#&gt; A diagonal normal-block-var model with 6 unknown clusters.</span></span>
 <span><span class="co">#&gt; ==========================================================================</span></span>
 <span><span class="co">#&gt;  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span></span>
-<span><span class="co">#&gt;       146 6      15        0 -3060.826 6121.651 6789.425 6789.425 6843.177</span></span>
+<span><span class="co">#&gt;       146 6      15        0 -3086.581 6173.162 6840.935 6840.935 6894.688</span></span>
 <span><span class="co">#&gt;  niter</span></span>
-<span><span class="co">#&gt;     17</span></span>
+<span><span class="co">#&gt;     13</span></span>
 <span><span class="co">#&gt; ==========================================================================</span></span>
 <span><span class="co">#&gt; * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),</span></span>
 <span><span class="co">#&gt;     n_edges(), criteria(), latent_network(), plot_network()</span></span>
@@ -371,9 +367,9 @@ signals a poor local optimum: <code><a href="https://rdrr.io/r/base/print.html" 
 <span><span class="co">#&gt; * Select a model: best_model(), pick_model()</span></span>
 <span><span class="co">#&gt; * Accessors: n_clusters(), n_edges(), criteria(), clustering()</span></span>
 <span><span class="co">#&gt; * Methods: summary(), plot(), logLik(), BIC(), nobs()</span></span>
-<span><span class="co">#&gt; * Warning: the deviance increases with q at q = 8 </span></span>
+<span><span class="co">#&gt; * Warning: the deviance increases with q at q = 7, 8 </span></span>
 <span><span class="co">#&gt;     (nested models: a sign of poor local optima that refine() did not repair).</span></span></code></pre></div>
-<p>Here, a violation remains at q = 8, at the edge of the explored
+<p>Here, a violation remains at q = 7, 8, at the edge of the explored
 range, where refine() can only seed the model from its smaller
 neighbour; it does not affect the selected model.</p>
 <p>A specific model can be selected either by its number of clusters or
@@ -408,13 +404,13 @@ within one standard error of the best.</p>
 <span><span class="va">my_NB_cv</span></span>
 <span><span class="co">#&gt; Cross-validated log-likelihood, 5 folds (larger is better)</span></span>
 <span><span class="co">#&gt;  q    loglik       se</span></span>
-<span><span class="co">#&gt;  2 -7456.102 98.53288</span></span>
-<span><span class="co">#&gt;  3 -7115.930 81.07932</span></span>
-<span><span class="co">#&gt;  4 -6800.092 59.12987</span></span>
-<span><span class="co">#&gt;  5 -6574.333 49.84032</span></span>
-<span><span class="co">#&gt;  6 -6509.619 48.81802</span></span>
-<span><span class="co">#&gt;  7 -6513.367 48.99524</span></span>
-<span><span class="co">#&gt;  8 -6514.945 48.98522</span></span>
+<span><span class="co">#&gt;  2 -7411.048 85.71043</span></span>
+<span><span class="co">#&gt;  3 -7077.635 76.53842</span></span>
+<span><span class="co">#&gt;  4 -6775.717 67.59015</span></span>
+<span><span class="co">#&gt;  5 -6553.907 50.90229</span></span>
+<span><span class="co">#&gt;  6 -6493.623 49.79544</span></span>
+<span><span class="co">#&gt;  7 -6498.672 49.55779</span></span>
+<span><span class="co">#&gt;  8 -6496.936 49.39431</span></span>
 <span><span class="co">#&gt; Best: q = 6 (one-standard-error rule; maximum at q = 6)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_NB_cv</span><span class="op">)</span></span></code></pre></div>
 <p><img src="normal-block_files/figure-html/simulation1-NB3-cv-1.png" class="r-plt" alt="" width="576"></p>
@@ -450,7 +446,7 @@ larger the penalty, the sparser the network:</p>
 <span>                                  control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>low <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">my_NB_sparse_low</span><span class="op">)</span>, high <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">my_NB_sparse_high</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  low high </span></span>
-<span><span class="co">#&gt;   12    7</span></span></code></pre></div>
+<span><span class="co">#&gt;   12    8</span></span></code></pre></div>
 <p>It is usually hard to know a priori which penalty is best.
 <code><a href="../reference/normal_block.html">normal_block()</a></code> can instead explore a range of penalties by
 setting <code>sparsity = TRUE</code>, which returns a collection of
@@ -476,7 +472,7 @@ network.</p>
 <span><span class="va">myNB_sparse_StARS</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">my_NB_sparse</span>, <span class="st">"StARS"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>BIC <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">myNB_sparse_BIC</span><span class="op">)</span>, StARS <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">myNB_sparse_StARS</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   BIC StARS </span></span>
-<span><span class="co">#&gt;    13     7</span></span></code></pre></div>
+<span><span class="co">#&gt;    14    15</span></span></code></pre></div>
 <p>The edges selected by StARS can be compared with those of the
 simulated network:</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
@@ -484,9 +480,9 @@ simulated network:</p>
 <span><span class="va">stars_net</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="../reference/latent_network.html">latent_network</a></span><span class="op">(</span><span class="va">myNB_sparse_StARS</span>, <span class="st">"support"</span><span class="op">)</span><span class="op">)</span> <span class="op">!=</span> <span class="fl">0</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span>simulated <span class="op">=</span> <span class="va">true_net</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">true_net</span><span class="op">)</span><span class="op">]</span>, StARS <span class="op">=</span> <span class="va">stars_net</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">stars_net</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          StARS</span></span>
-<span><span class="co">#&gt; simulated FALSE TRUE</span></span>
-<span><span class="co">#&gt;     FALSE     5    1</span></span>
-<span><span class="co">#&gt;     TRUE      3    6</span></span></code></pre></div>
+<span><span class="co">#&gt; simulated TRUE</span></span>
+<span><span class="co">#&gt;     FALSE    6</span></span>
+<span><span class="co">#&gt;     TRUE     9</span></span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/latent_network.html">plot_network</a></span><span class="op">(</span><span class="va">myNB_sparse_StARS</span>, layout <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/layout_with_fr.html" class="external-link">layout_with_fr</a></span><span class="op">)</span></span></code></pre></div>
 <p><img src="normal-block_files/figure-html/simulation1-NB-stars-network-1.png" class="r-plt" alt="" width="700"></p>
@@ -505,7 +501,7 @@ clusters, from which a penalty is selected as above.</p>
 <span><span class="co">#&gt; A collection of diagonal normal-block-var models over sparsity penalties, with fixed q </span></span>
 <span><span class="co">#&gt; ===========================================================================</span></span>
 <span><span class="co">#&gt;   30 model(s) explored</span></span>
-<span><span class="co">#&gt;     sparsity ranging from 0.00444 to 0.444 </span></span>
+<span><span class="co">#&gt;     sparsity ranging from 0.00457 to 0.457 </span></span>
 <span><span class="co">#&gt; ===========================================================================</span></span>
 <span><span class="co">#&gt; * Select a model: best_model(), pick_model()</span></span>
 <span><span class="co">#&gt; * Accessors: n_clusters(), n_edges(), criteria(), clustering()</span></span>
@@ -573,7 +569,7 @@ Compared with the means of the columns:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>model   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted</a></span><span class="op">(</span><span class="va">my_NB_na</span><span class="op">)</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span> <span class="op">-</span> <span class="va">my_nb_data</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">column_means</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span> <span class="op">-</span> <span class="va">my_nb_data</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    model  columns </span></span>
-<span><span class="co">#&gt; 1.125119 2.362488</span></span></code></pre></div>
+<span><span class="co">#&gt; 1.147597 2.333328</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

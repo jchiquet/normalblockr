@@ -198,12 +198,10 @@ A summary of the results is accessible via
 
 print(my_NB)
 #> A diagonal normal-block-var model with fixed clusters.
-#> ==========================================================================
-#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>       141 6      15        0 -2992.436 5984.873 6634.202 6634.202 6687.955
-#>  niter
-#>     13
-#> ==========================================================================
+#> ===============================================================================
+#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL    EBIC niter
+#>       141 6      15        0 -3018.334 6036.668 6685.997 6685.997 6739.75    11
+#> ===============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
@@ -225,33 +223,31 @@ predicted means.
 
 summary(my_NB)
 #> A diagonal normal-block-var model with fixed clusters.
-#> ==========================================================================
-#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>       141 6      15        0 -2992.436 5984.873 6634.202 6634.202 6687.955
-#>  niter
-#>     13
-#> ==========================================================================
+#> ===============================================================================
+#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL    EBIC niter
+#>       141 6      15        0 -3018.334 6036.668 6685.997 6685.997 6739.75    11
+#> ===============================================================================
 #> * Cluster sizes: 8, 4, 2, 11, 8, 7
 #> * Network: 15 edge(s), density = 1
 coef(my_NB)[, 1:6]
-#>           [,1]        [,2]      [,3]       [,4]      [,5]      [,6]
-#> [1,] 0.5510776  0.12961371 0.2095235 0.13766687 0.2246628 0.2411492
-#> [2,] 0.3216399 -0.01122783 0.4754282 0.09068495 0.4059407 0.3810120
+#>           [,1]        [,2]      [,3]      [,4]      [,5]      [,6]
+#> [1,] 0.5197270 0.133801167 0.2137110 0.1418543 0.2401034 0.2453367
+#> [2,] 0.3284179 0.004461164 0.4911172 0.1063739 0.4263735 0.3967010
 sigma(my_NB)
-#>             Cluster_1   Cluster_2   Cluster_3  Cluster_4   Cluster_5
-#> Cluster_1  0.62347796 -0.43623360 -0.32956864  0.4442867 -0.01058644
-#> Cluster_2 -0.43623360  0.57230092  0.25693858 -0.4080763 -0.09945198
-#> Cluster_3 -0.32956864  0.25693858  0.57923613 -0.3160607 -0.03490604
-#> Cluster_4  0.44428668 -0.40807627 -0.31606073  0.6733761 -0.10671166
-#> Cluster_5 -0.01058644 -0.09945198 -0.03490604 -0.1067117  0.48680948
-#> Cluster_6 -0.30325153  0.20757959 -0.01256348 -0.3155552  0.08694436
+#>              Cluster_1   Cluster_2    Cluster_3  Cluster_4    Cluster_5
+#> Cluster_1  0.625145335 -0.45789157 -0.330340796  0.4161182  0.004651783
+#> Cluster_2 -0.457891568  0.60628347  0.292195595 -0.4287843 -0.045843878
+#> Cluster_3 -0.330340796  0.29219560  0.579505187 -0.3188967 -0.003757869
+#> Cluster_4  0.416118245 -0.42878429 -0.318896689  0.6200838 -0.153078180
+#> Cluster_5  0.004651783 -0.04584388 -0.003757869 -0.1530782  0.482793595
+#> Cluster_6 -0.314160969  0.24460537  0.036044440 -0.3342293  0.105034825
 #>             Cluster_6
-#> Cluster_1 -0.30325153
-#> Cluster_2  0.20757959
-#> Cluster_3 -0.01256348
-#> Cluster_4 -0.31555521
-#> Cluster_5  0.08694436
-#> Cluster_6  0.53526603
+#> Cluster_1 -0.31416097
+#> Cluster_2  0.24460537
+#> Cluster_3  0.03604444
+#> Cluster_4 -0.33422931
+#> Cluster_5  0.10503483
+#> Cluster_6  0.54858562
 ```
 
 Within a cluster, the model makes every pair of variables co-vary
@@ -264,12 +260,12 @@ model implies, block by block, to check this on a given clustering:
 
 within_block_correlations(my_NB)
 #>   block size  mean_cor   min_cor prop_negative model_cor
-#> 1     1    8 0.7867946 0.7120794             0 0.7814502
-#> 2     2    4 0.7539069 0.6872990             0 0.7397235
-#> 3     3    2 0.7566673 0.7566673             0 0.7609835
-#> 4     4   11 0.8370525 0.7644505             0 0.8362278
-#> 5     5    8 0.6910361 0.5859204             0 0.6835181
-#> 6     6    7 0.6974817 0.5929725             0 0.6930091
+#> 1     1    8 0.7728622 0.6740550             0 0.7674209
+#> 2     2    4 0.7707950 0.7116610             0 0.7572499
+#> 3     3    2 0.7695656 0.7695656             0 0.7676822
+#> 4     4   11 0.8170062 0.7463831             0 0.8141878
+#> 5     5    8 0.6946831 0.6030269             0 0.6857087
+#> 6     6    7 0.7171248 0.6187491             0 0.7111590
 ```
 
 The inter-cluster association network can be visualized with the
@@ -300,9 +296,9 @@ print(my_NB)
 #> A diagonal normal-block-var model with 6 unknown clusters.
 #> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>       146 6      15        0 -3060.826 6121.651 6789.425 6789.425 6843.177
+#>       146 6      15        0 -3086.581 6173.162 6840.935 6840.935 6894.688
 #>  niter
-#>     17
+#>     13
 #> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
@@ -364,13 +360,13 @@ my_NB_unknown
 #> * Select a model: best_model(), pick_model()
 #> * Accessors: n_clusters(), n_edges(), criteria(), clustering()
 #> * Methods: summary(), plot(), logLik(), BIC(), nobs()
-#> * Warning: the deviance increases with q at q = 8 
+#> * Warning: the deviance increases with q at q = 7, 8 
 #>     (nested models: a sign of poor local optima that refine() did not repair).
 ```
 
-Here, a violation remains at q = 8, at the edge of the explored range,
-where refine() can only seed the model from its smaller neighbour; it
-does not affect the selected model.
+Here, a violation remains at q = 7, 8, at the edge of the explored
+range, where refine() can only seed the model from its smaller
+neighbour; it does not affect the selected model.
 
 A specific model can be selected either by its number of clusters or as
 the best model for a given criterion (BIC, ICL or EBIC). The value of
@@ -418,13 +414,13 @@ my_NB_cv <- normal_block_cv(my_data, blocks = 2:8, folds = 5)
 my_NB_cv
 #> Cross-validated log-likelihood, 5 folds (larger is better)
 #>  q    loglik       se
-#>  2 -7456.102 98.53288
-#>  3 -7115.930 81.07932
-#>  4 -6800.092 59.12987
-#>  5 -6574.333 49.84032
-#>  6 -6509.619 48.81802
-#>  7 -6513.367 48.99524
-#>  8 -6514.945 48.98522
+#>  2 -7411.048 85.71043
+#>  3 -7077.635 76.53842
+#>  4 -6775.717 67.59015
+#>  5 -6553.907 50.90229
+#>  6 -6493.623 49.79544
+#>  7 -6498.672 49.55779
+#>  8 -6496.936 49.39431
 #> Best: q = 6 (one-standard-error rule; maximum at q = 6)
 plot(my_NB_cv)
 ```
@@ -462,7 +458,7 @@ my_NB_sparse_high <- normal_block(data = my_data,
                                   control = NB_control(verbose = FALSE))
 c(low = n_edges(my_NB_sparse_low), high = n_edges(my_NB_sparse_high))
 #>  low high 
-#>   12    7
+#>   12    8
 ```
 
 It is usually hard to know a priori which penalty is best.
@@ -500,7 +496,7 @@ set.seed(1)
 myNB_sparse_StARS <- best_model(my_NB_sparse, "StARS")
 c(BIC = n_edges(myNB_sparse_BIC), StARS = n_edges(myNB_sparse_StARS))
 #>   BIC StARS 
-#>    13     7
+#>    14    15
 ```
 
 The edges selected by StARS can be compared with those of the simulated
@@ -512,9 +508,9 @@ true_net  <- my_nb_data$parameters$Omega != 0
 stars_net <- as.matrix(latent_network(myNB_sparse_StARS, "support")) != 0
 table(simulated = true_net[upper.tri(true_net)], StARS = stars_net[upper.tri(stars_net)])
 #>          StARS
-#> simulated FALSE TRUE
-#>     FALSE     5    1
-#>     TRUE      3    6
+#> simulated TRUE
+#>     FALSE    6
+#>     TRUE     9
 ```
 
 ``` r
@@ -539,7 +535,7 @@ pick_model(my_NB_sparse_unknown, q = 6)
 #> A collection of diagonal normal-block-var models over sparsity penalties, with fixed q 
 #> ===========================================================================
 #>   30 model(s) explored
-#>     sparsity ranging from 0.00444 to 0.444 
+#>     sparsity ranging from 0.00457 to 0.457 
 #> ===========================================================================
 #> * Select a model: best_model(), pick_model()
 #> * Accessors: n_clusters(), n_edges(), criteria(), clustering()
@@ -622,7 +618,7 @@ column_means <- matrix(colMeans(Y_na, na.rm = TRUE), nrow(Y_na), ncol(Y_na), byr
 c(model   = sqrt(mean((fitted(my_NB_na)[is_missing] - my_nb_data$Y[is_missing])^2)),
   columns = sqrt(mean((column_means[is_missing] - my_nb_data$Y[is_missing])^2)))
 #>    model  columns 
-#> 1.125119 2.362488
+#> 1.147597 2.333328
 ```
 
 ## References
