@@ -474,9 +474,7 @@ NormalBlockBase <- R6::R6Class(
     #' @param model First line of the print output
     print = function(model = paste0("A ", self$who_am_I, ".\n")) {
       cat(model)
-      cat("===========================================================================\n")
-      print(as.data.frame(round(self$criteria, digits = 3), row.names = ""))
-      cat("===========================================================================\n")
+      cat_criteria_table(self$criteria)
       cat("* Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),\n")
       cat("    n_edges(), criteria(), latent_network(), plot_network()\n")
       cat("* Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),\n")

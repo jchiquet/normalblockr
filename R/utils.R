@@ -285,6 +285,13 @@ cat_wrapped <- function(text, label = "", indent = 4) {
               initial = label, prefix = strrep(" ", indent)), sep = "\n")
 }
 
+## prints the criteria table of a model between two rules of its own width
+cat_criteria_table <- function(criteria) {
+  lines <- utils::capture.output(print(as.data.frame(round(criteria, digits = 3), row.names = "")))
+  rule  <- strrep("=", max(nchar(lines)))
+  cat(rule, lines, rule, sep = "\n")
+}
+
 # Spherical precision pooled over the non-zero cells, from the per-variable
 # inverse variances dm1 of a masked fit and the numbers nY of non-zero cells
 # per variable: npY / sum_j ssq_j, with ssq_j = nY_j / dm1_j
