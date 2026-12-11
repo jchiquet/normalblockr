@@ -25,9 +25,11 @@ ZINormalBlockVarUnknownClusters <- R6::R6Class(
     #' @param sparsity to apply on variance matrix when calling GLASSO
     #' @param q required number of groups
     #' @param control structured list of more specific parameters
+    #' @param zero_inflation whether the model is zero-inflated: `FALSE`
+    #' fits the model without zero-inflation on data with missing values
     #' @return A new [`ZINormalBlockVarUnknownClusters`] object
-    initialize = function(data, q, sparsity = 0, control = NB_control()) {
-      super$initialize(data, q, sparsity, control, zero_inflation = TRUE)
+    initialize = function(data, q, sparsity = 0, control = NB_control(), zero_inflation = TRUE) {
+      super$initialize(data, q, sparsity, control, zero_inflation = zero_inflation)
     }
   ),
 
@@ -36,13 +38,13 @@ ZINormalBlockVarUnknownClusters <- R6::R6Class(
   ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   private = list(
     ## split(rule = "kmeans"): residuals of the non-zero-inflated cells only
-    split_target = function() (self$data$Y - self$data$X %*% private$B) * self$data$zeros_bar,
+    split_target = function() (self$data$Y - self$data$X %*% private$B) * private$mask,
 
     ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     ## Methods for heuristic inference -----------------------
 
     get_heuristic_parameters = function() {
-      zi_diag <- self$data$zi_ols_fit()
+      zi_diag <- self$data$masked_fit(private$zi)
       if (anyNA(private$C))
         private$C <- private$heuristic_clustering(zi_diag$R)
       private$C <- clip_probabilities(private$C)
@@ -72,7 +74,7 @@ ZINormalBlockVarUnknownClusters <- R6::R6Class(
       init <- private$optim_initialize()
       res  <- ZINormalBlockVarUnknownClusters_fit(
         Y = self$data$Y, X = self$data$X,
-        zeros_bar = self$data$zeros_bar, zi_cond_mean = private$ZI_cond_mean,
+        zeros_bar = private$mask, zi_cond_mean = private$ZI_cond_mean,
         B0 = init$B, dm1_0 = init$dm1, Omega0 = init$Omega,
         C0 = init$C, alpha0 = init$alpha, M0 = init$M, S0 = init$S,
         sparsity = self$sparsity, sparsity_weights = self$sparsity_weights,

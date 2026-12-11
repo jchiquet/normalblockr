@@ -34,19 +34,23 @@ NormalBlockMeanBase <- R6::R6Class(
       if (is.null(control$clustering_init)) control$clustering_init <- "kmeans"
       ## "diagonal" by default. Asking for sparsity means asking for off-diagonal
       ## structure, so it implies a full Sigma unless one was named explicitly.
+      masked <- zero_inflation || data$has_missing
       if (is.null(control$noise_covariance))
-        control$noise_covariance <- if (isTRUE(sparsity > 0) && !zero_inflation) "full" else "diagonal"
+        control$noise_covariance <- if (isTRUE(sparsity > 0) && !masked) "full" else "diagonal"
       private$res_covariance <- control$noise_covariance
       ## A full Sigma ties the variables together within each row, and the
-      ## zero-inflation mask leaves a different set of them observed in every
-      ## row: each row would then need its own submatrix inverse (a
-      ## missing-data EM rather than the reweighting the diagonal shape allows).
-      stopifnot(
-        "zero-inflated mean-block models only support noise_covariance = 'diagonal' or 'spherical'" =
-          !(zero_inflation && control$noise_covariance == "full"),
-        "sparsity > 0 is not available for zero-inflated mean-block models: it penalizes the off-diagonal terms of a full Sigma, which they do not carry" =
-          !(zero_inflation && isTRUE(sparsity > 0))
-      )
+      ## zero-inflation mask or the missing values leave a different set of
+      ## them observed in every row: each row would then need its own submatrix
+      ## inverse (a missing-data EM rather than the reweighting the diagonal
+      ## shape allows).
+      models <- if (zero_inflation) "zero-inflated mean-block models"
+                else "mean-block models fitted on data with missing values"
+      if (masked && control$noise_covariance == "full")
+        stop(models, " only support noise_covariance = 'diagonal' or 'spherical'", call. = FALSE)
+      if (masked && isTRUE(sparsity > 0))
+        stop("sparsity > 0 is not available for ", models,
+             ": it penalizes the off-diagonal terms of a full Sigma, which they do not carry",
+             call. = FALSE)
       stopifnot(
         "sparsity > 0 needs noise_covariance = 'full': a diagonal or spherical Sigma has no off-diagonal coefficient for the graphical lasso to penalize" =
           !(isTRUE(sparsity > 0) && control$noise_covariance != "full")
@@ -130,9 +134,9 @@ NormalBlockMeanBase <- R6::R6Class(
       else isTRUE(control$acceleration)
     },
     ## heldout_loglik() (NormalBlockBase): mean C B'X_i of the new rows, and
-    ## their Gaussian log-likelihoods with precision Omega. Zero-inflated
-    ## mean-block models have a diagonal Omega, so each non-zero cell
-    ## contributes independently.
+    ## their Gaussian log-likelihoods with precision Omega. `observed`: the
+    ## marginal of each row's observed (non-zero) cells, which contribute
+    ## independently when Omega is diagonal.
     heldout_mean = function(X, C) tcrossprod(X %*% private$B, C),
     heldout_rows = function(R, C, observed) {
       Omega <- private$Omega
@@ -141,8 +145,18 @@ NormalBlockMeanBase <- R6::R6Class(
         quad <- rowSums(tcrossprod(R, cO)^2)
         return(-0.5 * (ncol(R) * log(2 * pi) - 2 * sum(log(diag(cO))) + quad))
       }
-      w <- matrix(diag(Omega), nrow(R), ncol(R), byrow = TRUE)
-      rowSums(ifelse(observed, 0.5 * log(w / (2 * pi)) - 0.5 * w * R^2, 0))
+      if (private$res_covariance != "full") {
+        w <- matrix(diag(Omega), nrow(R), ncol(R), byrow = TRUE)
+        return(rowSums(ifelse(observed, 0.5 * log(w / (2 * pi)) - 0.5 * w * R^2, 0)))
+      }
+      Sigma <- chol2inv(chol(Omega))
+      vapply(seq_len(nrow(R)), function(i) {
+        o <- observed[i, ]
+        if (!any(o)) return(0)
+        cS <- chol(Sigma[o, o, drop = FALSE])
+        z  <- backsolve(cS, R[i, o], transpose = TRUE)
+        -0.5 * (sum(o) * log(2 * pi) + 2 * sum(log(diag(cS))) + sum(z^2))
+      }, numeric(1))
     },
     ## heuristics tried by best_of_inits()
     default_inits     = c("kmeans", "ward2", "spectral"),
@@ -200,12 +214,12 @@ NormalBlockMeanBase <- R6::R6Class(
 
     ## Variable-level least-squares fit the initialization starts from: one
     ## mean profile per variable (B) and the precision matrix of its
-    ## residuals, masked for zero-inflated models
+    ## residuals, masked for the models that see only some entries of Y
     variable_fit = function() {
-      if (private$zi) {
-        fit <- self$data$zi_ols_fit()
+      if (private$masked) {
+        fit <- self$data$masked_fit(private$zi)
         Omega <- if (private$res_covariance == "spherical")
-                   diag(zi_pooled_precision(fit$dm1, self$data$nY), self$p)
+                   diag(zi_pooled_precision(fit$dm1, colSums(private$mask)), self$p)
                  else private$omega_from_sigma(diag(1 / fit$dm1, self$p))
         list(B = fit$B, Omega = Omega)
       } else {
@@ -267,7 +281,7 @@ NormalBlockMeanBase <- R6::R6Class(
     #' set to 0
     fitted = function() {
       res <- tcrossprod(self$data$X %*% private$B, private$C)
-      if (private$zi) res <- res * self$data$zeros_bar
+      if (private$zi) res[self$data$zeros == 1] <- 0
       private$rescale_to_original(res)
     },
     #' @field sparsity_weights (weights associated to each pair of groups)

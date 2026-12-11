@@ -28,6 +28,8 @@ NormalBlockBase <- R6::R6Class(
     #' set by the ZI subclasses themselves, not meant to be set by the end user.
     #' When `FALSE`, the (costly) zero-inflation probability fit (`kappa`/`B0`)
     #' is skipped entirely, since it would otherwise never be used downstream.
+    #' The ZI subclasses also fit the models without zero-inflation on data
+    #' with missing values, with `zero_inflation = FALSE`.
     #' @return A new [`NormalBlockBase`] object
     initialize = function(data, q, sparsity = 0, control, zero_inflation = FALSE) {
       self$data <- data
@@ -39,6 +41,9 @@ NormalBlockBase <- R6::R6Class(
                   is.function(private$optimizer))
       private$approx <- control$heuristic
       private$zi <- zero_inflation
+      ## the entries of Y the Gaussian part sees, when not all of them are
+      private$masked <- zero_inflation || data$has_missing
+      if (private$masked) private$mask <- data$gaussian_mask(zero_inflation)
 
       ## control$clustering_init is either the name of a clustering heuristic
       ## or an actual clustering to use directly
@@ -74,6 +79,7 @@ NormalBlockBase <- R6::R6Class(
       }
 
       if (zero_inflation) private$fit_zi_component()
+      else if (private$masked) private$ZI_cond_mean <- 0
     },
 
     ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -278,15 +284,14 @@ NormalBlockBase <- R6::R6Class(
       C <- matrix(0, self$p, self$q)
       C[cbind(seq_len(self$p), self$clustering)] <- 1
       R <- Y - private$heldout_mean(newdata$X, C)
-      ll <- if (is.matrix(private$kappa)) {
+      ## the entries of newdata the Gaussian part sees, when not all of them are
+      observed <- if (private$zi || newdata$has_missing) newdata$gaussian_mask(private$zi) == 1
+      ll <- private$heldout_rows(R, C, observed)
+      if (private$zi) {
         stopifnot("newdata must have the same zero-inflation covariates" = ncol(newdata$X0) == nrow(private$B0))
         kappa <- if (all(private$kappa == 0)) matrix(0, newdata$n, self$p)
                  else stats::plogis(newdata$X0 %*% private$B0)
-        observed <- newdata$zeros == 0
-        private$heldout_rows(R, C, observed) +
-          rowSums(ifelse(observed, log1p(-kappa), log(kappa)))
-      } else {
-        private$heldout_rows(R, C, NULL)
+        ll <- ll + rowSums(ifelse(observed, log1p(-kappa), ifelse(newdata$zeros == 1, log(kappa), 0)))
       }
       ll <- ll - sum(log(s))
       if (per_observation) ll else sum(ll)
@@ -505,6 +510,8 @@ NormalBlockBase <- R6::R6Class(
     kappa             = NA, # matrix of zero-inflation probabilities
     B0                = NA, # zero-inflation regression matrix
     ZI_cond_mean      = NA, # fixed contribution of the ZI component to the log-likelihood
+    masked            = FALSE, # whether the Gaussian part sees only some entries of Y
+    mask              = NULL,  # n x p 0/1 matrix of these entries (see NormalBlockData$gaussian_mask())
     B                 = NA, # regression matrix
     C                 = NA, # the matrix of posterior probabilities (tau) or group affectation
     Omega             = NA, # precision matrix for clusters or variables
@@ -706,6 +713,8 @@ NormalBlockBase <- R6::R6Class(
               if (private$known_clusters) "fixed clusters" else paste(self$q, "unknown clusters")),
             collapse = " ")
     },
+    #' @field zero_inflation whether the model is zero-inflated
+    zero_inflation = function() private$zi,
     #' @field q number of blocks
     q = function() as.integer(ncol(private$C)),
     #' @field n_edges number of edges of the network (non null coefficient of the sparse precision matrix Omega)

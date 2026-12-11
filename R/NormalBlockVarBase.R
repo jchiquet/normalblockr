@@ -61,7 +61,7 @@ NormalBlockVarBase <- R6::R6Class(
     #' with fewer than two variables.
     within_block_correlations = function() {
       R <- self$data$Y - self$data$X %*% private$B
-      if (is.matrix(private$kappa)) R[self$data$zeros == 1] <- NA
+      if (private$masked) R[private$mask == 0] <- NA
       emp_cor   <- suppressWarnings(stats::cor(R, use = "pairwise.complete.obs"))
       Sigma_kk  <- diag(chol2inv(chol(private$Omega)))
       noise_var <- 1 / private$dm1
@@ -258,14 +258,15 @@ NormalBlockVarBase <- R6::R6Class(
              "spherical" = rep(1 / mean(ddiag), self$p))
     },
 
-    ## Masked counterpart for zero-inflated models: the per-variable inverse
-    ## variances of the masked least-squares fit, pooled over the non-zero
-    ## cells when the noise is spherical
+    ## Masked counterpart for the models that see only some entries of Y
+    ## (zero-inflation, missing values): the per-variable inverse variances of
+    ## the masked least-squares fit, pooled over these entries when the noise
+    ## is spherical
     zi_dm1 = function() {
-      fit <- self$data$zi_ols_fit()
+      fit <- self$data$masked_fit(private$zi)
       switch(private$res_covariance,
              "diagonal"  = fit$dm1,
-             "spherical" = rep(zi_pooled_precision(fit$dm1, self$data$nY), self$p))
+             "spherical" = rep(zi_pooled_precision(fit$dm1, colSums(private$mask)), self$p))
     },
 
     ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -298,12 +299,13 @@ NormalBlockVarBase <- R6::R6Class(
     B_original = function() private$rescale_to_original(private$B, power = 1),
     #' @field fitted Y values predicted by the model, in Y's original units:
     #' `X B`, plus the posterior mean of the latent block signals for (V)EM
-    #' fits, with the observed zeros of zero-inflated models set to 0
+    #' fits, with the observed zeros of zero-inflated models set to 0. For
+    #' missing entries, the prediction from the observed entries of the row.
     fitted = function() {
       res <- self$data$X %*% private$B
       if (!private$approx)
         res <- res + tcrossprod(if (private$known_clusters) private$mu else private$M, private$C)
-      if (private$zi) res <- res * self$data$zeros_bar
+      if (private$zi) res[self$data$zeros == 1] <- 0
       private$rescale_to_original(res)
     },
     #' @field model_par a list with the model parameters: B (d x p regression

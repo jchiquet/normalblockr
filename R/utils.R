@@ -79,29 +79,31 @@ get_clusters <- function(tau) {
   apply(tau, 1, which.max)
 }
 
-# Iteratively reweighted least squares fit of B under a zero-inflation mask
-# (weights = zeros_bar, dm1 re-estimated between iterates), memoized by
-# NormalBlockData$zi_ols_fit(). Each
+# Iteratively reweighted least squares fit of B under a mask of entries
+# (the observed non-zeros of a zero-inflated model, or the observed entries;
+# dm1 re-estimated between iterates), memoized by
+# NormalBlockData$masked_fit(). Each
 # column of B is solved independently (the mask varies by row and column);
 # ginv() rather than solve() since a design level can be all-zero for some
 # variable, making XtWX singular. ssq is floored away from 0 to keep dm1
 # finite when a variable has very few non-zero observations.
-zi_weighted_fit <- function(data) {
-  ssq <- function(B) pmax(colSums(data$zeros_bar * (data$Y - data$X %*% B)^2), .Machine$double.eps)
+zi_weighted_fit <- function(data, mask = data$zeros_bar) {
+  ssq <- function(B) pmax(colSums(mask * (data$Y - data$X %*% B)^2), .Machine$double.eps)
+  nY  <- colSums(mask)
 
   B   <- data$XtXm1 %*% data$XtY
-  dm1 <- data$nY / ssq(B)
+  dm1 <- nY / ssq(B)
   for (i in 1:3) { # a couple of iterates is enough
-    DM1 <- matrix(dm1, data$n, data$p, byrow = TRUE) * data$zeros_bar
+    DM1 <- matrix(dm1, data$n, data$p, byrow = TRUE) * mask
     for (j in seq_len(data$p)) {
       w <- DM1[, j]
       XtWX <- crossprod(data$X, data$X * w)
       XtWy <- crossprod(data$X, data$Y[, j] * w)
       B[, j] <- MASS::ginv(XtWX) %*% XtWy
     }
-    dm1 <- data$nY / ssq(B)
+    dm1 <- nY / ssq(B)
   }
-  list(B = B, dm1 = dm1, R = data$zeros_bar * (data$Y - data$X %*% B))
+  list(B = B, dm1 = dm1, R = mask * (data$Y - data$X %*% B))
 }
 
 # Ward.D2 clustering tree of the p columns of R by pairwise correlation
@@ -240,10 +242,11 @@ clustering_path_for_family <- function(mydata, q_list, family = c("var", "mean")
   if (!is.character(method) || length(method) != 1) return(NULL)
   if (!method %in% c("sbm", "ward2", "spectral", "kmeans")) return(NULL)
 
+  masked <- zero_inflation || mydata$has_missing
   R <- if (family == "var") {
-    if (zero_inflation) mydata$zi_ols_fit()$R else mydata$ols_fit()$R
+    if (masked) mydata$masked_fit(zero_inflation)$R else mydata$ols_fit()$R
   } else {
-    B <- if (zero_inflation) mydata$zi_ols_fit()$B else mydata$ols_fit()$B
+    B <- if (masked) mydata$masked_fit(zero_inflation)$B else mydata$ols_fit()$B
     mydata$X %*% B
   }
   clustering_path_for_collection(R, q_list, method)

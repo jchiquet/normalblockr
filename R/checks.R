@@ -49,7 +49,7 @@ check_number <- function(x, arg = deparse(substitute(x)), lower = -Inf, upper = 
 }
 
 # a matrix (or a data frame) of finite numbers, returned as a numeric matrix
-check_numeric_matrix <- function(x, arg = deparse(substitute(x))) {
+check_numeric_matrix <- function(x, arg = deparse(substitute(x)), allow_na = FALSE) {
   if (is.data.frame(x)) {
     if (!all(vapply(x, is.numeric, logical(1))))
       stop("`", arg, "` must be a numeric matrix; the data frame given has non-numeric columns.",
@@ -58,9 +58,10 @@ check_numeric_matrix <- function(x, arg = deparse(substitute(x))) {
   }
   if (!(is.matrix(x) && (is.numeric(x) || is.logical(x))))
     stop_arg(arg, "a numeric matrix", x)
-  if (anyNA(x))
-    stop("`", arg, "` has missing values, which the models do not handle. ",
-         "Remove or impute them before fitting.", call. = FALSE)
+  if (!allow_na && anyNA(x))
+    stop("`", arg, "` has missing values, which are only handled in Y.", call. = FALSE)
+  if (allow_na && any(colSums(!is.na(x)) == 0))
+    stop("`", arg, "` has columns with no observed value.", call. = FALSE)
   if (any(is.infinite(x))) stop("`", arg, "` has infinite values.", call. = FALSE)
   storage.mode(x) <- "double"
   x

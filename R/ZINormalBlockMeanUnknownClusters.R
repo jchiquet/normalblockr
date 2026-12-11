@@ -27,9 +27,11 @@ ZINormalBlockMeanUnknownClusters <- R6::R6Class(
     #' @param q number of clusters
     #' @param sparsity unused here, kept for signature symmetry (must be 0)
     #' @param control structured list of more specific parameters, to generate with NB_control
+    #' @param zero_inflation whether the model is zero-inflated: `FALSE`
+    #' fits the model without zero-inflation on data with missing values
     #' @return A new [`ZINormalBlockMeanUnknownClusters`] object
-    initialize = function(data, q, sparsity = 0, control = NB_control()) {
-      super$initialize(data, q, sparsity, control, zero_inflation = TRUE)
+    initialize = function(data, q, sparsity = 0, control = NB_control(), zero_inflation = TRUE) {
+      super$initialize(data, q, sparsity, control, zero_inflation = zero_inflation)
     }
   ),
 
@@ -38,7 +40,7 @@ ZINormalBlockMeanUnknownClusters <- R6::R6Class(
   ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   private = list(
     ## split(rule = "kmeans"): masked least-squares profiles, as the initialization
-    split_target = function() self$data$X %*% self$data$zi_ols_fit()$B,
+    split_target = function() self$data$X %*% self$data$masked_fit(private$zi)$B,
 
     ## Runs the VEM recursion via the Rcpp/Armadillo core (src/exports.cpp,
     ## ZINormalBlockMeanUnknownClusters_fit).
@@ -46,7 +48,7 @@ ZINormalBlockMeanUnknownClusters <- R6::R6Class(
       init <- private$optim_initialize()
       res  <- ZINormalBlockMeanUnknownClusters_fit(
         Y = self$data$Y, X = self$data$X,
-        zeros_bar = self$data$zeros_bar, zi_cond_mean = private$ZI_cond_mean,
+        zeros_bar = private$mask, zi_cond_mean = private$ZI_cond_mean,
         B0 = init$B, Omega0 = init$Omega, tau0 = init$tau,
         noise_covariance = private$res_covariance,
         fixed_tau = isTRUE(control$fixed_tau),
