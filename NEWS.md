@@ -46,8 +46,17 @@
   `get_best_model()` and `stability_selection()` methods of collections.
   A number of clusters must be a whole number between 1 and p, and a known
   clustering a p x q indicator matrix.
-* `NormalBlockData$new()` refuses missing and infinite values, which the
-  models do not handle, and accepts data frames of numeric columns.
+* `NormalBlockData$new()` refuses infinite values, and missing values in the
+  covariates, and accepts data frames of numeric columns.
+
+## Missing values
+
+* Y may have missing values, assumed missing at random. The models are
+  fitted on the observed entries only, by the masked (V)EM the zero-inflated
+  models already used, and `fitted()` predicts the missing entries from the
+  observed entries of their row. All the functions apply, cross-validation
+  and stability selection included. Mean-block models then have a diagonal or
+  spherical residual covariance, and no penalty.
 
 # normalblockr 1.0.0
 

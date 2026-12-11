@@ -14,6 +14,11 @@
 #' Y. By default they are read off Y itself (`Y == 0`). Pass it explicitly
 #' when the matrix handed to the model is no longer the one carrying the zeros
 #' (typically the residuals of a first stage, see [normal_block_sequential()]).
+#' @section Missing values:
+#' Y may have missing values (`NA`), assumed missing at random. The models
+#' are then fitted on the observed entries only, and [fitted()] predicts the
+#' missing ones from the observed entries of their row. A mean-block model
+#' then has a diagonal or spherical residual covariance, and no penalty.
 #' @section Rescaling Y (`scale`):
 #' Each column of Y can be divided by its own standard deviation before
 #' fitting. `scale = NULL` (the default) leaves the choice to the model
@@ -77,17 +82,19 @@ NormalBlockData <- R6::R6Class(
     npY = NULL,
     #' @field nY total number of non zeros for each column/variable in Y
     nY = NULL,
-    #' @field zeros where are the zero in Y
+    #' @field zeros where are the observed zeros in Y
     zeros = NULL,
-    #' @field zeros_bar where are the non-zeros in Y
+    #' @field zeros_bar where are the observed non-zeros in Y
     zeros_bar = NULL,
+    #' @field missing where are the missing values in Y
+    missing = NULL,
 
     #' @description Create a new [`NormalBlockData`] object.
     #' @param Y the matrix of responses (called Y in the model), or a data
-    #' frame of numeric columns. Missing values are not handled: remove or
-    #' impute them first.
+    #' frame of numeric columns, possibly with missing values (see the
+    #' section "Missing values").
     #' @param X design matrix (called X in the model), or a data frame of
-    #' numeric columns.
+    #' numeric columns, without missing values.
     #' @param X0 zero-inflation design matrix, if applicable.
     #' @param formula describes the relationship between Y and X, useful if not all of X's covariates should be used.
     #' @param scale whether to rescale each column of Y by its own standard
@@ -100,13 +107,14 @@ NormalBlockData <- R6::R6Class(
     #' evaluate a fitted model (see `heldout_loglik()`).
     initialize = function(Y, X, X0 = NULL, formula = NULL, scale = NULL,
                           zeros = NULL, check_constant = TRUE) {
-      Y <- check_numeric_matrix(Y, "Y")
+      Y <- check_numeric_matrix(Y, "Y", allow_na = TRUE)
       X <- check_numeric_matrix(X, "X")
       if (!is.null(X0)) X0 <- check_numeric_matrix(X0, "X0")
       stopifnot("Y and X must have the same number of rows" = (nrow(Y) == nrow(X)))
       stopifnot("scale must be NULL, TRUE or FALSE" =
                   is.null(scale) || (is.logical(scale) && length(scale) == 1 && !is.na(scale)))
-      constant <- if (check_constant) which(apply(Y, 2, function(y) all(y == y[1]))) else integer(0)
+      constant <- if (check_constant) which(apply(Y, 2, function(y) length(unique(y[!is.na(y)])) < 2))
+                  else integer(0)
       if (length(constant) > 0) {
         names_Y <- colnames(Y)
         stop("Y has constant columns, which carry no information to cluster on: ",
@@ -117,8 +125,12 @@ NormalBlockData <- R6::R6Class(
       ## the constructor's arguments, kept for for_family(), subset() and
       ## Y_original
       private$args <- list(Y = Y, X = X, X0 = X0, formula = formula, zeros = zeros)
+      ## missing entries are set to 0 in the Y the models see, and masked
+      ## out as the structural zeros of zero-inflated models are
+      self$missing <- 1 * is.na(Y)
+      Y[is.na(Y)] <- 0
       if (isTRUE(scale)) {
-        self$Y_scale <- pmax(apply(Y, 2, sd), .Machine$double.eps)
+        self$Y_scale <- pmax(apply(private$args$Y, 2, sd, na.rm = TRUE), .Machine$double.eps)
         self$Y <- Y / matrix(self$Y_scale, nrow(Y), ncol(Y), byrow = TRUE)
       } else {
         self$Y_scale <- rep(1, ncol(Y))
@@ -160,7 +172,8 @@ NormalBlockData <- R6::R6Class(
           is.matrix(zeros) && all(dim(zeros) == dim(self$Y)))
         self$zeros <- 1 * (zeros != 0)
       }
-      self$zeros_bar <- 1 - self$zeros
+      self$zeros     <- self$zeros * (1 - self$missing)
+      self$zeros_bar <- 1 - self$zeros - self$missing
       self$npY       <- sum(self$zeros_bar)
       self$nY        <- colSums(self$zeros_bar)
     },
@@ -198,7 +211,8 @@ NormalBlockData <- R6::R6Class(
     },
 
     #' @description Prints the dimensions of the data, the covariates, the
-    #' rescaling requested for Y and the proportion of zeros in Y.
+    #' rescaling requested for Y and the proportions of zeros and missing
+    #' values in Y.
     print = function() {
       scaling <- if (is.null(self$scale)) "model family default (variance-block: yes, mean-block: no)"
                  else if (self$scale) "yes" else "no"
@@ -209,6 +223,8 @@ NormalBlockData <- R6::R6Class(
         cat_wrapped(paste(colnames(self$X), collapse = ", "), label = "  covariates: ", indent = 14)
       cat("  Y rescaled:", scaling, "\n")
       cat("  zeros in Y:", paste0(signif(100 * mean(self$zeros), 3), "%"), "\n")
+      if (self$has_missing)
+        cat("  missing values in Y:", paste0(signif(100 * mean(self$missing), 3), "%"), "\n")
       invisible(self)
     },
 
@@ -218,22 +234,44 @@ NormalBlockData <- R6::R6Class(
     #' (p x p residual covariance)
     ols_fit = function() {
       if (is.null(private$ols_cache)) {
-        B <- self$XtXm1 %*% self$XtY
-        R <- self$Y - self$X %*% B
+        if (self$has_missing) {
+          ## on the observed entries only, the residuals of the missing ones
+          ## being set to 0
+          fit <- self$masked_fit(FALSE)
+          B <- fit$B; R <- fit$R
+        } else {
+          B <- self$XtXm1 %*% self$XtY
+          R <- self$Y - self$X %*% B
+        }
         private$ols_cache <- list(B = B, R = R, Sigma = cov(R))
       }
       private$ols_cache
     },
 
-    #' @description Masked counterpart of `ols_fit()`: a per-variable weighted
-    #' least-squares fit of B under the zero-inflation mask, with its inverse
-    #' residual variances and residuals (see `zi_weighted_fit()`).
-    #' Computed once and memoized.
-    #' @return a list with `B` (d x p), `dm1` (p) and `R` (n x p masked residuals)
-    zi_ols_fit = function() {
-      if (is.null(private$zi_ols_cache)) private$zi_ols_cache <- zi_weighted_fit(self)
-      private$zi_ols_cache
+    #' @description The entries of Y seen by the Gaussian part of a model: the
+    #' observed entries, except the zeros of a zero-inflated model.
+    #' @param zero_inflation whether the model is zero-inflated
+    #' @return an n x p 0/1 matrix
+    gaussian_mask = function(zero_inflation) {
+      if (zero_inflation) self$zeros_bar else 1 - self$missing
     },
+
+    #' @description Masked counterpart of `ols_fit()`: a per-variable weighted
+    #' least-squares fit of B on the entries of `gaussian_mask()`, with its
+    #' inverse residual variances and residuals (see `zi_weighted_fit()`).
+    #' Computed once and memoized.
+    #' @param zero_inflation whether the model is zero-inflated
+    #' @return a list with `B` (d x p), `dm1` (p) and `R` (n x p masked residuals)
+    masked_fit = function(zero_inflation) {
+      key <- if (zero_inflation) "zi" else "na"
+      if (is.null(private$masked_cache[[key]]))
+        private$masked_cache[[key]] <- zi_weighted_fit(self, self$gaussian_mask(zero_inflation))
+      private$masked_cache[[key]]
+    },
+
+    #' @description `masked_fit()` of a zero-inflated model.
+    #' @return see `masked_fit()`
+    zi_ols_fit = function() self$masked_fit(TRUE),
 
     #' @description Zero-inflation component: `p` independent logistic
     #' regressions of each variable's zero pattern on `X0`, and the fixed
@@ -244,10 +282,11 @@ NormalBlockData <- R6::R6Class(
     zi_fit = function() {
       if (is.null(private$zi_cache)) {
         ## d0 x p, one column of coefficients per variable.
-        no_zeros <- self$npY == self$n * self$p
+        ## the zeros among the observed entries only
+        no_zeros <- sum(self$zeros) == 0
         B0 <- if (!no_zeros) {
           coefs <- lapply(1:self$p, function(j) {
-            df <- data.frame("zeros" = self$zeros[, j], self$X0)
+            df <- data.frame("zeros" = self$zeros[, j], self$X0)[self$missing[, j] == 0, , drop = FALSE]
             glm(zeros ~ 0 + ., family = binomial(link = "logit"), data = df)$coefficients
           })
           matrix(unlist(coefs), nrow = self$d0, ncol = self$p)
@@ -276,7 +315,7 @@ NormalBlockData <- R6::R6Class(
     ## memoized by ols_fit()/zi_fit(); both are pure functions of the fields
     ## set in initialize(), none of which change afterwards
     ols_cache     = NULL,
-    zi_ols_cache  = NULL,
+    masked_cache  = list(),
     zi_cache      = NULL,
     ## the constructor's arguments, and the rescaled copy built from them for
     ## the variance-block family when scale = NULL (see for_family())
@@ -289,6 +328,8 @@ NormalBlockData <- R6::R6Class(
   ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
   active = list(
     #' @field Y_original the matrix of responses as given, before any rescaling
-    Y_original = function() private$args$Y
+    Y_original = function() private$args$Y,
+    #' @field has_missing whether Y has missing values
+    has_missing = function() any(self$missing == 1)
   )
 )

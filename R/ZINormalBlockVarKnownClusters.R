@@ -24,10 +24,12 @@ ZINormalBlockVarKnownClusters <- R6::R6Class(
     #' @param C p x q clustering matrix, C_jk = 1 if variable j belongs to cluster k
     #' @param sparsity to apply on variance matrix when calling GLASSO
     #' @param control structured list of more specific parameters, to generate with NB_control
+    #' @param zero_inflation whether the model is zero-inflated: `FALSE`
+    #' fits the model without zero-inflation on data with missing values
     #' @return A new [`ZINormalBlockVarKnownClusters`] object
-    initialize = function(data, C, sparsity = 0, control = NB_control()) {
+    initialize = function(data, C, sparsity = 0, control = NB_control(), zero_inflation = TRUE) {
       check_known_clustering(C, data$p)
-      super$initialize(data, ncol(C), sparsity, control = control, zero_inflation = TRUE)
+      super$initialize(data, ncol(C), sparsity, control = control, zero_inflation = zero_inflation)
       private$C  <- C
     }
   ),
@@ -38,10 +40,10 @@ ZINormalBlockVarKnownClusters <- R6::R6Class(
   private = list(
     known_clusters = TRUE,
     ## split(rule = "kmeans"): residuals of the non-zero-inflated cells only
-    split_target = function() (self$data$Y - self$data$X %*% private$B) * self$data$zeros_bar,
+    split_target = function() (self$data$Y - self$data$X %*% private$B) * private$mask,
 
     get_heuristic_parameters = function(){
-      zi_diag <- self$data$zi_ols_fit()
+      zi_diag <- self$data$masked_fit(private$zi)
       Sigmaq  <- private$heuristic_Sigmaq_from_Sigma(cov(zi_diag$R))
       Omega  <- private$get_Omega(Sigmaq)
       list(B = zi_diag$B, dm1 = private$zi_dm1(), Omega = Omega)
@@ -64,7 +66,7 @@ ZINormalBlockVarKnownClusters <- R6::R6Class(
       init <- private$optim_initialize()
       res  <- ZINormalBlockVarKnownClusters_fit(
         Y = self$data$Y, X = self$data$X,
-        zeros_bar = self$data$zeros_bar, zi_cond_mean = private$ZI_cond_mean, C = private$C,
+        zeros_bar = private$mask, zi_cond_mean = private$ZI_cond_mean, C = private$C,
         B0 = init$B, dm1_0 = init$dm1, Omega0 = init$Omega,
         sparsity = self$sparsity, sparsity_weights = self$sparsity_weights,
         noise_covariance = private$res_covariance,

@@ -4,8 +4,8 @@
 #' The arguments select the model: the family (`model`), whether the
 #' clustering is known (`blocks`), whether the network is penalized
 #' (`sparsity`) and whether Y is zero-inflated (`zero_inflation`).
-#' @param data a [NormalBlockData] object, holding the responses (Y, n x p)
-#' and the covariates (X, n x d).
+#' @param data a [NormalBlockData] object, holding the responses (Y, n x p),
+#' possibly with missing values, and the covariates (X, n x d).
 #' @param blocks the clustering of the variables: a p x q indicator matrix
 #' for a known clustering (e.g. `model.matrix(~ 0 + factor(labels))`), a
 #' single integer q for an unknown clustering into q clusters, or a vector of
@@ -247,7 +247,11 @@ get_model <- function(data,
     if (changing_sparsity) return(collection$new(data, blocks, zero_inflation, control = control))
     return(collection$new(data, blocks, zero_inflation, sparsity, control = control))
   }
-  class_name <- paste0(if (zero_inflation) "ZI", "NormalBlock", family,
+  ## the ZI classes see only some entries of Y: they also fit the models
+  ## without zero-inflation on data with missing values
+  masked <- zero_inflation || data$has_missing
+  class_name <- paste0(if (masked) "ZI", "NormalBlock", family,
                        if (is.matrix(blocks)) "Known" else "Unknown", "Clusters")
-  get(class_name)$new(data, blocks, sparsity, control = control)
+  if (masked) get(class_name)$new(data, blocks, sparsity, control = control, zero_inflation = zero_inflation)
+  else get(class_name)$new(data, blocks, sparsity, control = control)
 }

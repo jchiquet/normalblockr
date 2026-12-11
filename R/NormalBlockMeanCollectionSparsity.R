@@ -33,7 +33,9 @@ NormalBlockMeanCollectionSparsity <- R6::R6Class(
     initialize = function(mydata, blocks, zero_inflation = FALSE, control = NB_control()) {
       stopifnot(
         "zero-inflation is not available for a mean-block sparsity path: it needs a full Sigma, which zero-inflated mean-block models do not carry" =
-          !zero_inflation
+          !zero_inflation,
+        "a mean-block sparsity path is not available with missing values: it needs a full Sigma, which mean-block models fitted on data with missing values do not carry" =
+          !mydata$has_missing
       )
       super$initialize(mydata, blocks, zero_inflation, control)
     }

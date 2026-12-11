@@ -39,9 +39,11 @@ variables.
 
 A model is an R6 object, whose class names the family, whether the
 clustering was given (\code{KnownClusters}) or inferred (\code{UnknownClusters}), and
-starts with \code{ZI} for zero-inflated models. Its fields remain readable with
-\code{$}, e.g. \code{model_par} (the estimated parameters, including the
-zero-inflation probabilities \code{kappa}) and \code{objective}.
+starts with \code{ZI} for the models fitted on some entries of Y only:
+zero-inflated models, and models fitted on data with missing values (see
+\link{NormalBlockData}). Its fields remain readable with \code{$}, e.g. \code{model_par}
+(the estimated parameters, including the zero-inflation probabilities
+\code{kappa}) and \code{objective}.
 }
 
 \examples{

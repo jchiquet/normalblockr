@@ -27,10 +27,12 @@ ZINormalBlockMeanKnownClusters <- R6::R6Class(
     #' @param C p x q clustering matrix, C_jk = 1 if variable j belongs to cluster k
     #' @param sparsity unused here, kept for signature symmetry (must be 0)
     #' @param control structured list of more specific parameters, to generate with NB_control
+    #' @param zero_inflation whether the model is zero-inflated: `FALSE`
+    #' fits the model without zero-inflation on data with missing values
     #' @return A new [`ZINormalBlockMeanKnownClusters`] object
-    initialize = function(data, C, sparsity = 0, control = NB_control()) {
+    initialize = function(data, C, sparsity = 0, control = NB_control(), zero_inflation = TRUE) {
       check_known_clustering(C, data$p)
-      super$initialize(data, ncol(C), sparsity, control, zero_inflation = TRUE)
+      super$initialize(data, ncol(C), sparsity, control, zero_inflation = zero_inflation)
       private$C <- C
     }
   ),
@@ -41,7 +43,7 @@ ZINormalBlockMeanKnownClusters <- R6::R6Class(
   private = list(
     known_clusters = TRUE,
     ## split(rule = "kmeans"): masked least-squares profiles, as the initialization
-    split_target = function() self$data$X %*% self$data$zi_ols_fit()$B,
+    split_target = function() self$data$X %*% self$data$masked_fit(private$zi)$B,
 
     ## Runs the EM recursion via the Rcpp/Armadillo core (src/exports.cpp,
     ## ZINormalBlockMeanKnownClusters_fit).
@@ -49,7 +51,7 @@ ZINormalBlockMeanKnownClusters <- R6::R6Class(
       init <- private$optim_initialize()
       res  <- ZINormalBlockMeanKnownClusters_fit(
         Y = self$data$Y, X = self$data$X,
-        zeros_bar = self$data$zeros_bar, zi_cond_mean = private$ZI_cond_mean,
+        zeros_bar = private$mask, zi_cond_mean = private$ZI_cond_mean,
         C = private$C, B0 = init$B, Omega0 = init$Omega,
         noise_covariance = private$res_covariance,
         accelerate = private$use_acceleration(control),

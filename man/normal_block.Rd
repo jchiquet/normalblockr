@@ -14,8 +14,8 @@ normal_block(
 )
 }
 \arguments{
-\item{data}{a \link{NormalBlockData} object, holding the responses (Y, n x p)
-and the covariates (X, n x d).}
+\item{data}{a \link{NormalBlockData} object, holding the responses (Y, n x p),
+possibly with missing values, and the covariates (X, n x d).}
 
 \item{blocks}{the clustering of the variables: a p x q indicator matrix
 for a known clustering (e.g. \code{model.matrix(~ 0 + factor(labels))}), a

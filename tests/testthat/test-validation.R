@@ -85,11 +85,13 @@ test_that("an initial clustering given as probabilities may have a nearly empty 
   expect_error(NormalBlockVarUnknownClusters$new(d, 3, control = NB_control(clustering_init = C)), "empty clusters")
 })
 
-test_that("NormalBlockData refuses missing and infinite values, and converts data frames", {
+test_that("NormalBlockData accepts missing values in Y only, refuses infinite values, and converts data frames", {
   Y_na <- ex$Y; Y_na[3, 2] <- NA
-  expect_error(NormalBlockData$new(Y_na, ex$X), "`Y` has missing values")
+  expect_true(NormalBlockData$new(Y_na, ex$X)$has_missing)
+  Y_na[, 2] <- NA
+  expect_error(NormalBlockData$new(Y_na, ex$X), "`Y` has columns with no observed value")
   X_na <- ex$X; X_na[1, 1] <- NaN
-  expect_error(NormalBlockData$new(ex$Y, X_na), "`X` has missing values")
+  expect_error(NormalBlockData$new(ex$Y, X_na), "`X` has missing values, which are only handled in Y")
   Y_inf <- ex$Y; Y_inf[1, 1] <- Inf
   expect_error(NormalBlockData$new(Y_inf, ex$X), "`Y` has infinite values")
   from_df <- NormalBlockData$new(as.data.frame(ex$Y), as.data.frame(ex$X))

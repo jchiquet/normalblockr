@@ -27,9 +27,11 @@
 #' @section Classes and fields:
 #' A model is an R6 object, whose class names the family, whether the
 #' clustering was given (`KnownClusters`) or inferred (`UnknownClusters`), and
-#' starts with `ZI` for zero-inflated models. Its fields remain readable with
-#' `$`, e.g. `model_par` (the estimated parameters, including the
-#' zero-inflation probabilities `kappa`) and `objective`.
+#' starts with `ZI` for the models fitted on some entries of Y only:
+#' zero-inflated models, and models fitted on data with missing values (see
+#' [NormalBlockData]). Its fields remain readable with `$`, e.g. `model_par`
+#' (the estimated parameters, including the zero-inflation probabilities
+#' `kappa`) and `objective`.
 #'
 #' @param object an R object.
 #' @return `isNB()`: `TRUE` if `object` is a Normal-Block model.
