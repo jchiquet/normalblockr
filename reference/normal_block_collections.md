@@ -60,10 +60,10 @@ criteria(fits)
 #> 4    14
 pick_model(fits, q = 3)
 #> A diagonal normal-block-var model with 3 unknown clusters.
-#> ===========================================================================
+#> =============================================================================
 #>  nb_param q n_edges sparsity   loglik deviance     BIC     ICL     EBIC niter
 #>        48 3       3        0 -603.943 1207.886 1393.83 1393.83 1400.422     5
-#> ===========================================================================
+#> =============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),

@@ -61,12 +61,12 @@ plot(models, criteria = c("BIC", "ICL"))
 
 best_model(models)
 #> A diagonal normal-block-mean model with 3 unknown clusters.
-#> ===========================================================================
+#> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
 #>        25 3       0        0 -1436.551 2873.101 2978.056 2979.035 2978.056
 #>  niter
 #>      1
-#> ===========================================================================
+#> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),

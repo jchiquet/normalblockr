@@ -198,12 +198,12 @@ A summary of the results is accessible via
 
 print(my_NB)
 #> A diagonal normal-block-var model with fixed clusters.
-#> ===========================================================================
+#> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
 #>       141 6      15        0 -2992.436 5984.873 6634.202 6634.202 6687.955
 #>  niter
 #>     13
-#> ===========================================================================
+#> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
@@ -225,12 +225,12 @@ predicted means.
 
 summary(my_NB)
 #> A diagonal normal-block-var model with fixed clusters.
-#> ===========================================================================
+#> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
 #>       141 6      15        0 -2992.436 5984.873 6634.202 6634.202 6687.955
 #>  niter
 #>     13
-#> ===========================================================================
+#> ==========================================================================
 #> * Cluster sizes: 8, 4, 2, 11, 8, 7
 #> * Network: 15 edge(s), density = 1
 coef(my_NB)[, 1:6]
@@ -298,12 +298,12 @@ my_NB <- normal_block(data = my_data,
 #> DONE
 print(my_NB)
 #> A diagonal normal-block-var model with 6 unknown clusters.
-#> ===========================================================================
+#> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
 #>       146 6      15        0 -3060.826 6121.651 6789.425 6789.425 6843.177
 #>  niter
 #>     17
-#> ===========================================================================
+#> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),

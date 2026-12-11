@@ -135,20 +135,20 @@ data <- NormalBlockData$new(ex$Y, ex$X)
 model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 model
 #> A diagonal normal-block-var model with 3 unknown clusters.
-#> ===========================================================================
+#> ==============================================================================
 #>  nb_param q n_edges sparsity  loglik deviance      BIC      ICL     EBIC niter
 #>        48 3       3        0 -454.44   908.88 1094.824 1094.824 1101.416   108
-#> ===========================================================================
+#> ==============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
 #>     predict(), logLik(), BIC(), nobs()
 summary(model)
 #> A diagonal normal-block-var model with 3 unknown clusters.
-#> ===========================================================================
+#> ==============================================================================
 #>  nb_param q n_edges sparsity  loglik deviance      BIC      ICL     EBIC niter
 #>        48 3       3        0 -454.44   908.88 1094.824 1094.824 1101.416   108
-#> ===========================================================================
+#> ==============================================================================
 #> * Cluster sizes: 4, 8, 8
 #> * Network: 3 edge(s), density = 1
 coef(model)[, 1:5]

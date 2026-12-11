@@ -131,10 +131,10 @@ plot(NB_prot_group)
 
 print(NB_prot_group)
 #> A diagonal normal-block-var model with fixed clusters.
-#> ===========================================================================
+#> ==============================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL   EBIC niter
 #>       999 6      15        0 -70387.84 140775.7 146616.3 146616.3 146670    14
-#> ===========================================================================
+#> ==============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),
