@@ -65,8 +65,10 @@ normal_block() would fit for the same arguments."></head><body>
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>a <a href="NormalBlockData.html">NormalBlockData</a> object, holding the responses (Y, n x p)
-and the covariates (X, n x d).</p></dd>
+<dd><p>a <a href="NormalBlockData.html">NormalBlockData</a> object, holding the responses (Y, n x p),
+possibly with missing values, and the covariates (X, n x d). Missing
+values are handled by the zero-inflation mechanism, hence a zero-inflated
+class for the model (see the section "Missing values" of <a href="NormalBlockData.html">NormalBlockData</a>).</p></dd>
 
 
 <dt id="arg-blocks">blocks<a class="anchor" aria-label="anchor" href="#arg-blocks"></a></dt>

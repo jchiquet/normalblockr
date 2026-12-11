@@ -90,8 +90,22 @@
   [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
   methods of collections. A number of clusters must be a whole number
   between 1 and p, and a known clustering a p x q indicator matrix.
-- `NormalBlockData$new()` refuses missing and infinite values, which the
-  models do not handle, and accepts data frames of numeric columns.
+- `NormalBlockData$new()` refuses infinite values, and missing values in
+  the covariates, and accepts data frames of numeric columns.
+
+### Missing values
+
+- Y may have missing values, assumed missing at random. The models are
+  fitted on the observed entries only, by the mechanism of the
+  zero-inflated models, which leave the missing entries out as they
+  leave the zeros out. A model fitted on such data is thus of a
+  zero-inflated class (`ZI...`), with `zero_inflation = FALSE` unless
+  asked otherwise.
+  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) predicts the
+  missing entries from the observed entries of their row. All the
+  functions apply, cross-validation and stability selection included. As
+  for the zero-inflated models, mean-block models then have a diagonal
+  or spherical residual covariance, and no penalty.
 
 ## normalblockr 1.0.0
 

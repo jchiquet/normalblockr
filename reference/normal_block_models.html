@@ -89,9 +89,12 @@ variables.</p>
 
 <p>A model is an R6 object, whose class names the family, whether the
 clustering was given (<code>KnownClusters</code>) or inferred (<code>UnknownClusters</code>), and
-starts with <code>ZI</code> for zero-inflated models. Its fields remain readable with
-<code>$</code>, e.g. <code>model_par</code> (the estimated parameters, including the
-zero-inflation probabilities <code>kappa</code>) and <code>objective</code>.</p>
+starts with <code>ZI</code> for the models fitted on some entries of Y only. These are
+the zero-inflated models, and the models fitted on data with missing
+values, which reuse the zero-inflation mechanism with
+<code>zero_inflation = FALSE</code> (see <a href="NormalBlockData.html">NormalBlockData</a>). Its fields remain readable with <code>$</code>, e.g. <code>model_par</code>
+(the estimated parameters, including the zero-inflation probabilities
+<code>kappa</code>) and <code>objective</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

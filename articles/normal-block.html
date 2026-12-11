@@ -63,7 +63,7 @@
                         <h4 data-toc-skip class="author">Jeanne Tous and
 Julien Chiquet</h4>
             
-            <h4 data-toc-skip class="date">2026-12-10</h4>
+            <h4 data-toc-skip class="date">2026-12-11</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/master/vignettes/normal-block.Rmd" class="external-link"><code>vignettes/normal-block.Rmd</code></a></small>
       <div class="d-none name"><code>normal-block.Rmd</code></div>
@@ -538,6 +538,42 @@ longer.</p>
 <code class="sourceCode R"><span><span class="fu">aricode</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/aricode/man/ARI.html" class="external-link">ARI</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">my_NB_zi</span><span class="op">)</span>,</span>
 <span>             <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">my_nb_data_zi</span><span class="op">$</span><span class="va">parameters</span><span class="op">$</span><span class="va">C</span>, <span class="fl">1</span>, <span class="va">which.max</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.5816134</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="with-missing-values">With missing values<a class="anchor" aria-label="anchor" href="#with-missing-values"></a>
+</h3>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+may have missing values, assumed missing at random. The models are then
+fitted on the observed entries only, through the mechanism of the
+zero-inflated models, which already leave the zeros out of the Gaussian
+part. The fitted model is thus of a zero-inflated class, without
+zero-inflation probabilities. Below, a fifth of the entries of the first
+simulation are removed.</p>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">Y_na</span> <span class="op">&lt;-</span> <span class="va">my_nb_data</span><span class="op">$</span><span class="va">Y</span></span>
+<span><span class="va">is_missing</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">Y_na</span><span class="op">)</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">0.2</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Y_na</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">Y_na</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="va">my_NB_na</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va"><a href="../reference/NormalBlockData.html">NormalBlockData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">Y_na</span>, <span class="va">my_nb_data</span><span class="op">$</span><span class="va">X</span><span class="op">)</span>,</span>
+<span>                         blocks <span class="op">=</span> <span class="va">q</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Fitting a diagonal normal-block-var model with 6 unknown clusters </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; DONE</span></span>
+<span><span class="fu">aricode</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/aricode/man/ARI.html" class="external-link">ARI</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">my_NB_na</span><span class="op">)</span>,</span>
+<span>             <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">my_nb_data</span><span class="op">$</span><span class="va">parameters</span><span class="op">$</span><span class="va">C</span>, <span class="fl">1</span>, <span class="va">which.max</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">my_NB_na</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] "ZINormalBlockVarUnknownClusters"</span></span>
+<span><span class="va">my_NB_na</span><span class="op">$</span><span class="va">zero_inflation</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
+<p><code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code> predicts the missing entries from the observed
+entries of their row, through the latent signals of the clusters.
+Compared with the means of the columns:</p>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">column_means</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">Y_na</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">Y_na</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">Y_na</span><span class="op">)</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>model   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted</a></span><span class="op">(</span><span class="va">my_NB_na</span><span class="op">)</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span> <span class="op">-</span> <span class="va">my_nb_data</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">column_means</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span> <span class="op">-</span> <span class="va">my_nb_data</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span><span class="va">is_missing</span><span class="op">]</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    model  columns </span></span>
+<span><span class="co">#&gt; 1.125119 2.362488</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

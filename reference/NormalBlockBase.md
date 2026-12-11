@@ -38,6 +38,10 @@ model families.
 
   a description of the model
 
+- `zero_inflation`:
+
+  whether the model is zero-inflated
+
 - `q`:
 
   number of blocks
@@ -203,6 +207,8 @@ Create a new `NormalBlockBase` object.
   subclasses themselves, not meant to be set by the end user. When
   `FALSE`, the (costly) zero-inflation probability fit (`kappa`/`B0`) is
   skipped entirely, since it would otherwise never be used downstream.
+  The ZI subclasses also fit the models without zero-inflation on data
+  with missing values, with `zero_inflation = FALSE`.
 
 #### Returns
 

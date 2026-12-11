@@ -58,9 +58,14 @@ variables.
 
 A model is an R6 object, whose class names the family, whether the
 clustering was given (`KnownClusters`) or inferred (`UnknownClusters`),
-and starts with `ZI` for zero-inflated models. Its fields remain
-readable with `$`, e.g. `model_par` (the estimated parameters, including
-the zero-inflation probabilities `kappa`) and `objective`.
+and starts with `ZI` for the models fitted on some entries of Y only.
+These are the zero-inflated models, and the models fitted on data with
+missing values, which reuse the zero-inflation mechanism with
+`zero_inflation = FALSE` (see
+[NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)).
+Its fields remain readable with `$`, e.g. `model_par` (the estimated
+parameters, including the zero-inflation probabilities `kappa`) and
+`objective`.
 
 ## See also
 

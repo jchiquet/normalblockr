@@ -21,7 +21,8 @@ clustering structures the latent covariance.
 
   Y values predicted by the model, in Y's original units: `X B`, plus
   the posterior mean of the latent block signals for (V)EM fits, with
-  the observed zeros of zero-inflated models set to 0
+  the observed zeros of zero-inflated models set to 0. For missing
+  entries, the prediction from the observed entries of the row.
 
 - `model_par`:
 

@@ -584,6 +584,47 @@ aricode::ARI(clustering(my_NB_zi),
 #> [1] 0.5816134
 ```
 
+### With missing values
+
+$`Y`$ may have missing values, assumed missing at random. The models are
+then fitted on the observed entries only, through the mechanism of the
+zero-inflated models, which already leave the zeros out of the Gaussian
+part. The fitted model is thus of a zero-inflated class, without
+zero-inflation probabilities. Below, a fifth of the entries of the first
+simulation are removed.
+
+``` r
+
+Y_na <- my_nb_data$Y
+is_missing <- matrix(runif(length(Y_na)) < 0.2, nrow(Y_na))
+Y_na[is_missing] <- NA
+my_NB_na <- normal_block(data = NormalBlockData$new(Y_na, my_nb_data$X),
+                         blocks = q)
+#> Fitting a diagonal normal-block-var model with 6 unknown clusters 
+#> 
+#> DONE
+aricode::ARI(clustering(my_NB_na),
+             apply(my_nb_data$parameters$C, 1, which.max))
+#> [1] 1
+class(my_NB_na)[1]
+#> [1] "ZINormalBlockVarUnknownClusters"
+my_NB_na$zero_inflation
+#> [1] FALSE
+```
+
+[`fitted()`](https://rdrr.io/r/stats/fitted.values.html) predicts the
+missing entries from the observed entries of their row, through the
+latent signals of the clusters. Compared with the means of the columns:
+
+``` r
+
+column_means <- matrix(colMeans(Y_na, na.rm = TRUE), nrow(Y_na), ncol(Y_na), byrow = TRUE)
+c(model   = sqrt(mean((fitted(my_NB_na)[is_missing] - my_nb_data$Y[is_missing])^2)),
+  columns = sqrt(mean((column_means[is_missing] - my_nb_data$Y[is_missing])^2)))
+#>    model  columns 
+#> 1.125119 2.362488
+```
+
 ## References
 
 Tous, Jeanne, and Julien Chiquet. 2026. “An Integrated Method for

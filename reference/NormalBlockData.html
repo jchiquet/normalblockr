@@ -50,6 +50,21 @@ normal-block model.</p>
 
 
     <div class="section level2">
+    <h2 id="missing-values">Missing values<a class="anchor" aria-label="anchor" href="#missing-values"></a></h2>
+
+
+<p>Y may have missing values (<code>NA</code>), assumed missing at random. They are
+handled by the mechanism of the zero-inflated models, which fit the
+Gaussian part of the model on some entries of Y only: the missing entries
+are left out as the zeros are. A model fitted on such data is thus an
+object of a zero-inflated class (<code>ZINormalBlock...</code>), with
+<code>zero_inflation = FALSE</code> and no zero-inflation probabilities unless
+<code>zero_inflation = TRUE</code> is asked for. <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code> predicts the missing
+entries from the observed entries of their row. As for the zero-inflated
+models, a mean-block model then has a diagonal or spherical residual
+covariance, and no penalty.</p>
+    </div>
+    <div class="section level2">
     <h2 id="rescaling-y-scale-">Rescaling Y (<code>scale</code>)<a class="anchor" aria-label="anchor" href="#rescaling-y-scale-"></a></h2>
 
 
@@ -136,11 +151,15 @@ for the family default (see <code>for_family()</code>)</p></dd>
 
 
     <dt><code>zeros</code></dt>
-<dd><p>where are the zero in Y</p></dd>
+<dd><p>where are the observed zeros in Y</p></dd>
 
 
     <dt><code>zeros_bar</code></dt>
-<dd><p>where are the non-zeros in Y</p></dd>
+<dd><p>where are the observed non-zeros in Y</p></dd>
+
+
+    <dt><code>missing</code></dt>
+<dd><p>where are the missing values in Y</p></dd>
 
 
 </dl><p></p></div>
@@ -149,6 +168,10 @@ for the family default (see <code>for_family()</code>)</p></dd>
     <h2 id="active-bindings">Active bindings<a class="anchor" aria-label="anchor" href="#active-bindings"></a></h2>
     <p></p><div class="r6-active-bindings"><dl><dt><code>Y_original</code></dt>
 <dd><p>the matrix of responses as given, before any rescaling</p></dd>
+
+
+    <dt><code>has_missing</code></dt>
+<dd><p>whether Y has missing values</p></dd>
 
 
 </dl><p></p></div>
@@ -163,6 +186,8 @@ for the family default (see <code>for_family()</code>)</p></dd>
 <li><p><a href="#method-NormalBlockData-subset"><code>NormalBlockData$subset()</code></a></p></li>
 <li><p><a href="#method-NormalBlockData-print"><code>NormalBlockData$print()</code></a></p></li>
 <li><p><a href="#method-NormalBlockData-ols_fit"><code>NormalBlockData$ols_fit()</code></a></p></li>
+<li><p><a href="#method-NormalBlockData-gaussian_mask"><code>NormalBlockData$gaussian_mask()</code></a></p></li>
+<li><p><a href="#method-NormalBlockData-masked_fit"><code>NormalBlockData$masked_fit()</code></a></p></li>
 <li><p><a href="#method-NormalBlockData-zi_ols_fit"><code>NormalBlockData$zi_ols_fit()</code></a></p></li>
 <li><p><a href="#method-NormalBlockData-zi_fit"><code>NormalBlockData$zi_fit()</code></a></p></li>
 <li><p><a href="#method-NormalBlockData-clone"><code>NormalBlockData$clone()</code></a></p></li>
@@ -183,12 +208,12 @@ for the family default (see <code>for_family()</code>)</p></dd>
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>Y</code></dt>
 <dd><p>the matrix of responses (called Y in the model), or a data
-frame of numeric columns. Missing values are not handled: remove or
-impute them first.</p></dd>
+frame of numeric columns, possibly with missing values (see the
+section "Missing values").</p></dd>
 
       <dt><code>X</code></dt>
 <dd><p>design matrix (called X in the model), or a data frame of
-numeric columns.</p></dd>
+numeric columns, without missing values.</p></dd>
 
       <dt><code>X0</code></dt>
 <dd><p>zero-inflation design matrix, if applicable.</p></dd>
@@ -265,7 +290,8 @@ again on these rows).</p><div class="section">
 <p></p><hr><a id="method-NormalBlockData-print"></a><div class="section">
 <h3 id="normalblockdata-print-"><code>NormalBlockData$print()</code><a class="anchor" aria-label="anchor" href="#normalblockdata-print-"></a></h3>
 <p>Prints the dimensions of the data, the covariates, the
-rescaling requested for Y and the proportion of zeros in Y.</p><div class="section">
+rescaling requested for Y and the proportions of zeros and missing
+values in Y.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">print</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
@@ -286,17 +312,56 @@ and their covariance. Computed once and memoized.</p><div class="section">
 
 </div>
 
-<p></p><hr><a id="method-NormalBlockData-zi_ols_fit"></a><div class="section">
-<h3 id="normalblockdata-zi-ols-fit-"><code>NormalBlockData$zi_ols_fit()</code><a class="anchor" aria-label="anchor" href="#normalblockdata-zi-ols-fit-"></a></h3>
-<p>Masked counterpart of <code>ols_fit()</code>: a per-variable weighted
-least-squares fit of B under the zero-inflation mask, with its inverse
-residual variances and residuals (see <code>zi_weighted_fit()</code>).
-Computed once and memoized.</p><div class="section">
+<p></p><hr><a id="method-NormalBlockData-gaussian_mask"></a><div class="section">
+<h3 id="normalblockdata-gaussian-mask-"><code>NormalBlockData$gaussian_mask()</code><a class="anchor" aria-label="anchor" href="#normalblockdata-gaussian-mask-"></a></h3>
+<p>The entries of Y seen by the Gaussian part of a model: the
+observed entries, except the zeros of a zero-inflated model.</p><div class="section">
 <h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">zi_ols_fit</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">gaussian_mask</span><span class="op">(</span><span class="va">zero_inflation</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>zero_inflation</code></dt>
+<dd><p>whether the model is zero-inflated</p></dd>
+
+
+</dl><p></p></div>
 </div><p></p><div class="section">
 <h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a></h4>
+<p>an n x p 0/1 matrix</p>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-NormalBlockData-masked_fit"></a><div class="section">
+<h3 id="normalblockdata-masked-fit-"><code>NormalBlockData$masked_fit()</code><a class="anchor" aria-label="anchor" href="#normalblockdata-masked-fit-"></a></h3>
+<p>Masked counterpart of <code>ols_fit()</code>: a per-variable weighted
+least-squares fit of B on the entries of <code>gaussian_mask()</code>, with its
+inverse residual variances and residuals (see <code>zi_weighted_fit()</code>).
+Computed once and memoized.</p><div class="section">
+<h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">masked_fit</span><span class="op">(</span><span class="va">zero_inflation</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
+<p></p><div class="arguments"><dl><dt><code>zero_inflation</code></dt>
+<dd><p>whether the model is zero-inflated</p></dd>
+
+
+</dl><p></p></div>
+</div><p></p><div class="section">
+<h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
 <p>a list with <code>B</code> (d x p), <code>dm1</code> (p) and <code>R</code> (n x p masked residuals)</p>
+</div>
+
+</div>
+
+<p></p><hr><a id="method-NormalBlockData-zi_ols_fit"></a><div class="section">
+<h3 id="normalblockdata-zi-ols-fit-"><code>NormalBlockData$zi_ols_fit()</code><a class="anchor" aria-label="anchor" href="#normalblockdata-zi-ols-fit-"></a></h3>
+<p><code>masked_fit()</code> of a zero-inflated model.</p><div class="section">
+<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">zi_ols_fit</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
+</div><p></p><div class="section">
+<h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a></h4>
+<p>see <code>masked_fit()</code></p>
 </div>
 
 </div>
@@ -307,10 +372,10 @@ Computed once and memoized.</p><div class="section">
 regressions of each variable's zero pattern on <code>X0</code>, and the fixed
 contribution they make to the log-likelihood. The (V)EM never revisits
 these, so they are a property of the data rather than of a model.</p><div class="section">
-<h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
+<h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">zi_fit</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
+<h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a></h4>
 <p>a list with <code>B0</code> (d0 x p), <code>kappa</code> (n x p zero-inflation
 probabilities) and <code>ZI_cond_mean</code> (a scalar)</p>
 </div>
@@ -320,10 +385,10 @@ probabilities) and <code>ZI_cond_mean</code> (a scalar)</p>
 <p></p><hr><a id="method-NormalBlockData-clone"></a><div class="section">
 <h3 id="normalblockdata-clone-"><code>NormalBlockData$clone()</code><a class="anchor" aria-label="anchor" href="#normalblockdata-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
-<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
+<h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
+<h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
 

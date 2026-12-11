@@ -24,8 +24,11 @@ normal_block(
 
   a
   [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
-  object, holding the responses (Y, n x p) and the covariates (X, n x
-  d).
+  object, holding the responses (Y, n x p), possibly with missing
+  values, and the covariates (X, n x d). Missing values are handled by
+  the zero-inflation mechanism, hence a zero-inflated class for the
+  model (see the section "Missing values" of
+  [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)).
 
 - blocks:
 

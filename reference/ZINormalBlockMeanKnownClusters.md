@@ -59,7 +59,8 @@ Create a new `ZINormalBlockMeanKnownClusters` object.
       data,
       C,
       sparsity = 0,
-      control = NB_control()
+      control = NB_control(),
+      zero_inflation = TRUE
     )
 
 #### Arguments
@@ -80,6 +81,11 @@ Create a new `ZINormalBlockMeanKnownClusters` object.
 
   structured list of more specific parameters, to generate with
   NB_control
+
+- `zero_inflation`:
+
+  whether the model is zero-inflated: `FALSE` fits the model without
+  zero-inflation on data with missing values
 
 #### Returns
 

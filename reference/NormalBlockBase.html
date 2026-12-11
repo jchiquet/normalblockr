@@ -83,6 +83,10 @@ mean-block (<a href="NormalBlockMeanBase.html">NormalBlockMeanBase</a>) model fa
 <dd><p>a description of the model</p></dd>
 
 
+    <dt><code>zero_inflation</code></dt>
+<dd><p>whether the model is zero-inflated</p></dd>
+
+
     <dt><code>q</code></dt>
 <dd><p>number of blocks</p></dd>
 
@@ -223,7 +227,9 @@ unknown clustering), named after the columns of Y</p></dd>
 <dd><p>whether the concrete subclass models zero-inflation;
 set by the ZI subclasses themselves, not meant to be set by the end user.
 When <code>FALSE</code>, the (costly) zero-inflation probability fit (<code>kappa</code>/<code>B0</code>)
-is skipped entirely, since it would otherwise never be used downstream.</p></dd>
+is skipped entirely, since it would otherwise never be used downstream.
+The ZI subclasses also fit the models without zero-inflation on data
+with missing values, with <code>zero_inflation = FALSE</code>.</p></dd>
 
 
 </dl><p></p></div>

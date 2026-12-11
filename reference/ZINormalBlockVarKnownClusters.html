@@ -93,7 +93,8 @@
 <span>  <span class="va">data</span>,</span>
 <span>  <span class="va">C</span>,</span>
 <span>  sparsity <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  zero_inflation <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
@@ -108,6 +109,10 @@
 
       <dt><code>control</code></dt>
 <dd><p>structured list of more specific parameters, to generate with NB_control</p></dd>
+
+      <dt><code>zero_inflation</code></dt>
+<dd><p>whether the model is zero-inflated: <code>FALSE</code>
+fits the model without zero-inflation on data with missing values</p></dd>
 
 
 </dl><p></p></div>

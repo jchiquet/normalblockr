@@ -3,6 +3,20 @@
 R6 class holding the responses and design matrix used to fit a
 normal-block model.
 
+## Missing values
+
+Y may have missing values (`NA`), assumed missing at random. They are
+handled by the mechanism of the zero-inflated models, which fit the
+Gaussian part of the model on some entries of Y only: the missing
+entries are left out as the zeros are. A model fitted on such data is
+thus an object of a zero-inflated class (`ZINormalBlock...`), with
+`zero_inflation = FALSE` and no zero-inflation probabilities unless
+`zero_inflation = TRUE` is asked for.
+[`fitted()`](https://rdrr.io/r/stats/fitted.values.html) predicts the
+missing entries from the observed entries of their row. As for the
+zero-inflated models, a mean-block model then has a diagonal or
+spherical residual covariance, and no penalty.
+
 ## Rescaling Y (`scale`)
 
 Each column of Y can be divided by its own standard deviation before
@@ -96,17 +110,25 @@ within a block).
 
 - `zeros`:
 
-  where are the zero in Y
+  where are the observed zeros in Y
 
 - `zeros_bar`:
 
-  where are the non-zeros in Y
+  where are the observed non-zeros in Y
+
+- `missing`:
+
+  where are the missing values in Y
 
 ## Active bindings
 
 - `Y_original`:
 
   the matrix of responses as given, before any rescaling
+
+- `has_missing`:
+
+  whether Y has missing values
 
 ## Methods
 
@@ -121,6 +143,10 @@ within a block).
 - [`NormalBlockData$print()`](#method-NormalBlockData-print)
 
 - [`NormalBlockData$ols_fit()`](#method-NormalBlockData-ols_fit)
+
+- [`NormalBlockData$gaussian_mask()`](#method-NormalBlockData-gaussian_mask)
+
+- [`NormalBlockData$masked_fit()`](#method-NormalBlockData-masked_fit)
 
 - [`NormalBlockData$zi_ols_fit()`](#method-NormalBlockData-zi_ols_fit)
 
@@ -151,13 +177,13 @@ Create a new `NormalBlockData` object.
 - `Y`:
 
   the matrix of responses (called Y in the model), or a data frame of
-  numeric columns. Missing values are not handled: remove or impute them
-  first.
+  numeric columns, possibly with missing values (see the section
+  "Missing values").
 
 - `X`:
 
   design matrix (called X in the model), or a data frame of numeric
-  columns.
+  columns, without missing values.
 
 - `X0`:
 
@@ -240,7 +266,7 @@ a `NormalBlockData` object
 ### `NormalBlockData$print()`
 
 Prints the dimensions of the data, the covariates, the rescaling
-requested for Y and the proportion of zeros in Y.
+requested for Y and the proportions of zeros and missing values in Y.
 
 #### Usage
 
@@ -264,12 +290,53 @@ residual covariance)
 
 ------------------------------------------------------------------------
 
-### `NormalBlockData$zi_ols_fit()`
+### `NormalBlockData$gaussian_mask()`
+
+The entries of Y seen by the Gaussian part of a model: the observed
+entries, except the zeros of a zero-inflated model.
+
+#### Usage
+
+    NormalBlockData$gaussian_mask(zero_inflation)
+
+#### Arguments
+
+- `zero_inflation`:
+
+  whether the model is zero-inflated
+
+#### Returns
+
+an n x p 0/1 matrix
+
+------------------------------------------------------------------------
+
+### `NormalBlockData$masked_fit()`
 
 Masked counterpart of `ols_fit()`: a per-variable weighted least-squares
-fit of B under the zero-inflation mask, with its inverse residual
+fit of B on the entries of `gaussian_mask()`, with its inverse residual
 variances and residuals (see `zi_weighted_fit()`). Computed once and
 memoized.
+
+#### Usage
+
+    NormalBlockData$masked_fit(zero_inflation)
+
+#### Arguments
+
+- `zero_inflation`:
+
+  whether the model is zero-inflated
+
+#### Returns
+
+a list with `B` (d x p), `dm1` (p) and `R` (n x p masked residuals)
+
+------------------------------------------------------------------------
+
+### `NormalBlockData$zi_ols_fit()`
+
+`masked_fit()` of a zero-inflated model.
 
 #### Usage
 
@@ -277,7 +344,7 @@ memoized.
 
 #### Returns
 
-a list with `B` (d x p), `dm1` (p) and `R` (n x p masked residuals)
+see `masked_fit()`
 
 ------------------------------------------------------------------------
 
