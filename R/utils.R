@@ -278,6 +278,12 @@ clustering_inits <- function(mydata, q_list, family, zero_inflation, control) {
 # clustering_init is a list or an explicit clustering.
 uses_best_of_inits <- function(control) identical(control$clustering_init, "best_of_inits")
 
+## a progress line rewritten in place, for the console; "" clears it
+cat_progress <- function(...) {
+  cat("\r", format(paste("\t", ...), width = 60), "\r", sep = "")
+  utils::flush.console()
+}
+
 ## prints text wrapped at the console width, after a label kept as is;
 ## continuation lines are indented
 cat_wrapped <- function(text, label = "", indent = 4) {
