@@ -83,7 +83,11 @@ NormalBlockCollectionClusters <- R6::R6Class(
       ## heuristic fits have no likelihood for refine() to compare
       if (isTRUE(self$control$refine) && !isTRUE(self$control$heuristic)) {
         before <- self$criteria$deviance
+        ## shows which q refine() tries, as it can take a while after the fits
+        private$progress <- isTRUE(self$control$verbose) && interactive()
+        on.exit(private$progress <- FALSE)
         self$refine(verbose = FALSE)
+        if (private$progress) cat_progress("")
         if (isTRUE(self$control$verbose))
           cat("\t refine(): improved", sum(self$criteria$deviance < before),
               "of", length(before), "models\n")
@@ -134,6 +138,10 @@ NormalBlockCollectionClusters <- R6::R6Class(
       q_sorted <- self$q_list[ord]
       n <- length(ord)
 
+      show_progress <- function(q, from) {
+        if (private$progress) cat_progress("refine(): number of clusters =", q, paste0("(from ", from, ")"))
+      }
+
       try_candidate <- function(idx_target, candidates, label) {
         if (length(candidates) == 0) return(invisible())
         best_candidate <- candidates[[which.min(map_dbl(candidates, "ICL"))]]
@@ -151,6 +159,7 @@ NormalBlockCollectionClusters <- R6::R6Class(
       if ("split" %in% directions) {
         for (i in 2:n) {
           if (q_sorted[i] != q_sorted[i - 1] + 1) next # non-contiguous, nothing to seed from
+          show_progress(q_sorted[i], q_sorted[i - 1])
           candidates <- self$models[[ord[i - 1]]]$candidates_split(trial_niter = trial_niter, split_rule = split_rule)
           try_candidate(ord[i], candidates, "split")
         }
@@ -158,6 +167,7 @@ NormalBlockCollectionClusters <- R6::R6Class(
       if ("merge" %in% directions) {
         for (i in (n - 1):1) {
           if (q_sorted[i] != q_sorted[i + 1] - 1) next # non-contiguous, nothing to seed from
+          show_progress(q_sorted[i], q_sorted[i + 1])
           candidates <- self$models[[ord[i + 1]]]$candidates_merge(max_candidates = max_candidates, trial_niter = trial_niter)
           try_candidate(ord[i], candidates, "merge")
         }
@@ -185,6 +195,7 @@ NormalBlockCollectionClusters <- R6::R6Class(
   private = list(
     family = NA_character_, # "var" or "mean", set by the subclasses
     refined = FALSE,        # whether refine() has run, for print()
+    progress = FALSE,       # whether refine() shows its progress, set by optimize()
     scope = function() "over q"
   ),
   active = list(
