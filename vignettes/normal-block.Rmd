@@ -306,4 +306,27 @@ aricode::ARI(clustering(my_NB_zi),
              apply(my_nb_data_zi$parameters$C, 1, which.max))
 ```
 
+## With missing values
+$Y$ may have missing values, assumed missing at random. The models are then fitted on the observed entries only, through the mechanism of the zero-inflated models, which already leave the zeros out of the Gaussian part. The fitted model is thus of a zero-inflated class, without zero-inflation probabilities. Below, a fifth of the entries of the first simulation are removed.
+
+```{r, simulation3-NB}
+Y_na <- my_nb_data$Y
+is_missing <- matrix(runif(length(Y_na)) < 0.2, nrow(Y_na))
+Y_na[is_missing] <- NA
+my_NB_na <- normal_block(data = NormalBlockData$new(Y_na, my_nb_data$X),
+                         blocks = q)
+aricode::ARI(clustering(my_NB_na),
+             apply(my_nb_data$parameters$C, 1, which.max))
+class(my_NB_na)[1]
+my_NB_na$zero_inflation
+```
+
+`fitted()` predicts the missing entries from the observed entries of their row, through the latent signals of the clusters. Compared with the means of the columns:
+
+```{r, simulation3-imputation}
+column_means <- matrix(colMeans(Y_na, na.rm = TRUE), nrow(Y_na), ncol(Y_na), byrow = TRUE)
+c(model   = sqrt(mean((fitted(my_NB_na)[is_missing] - my_nb_data$Y[is_missing])^2)),
+  columns = sqrt(mean((column_means[is_missing] - my_nb_data$Y[is_missing])^2)))
+```
+
 # References

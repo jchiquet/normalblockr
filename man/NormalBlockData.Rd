@@ -7,6 +7,20 @@
 R6 class holding the responses and design matrix used to fit a
 normal-block model.
 }
+\section{Missing values}{
+
+Y may have missing values (\code{NA}), assumed missing at random. They are
+handled by the mechanism of the zero-inflated models, which fit the
+Gaussian part of the model on some entries of Y only: the missing entries
+are left out as the zeros are. A model fitted on such data is thus an
+object of a zero-inflated class (\code{ZINormalBlock...}), with
+\code{zero_inflation = FALSE} and no zero-inflation probabilities unless
+\code{zero_inflation = TRUE} is asked for. \code{\link[=fitted]{fitted()}} predicts the missing
+entries from the observed entries of their row. As for the zero-inflated
+models, a mean-block model then has a diagonal or spherical residual
+covariance, and no penalty.
+}
+
 \section{Rescaling Y (\code{scale})}{
 
 Each column of Y can be divided by its own standard deviation before
@@ -70,9 +84,11 @@ for the family default (see \code{for_family()})}
 
     \item{\code{nY}}{total number of non zeros for each column/variable in Y}
 
-    \item{\code{zeros}}{where are the zero in Y}
+    \item{\code{zeros}}{where are the observed zeros in Y}
 
-    \item{\code{zeros_bar}}{where are the non-zeros in Y}
+    \item{\code{zeros_bar}}{where are the observed non-zeros in Y}
+
+    \item{\code{missing}}{where are the missing values in Y}
   }
   \if{html}{\out{</div>}}
 }
@@ -80,6 +96,8 @@ for the family default (see \code{for_family()})}
   \if{html}{\out{<div class="r6-active-bindings">}}
   \describe{
     \item{\code{Y_original}}{the matrix of responses as given, before any rescaling}
+
+    \item{\code{has_missing}}{whether Y has missing values}
   }
   \if{html}{\out{</div>}}
 }
@@ -91,6 +109,8 @@ for the family default (see \code{for_family()})}
     \item \href{#method-NormalBlockData-subset}{\code{NormalBlockData$subset()}}
     \item \href{#method-NormalBlockData-print}{\code{NormalBlockData$print()}}
     \item \href{#method-NormalBlockData-ols_fit}{\code{NormalBlockData$ols_fit()}}
+    \item \href{#method-NormalBlockData-gaussian_mask}{\code{NormalBlockData$gaussian_mask()}}
+    \item \href{#method-NormalBlockData-masked_fit}{\code{NormalBlockData$masked_fit()}}
     \item \href{#method-NormalBlockData-zi_ols_fit}{\code{NormalBlockData$zi_ols_fit()}}
     \item \href{#method-NormalBlockData-zi_fit}{\code{NormalBlockData$zi_fit()}}
     \item \href{#method-NormalBlockData-clone}{\code{NormalBlockData$clone()}}
@@ -118,10 +138,10 @@ for the family default (see \code{for_family()})}
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{Y}}{the matrix of responses (called Y in the model), or a data
-frame of numeric columns. Missing values are not handled: remove or
-impute them first.}
+frame of numeric columns, possibly with missing values (see the
+section "Missing values").}
       \item{\code{X}}{design matrix (called X in the model), or a data frame of
-numeric columns.}
+numeric columns, without missing values.}
       \item{\code{X0}}{zero-inflation design matrix, if applicable.}
       \item{\code{formula}}{describes the relationship between Y and X, useful if not all of X's covariates should be used.}
       \item{\code{scale}}{whether to rescale each column of Y by its own standard
@@ -192,7 +212,8 @@ again on these rows).
 \if{latex}{\out{\hypertarget{method-NormalBlockData-print}{}}}
 \subsection{\code{NormalBlockData$print()}}{
   Prints the dimensions of the data, the covariates, the
-rescaling requested for Y and the proportion of zeros in Y.
+rescaling requested for Y and the proportions of zeros and missing
+values in Y.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{NormalBlockData$print()}
@@ -218,20 +239,65 @@ and their covariance. Computed once and memoized.
 }
 
 \if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-NormalBlockData-gaussian_mask"></a>}}
+\if{latex}{\out{\hypertarget{method-NormalBlockData-gaussian_mask}{}}}
+\subsection{\code{NormalBlockData$gaussian_mask()}}{
+  The entries of Y seen by the Gaussian part of a model: the
+observed entries, except the zeros of a zero-inflated model.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{NormalBlockData$gaussian_mask(zero_inflation)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{zero_inflation}}{whether the model is zero-inflated}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    an n x p 0/1 matrix
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-NormalBlockData-masked_fit"></a>}}
+\if{latex}{\out{\hypertarget{method-NormalBlockData-masked_fit}{}}}
+\subsection{\code{NormalBlockData$masked_fit()}}{
+  Masked counterpart of \code{ols_fit()}: a per-variable weighted
+least-squares fit of B on the entries of \code{gaussian_mask()}, with its
+inverse residual variances and residuals (see \code{zi_weighted_fit()}).
+Computed once and memoized.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{NormalBlockData$masked_fit(zero_inflation)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{zero_inflation}}{whether the model is zero-inflated}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    a list with \code{B} (d x p), \code{dm1} (p) and \code{R} (n x p masked residuals)
+  }
+}
+
+\if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-NormalBlockData-zi_ols_fit"></a>}}
 \if{latex}{\out{\hypertarget{method-NormalBlockData-zi_ols_fit}{}}}
 \subsection{\code{NormalBlockData$zi_ols_fit()}}{
-  Masked counterpart of \code{ols_fit()}: a per-variable weighted
-least-squares fit of B under the zero-inflation mask, with its inverse
-residual variances and residuals (see \code{zi_weighted_fit()}).
-Computed once and memoized.
+  \code{masked_fit()} of a zero-inflated model.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{NormalBlockData$zi_ols_fit()}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    a list with \code{B} (d x p), \code{dm1} (p) and \code{R} (n x p masked residuals)
+    see \code{masked_fit()}
   }
 }
 

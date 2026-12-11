@@ -27,7 +27,8 @@ coefficients on the internal fitting scale.}
 
     \item{\code{fitted}}{Y values predicted by the model, in Y's original units:
 \verb{X B}, plus the posterior mean of the latent block signals for (V)EM
-fits, with the observed zeros of zero-inflated models set to 0}
+fits, with the observed zeros of zero-inflated models set to 0. For
+missing entries, the prediction from the observed entries of the row.}
 
     \item{\code{model_par}}{a list with the model parameters: B (d x p regression
 coefficients), B0 (zero-inflation coefficients, if any), dm1 (inverse

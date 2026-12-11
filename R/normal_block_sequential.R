@@ -87,7 +87,7 @@ fitted_mean_stage <- function(fit, data, zero_inflation, pick) {
       model$data$n == data$n && model$data$p == data$p &&
       isTRUE(all.equal(model$data$Y_original, data$Y_original, check.attributes = FALSE)),
     "`zero_inflation` must match the mean-block fit" =
-      zero_inflation == grepl("^ZI", class(model)[1])
+      zero_inflation == model$zero_inflation
   )
   pick(fit)
 }

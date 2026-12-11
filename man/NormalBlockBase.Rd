@@ -34,6 +34,8 @@ mean-block (\link{NormalBlockMeanBase}) model families.
 
     \item{\code{who_am_I}}{a description of the model}
 
+    \item{\code{zero_inflation}}{whether the model is zero-inflated}
+
     \item{\code{q}}{number of blocks}
 
     \item{\code{n_edges}}{number of edges of the network (non null coefficient of the sparse precision matrix Omega)}
@@ -133,7 +135,9 @@ unknown clustering), named after the columns of Y}
       \item{\code{zero_inflation}}{whether the concrete subclass models zero-inflation;
 set by the ZI subclasses themselves, not meant to be set by the end user.
 When \code{FALSE}, the (costly) zero-inflation probability fit (\code{kappa}/\code{B0})
-is skipped entirely, since it would otherwise never be used downstream.}
+is skipped entirely, since it would otherwise never be used downstream.
+The ZI subclasses also fit the models without zero-inflation on data
+with missing values, with \code{zero_inflation = FALSE}.}
     }
     \if{html}{\out{</div>}}
   }

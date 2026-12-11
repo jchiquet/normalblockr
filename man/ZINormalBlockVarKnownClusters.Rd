@@ -64,7 +64,8 @@ clustering(model)
   data,
   C,
   sparsity = 0,
-  control = NB_control()
+  control = NB_control(),
+  zero_inflation = TRUE
 )}
     \if{html}{\out{</div>}}
   }
@@ -75,6 +76,8 @@ clustering(model)
       \item{\code{C}}{p x q clustering matrix, C_jk = 1 if variable j belongs to cluster k}
       \item{\code{sparsity}}{to apply on variance matrix when calling GLASSO}
       \item{\code{control}}{structured list of more specific parameters, to generate with NB_control}
+      \item{\code{zero_inflation}}{whether the model is zero-inflated: \code{FALSE}
+fits the model without zero-inflation on data with missing values}
     }
     \if{html}{\out{</div>}}
   }

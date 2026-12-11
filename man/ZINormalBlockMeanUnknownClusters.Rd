@@ -68,7 +68,8 @@ probabilities) and alpha (cluster proportions)}
   data,
   q,
   sparsity = 0,
-  control = NB_control()
+  control = NB_control(),
+  zero_inflation = TRUE
 )}
     \if{html}{\out{</div>}}
   }
@@ -79,6 +80,8 @@ probabilities) and alpha (cluster proportions)}
       \item{\code{q}}{number of clusters}
       \item{\code{sparsity}}{unused here, kept for signature symmetry (must be 0)}
       \item{\code{control}}{structured list of more specific parameters, to generate with NB_control}
+      \item{\code{zero_inflation}}{whether the model is zero-inflated: \code{FALSE}
+fits the model without zero-inflation on data with missing values}
     }
     \if{html}{\out{</div>}}
   }
