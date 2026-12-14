@@ -4,8 +4,9 @@ This release mostly changes the user interface. Fitted objects are explored
 with accessors and functions instead of the fields and methods of the R6
 objects, the arguments are checked before fitting, and the documentation is
 organized around the fitted objects. It also handles missing values in Y.
-On complete data, the fits are the same as with 1.0.0, except for the
-subsamples of stability selection.
+The (V)EM now stops on the increment of the objective relative to the
+objective, and stability selection draws its subsamples differently, so
+that the fits can differ slightly from those of 1.0.0.
 
 ## Accessors and methods
 
@@ -67,6 +68,26 @@ subsamples of stability selection.
   apply, cross-validation and stability selection included. As for the
   zero-inflated models, mean-block models then have a diagonal or spherical
   residual covariance, and no penalty.
+
+## Stopping rule of the (V)EM
+
+* The (V)EM stops when the increment of the objective, relative to the
+  objective, falls below `threshold`: `NB_control()` gains `convergence =
+  c("relative", "absolute")`. The objective grows with the size of the data,
+  so that the absolute rule of 1.0.0 was loose on small data and tight on
+  large data.
+* `threshold` defaults to `NULL`: `1e-8`, or `1e-7` when the network is
+  penalized. A penalized (V)EM is not accelerated and converges slowly,
+  while its network stops changing long before its objective: with the
+  rule of 1.0.0, such fits often stopped at the `niter` cap, with a
+  warning, in particular on the subsamples of stability selection. They now
+  converge several times faster. `convergence = "absolute"` with
+  `threshold = 1e-4` gives the rule of 1.0.0.
+* On the data sets of the package, the selected numbers of clusters do not
+  change; along a sparsity path, the selected penalty can move to a
+  neighbour on the grid.
+* The warning at the `niter` cap and `plot_loglik()` show the increment
+  that the rule compares with the threshold.
 
 ## Stability selection
 

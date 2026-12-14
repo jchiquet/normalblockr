@@ -7,7 +7,8 @@ report on the pkgdown site), the user-visible changes in `NEWS.md`.
 
 The design studies cited below live in the article repository
 (`normalblockr_jss`, `normalblockr-jss-article-quarto/experiments/design/`,
-subfolders `mean_block/` and `initialization/`), with their results.
+subfolders `mean_block/`, `initialization/` and `convergence/`), with their
+results.
 
 ## Open issues, for a patch release (1.0.x)
 
@@ -25,13 +26,13 @@ stable).
    M-step and fall back to a cold or tighter solve when it decreases; check
    that the objective traced is exactly the one the M-step maximizes
    (penalty included, same threshold).
-2. **Small sparse variance-block paths converge slowly.** In the StARS test
-   (small n and p, a few penalties), some models hit the 500-iteration cap
-   with increments hovering around the 1e-4 threshold (the test now uses
-   `threshold = 1e-3`). Probably the same root cause as 1 (the objective
-   oscillates at the solver's precision). Leads: as in 1, and a stopping rule
-   on the relative change of the parameters rather than of the objective
-   when `sparsity > 0`.
+2. **Sparse variance-block fits converge slowly.** Partly addressed in
+   1.1.0 (see "Stopping rule" below). The penalized EM is monotone but
+   sublinear (on a small known-cluster fit, increments of 1e-3 at iteration
+   100 and 4e-5 at 500, for an objective of -357), so that small penalized
+   fits can still reach the 500-iteration cap with the relative 1e-7 rule
+   (the StARS test uses `threshold = 1e-3`). Leads: a stopping rule on the
+   change of the parameters, or of the support, when `sparsity > 0`.
 3. **`refine()` does not remove every deviance monotonicity violation.**
    The models of a collection are nested, so the deviance should not
    increase with q. After `refine()`, about 1.3-1.8 violations per
@@ -43,9 +44,13 @@ stable).
    violation. Leads: iterate `refine()` until no model improves, or retry
    the remaining violating q from both neighbours with more candidates.
 
-Minor, same family of issues: SQUAREM leaves a decrease of about 4e-6 on an
-unknown-cluster spherical variance-block fit (an accepted extrapolation
-slightly below the previous objective).
+Minor, same family of issues: with SQUAREM, unknown-cluster variance-block
+fits on the `testdata_normal.RDS` fixture decrease slightly once converged
+(-4e-6 spherical, -1.8e-5 diagonal for an objective of -912, i.e. 2e-8
+relative), in the EM cycles that follow an accepted extrapolation; without
+SQUAREM the trace is monotone. Not the acceptance slack of the extrapolation
+(the same decrease with a slack of 1e-12). The tighter rule of 1.1.0 runs
+into it, hence a test tolerance relative to the objective.
 
 (Fixed before the release: zero-inflated spherical models started from
 per-variable variances; they now start from the pooled masked estimate.)
@@ -136,6 +141,40 @@ inverse), hence no sparsity.
   time through rejected extrapolations: off by default.
 - Never with `sparsity > 0`: the graphical lasso is an approximate M-step,
   and extrapolation amplified its non-monotonicity for a modest gain.
+
+## Stopping rule (1.1.0)
+
+`convergence/convergence_study.R` compares, from the same seeds, the rule of
+1.0.0 (absolute increment below 1e-4, 500 iterations), relative rules at
+1e-6, 1e-7 and 1e-8, and a reference at relative 1e-11 with 20,000
+iterations.
+
+- Collections over q (VEM with SQUAREM, or the exact EM of the mean-block
+  family), with `refine()`, on brca_rppa (both families), onema (both, with
+  zero-inflation) and university: the numbers of clusters selected by ICL
+  and BIC are the same for every rule and every data set. Relative 1e-8
+  behaves as the rule of 1.0.0. Relative 1e-6 and 1e-7 stop the exact
+  mean-block EM early enough that `refine()` keeps worse optima at q = 31 to
+  53 on brca_rppa (up to -87 in log-likelihood).
+- Sparsity paths at the reference clustering (plain EM): with the rule of
+  1.0.0, 6 of the 30 fits of the brca_rppa path and 44 of those of StARS
+  stop at the cap; relative 1e-8 still caps; relative 1e-7 never does (at
+  most 342 iterations) and runs 3-4 times faster (StARS on brca_rppa: 16 s
+  against 32 s). The reference itself caps at times: the inexact graphical
+  lasso M-step puts a floor at about 1e-8 relative. The EBIC and StARS
+  choices are the same or a neighbouring penalty (brca_rppa EBIC: 217
+  edges for 1.0.0 and the reference, 225 at 1e-7; StARS: 48 for all).
+- Simulations of both families (n = 50 and 200, 20 datasets each): no rule
+  changes the selected q, the ARI or the F1 of the EBIC network.
+
+Hence the relative rule, at 1e-8 without penalty and 1e-7 with one,
+resolved at fit time from `threshold = NULL`.
+
+SQUAREM with a penalty, tried again on the brca_rppa path (study-only
+switch): 3 times fewer iterations but no gain in time, since each
+extrapolation costs about three EM cycles, and decreases of the objective up
+to 0.35 (5.5 for a reference run, which never converged in 20,000
+iterations). Still off when `sparsity > 0`.
 
 ## Graphical lasso in-package (0.3.0) and shared with PLNmodels (1.0.0)
 

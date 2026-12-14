@@ -149,6 +149,7 @@ NormalBlockBase <- R6::R6Class(
     #' @return optimizes the model and updates its parameters
     optimize = function(control = list(niter = 500, threshold = 1e-4,
                                        fixed_point_niter = 5), warn = TRUE) {
+      control$threshold  <- convergence_threshold(control, penalized = isTRUE(self$sparsity > 0))
       private$niter_max  <- control$niter
       private$threshold  <- control$threshold
       private$relative   <- relative_threshold(control)

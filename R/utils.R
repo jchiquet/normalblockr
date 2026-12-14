@@ -288,6 +288,14 @@ cat_progress <- function(...) {
 ## objective relative to the objective itself (see NB_control())
 relative_threshold <- function(control) identical(control$convergence, "relative")
 
+## the threshold of the stopping rule: the one given, or the default of the
+## rule, looser for a penalized network (see NB_control())
+convergence_threshold <- function(control, penalized) {
+  if (!is.null(control$threshold)) return(control$threshold)
+  if (!relative_threshold(control)) return(1e-4)
+  if (penalized) 1e-7 else 1e-8
+}
+
 ## increments of an objective trace, relative to the objective when asked:
 ## the quantity compared with the threshold, as in the C++ cores
 objective_increments <- function(trace, relative = FALSE) {

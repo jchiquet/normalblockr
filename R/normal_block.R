@@ -101,11 +101,16 @@ normal_block <- function(data,
 #' of tau sequentially and maximizes the ELBO exactly in each, so it can
 #' never decrease the ELBO.
 #' @param threshold the (V)EM stops when the objective (log-likelihood or
-#' ELBO) increases by less than this. A negative value runs exactly `niter`
+#' ELBO) increases by less than this, relative to the objective by default
+#' (see `convergence`). Default `NULL`: `1e-8`, or `1e-7` when the network is
+#' penalized, since that (V)EM is not accelerated, converges slowly, and its
+#' network stops changing long before its objective; `1e-4` with
+#' `convergence = "absolute"`. A negative value runs exactly `niter`
 #' iterations, without the warning issued when `niter` is reached.
-#' @param convergence whether `threshold` applies to the increment of the
-#' objective itself (`"absolute"`) or to the increment relative to the
-#' objective (`"relative"`).
+#' @param convergence `"relative"` (default): the increment of the objective
+#' is compared with the objective itself, so that the rule does not depend on
+#' the size of the data. `"absolute"`: the increment itself, the rule of
+#' normalblockr 1.0.0.
 #' @param sparsity_weights a symmetric matrix of weights applied to the
 #' penalty, entry by entry: q x q (variance-block) or p x p (mean-block). By
 #' default, 1 off the diagonal and 0 on it (the diagonal is not penalized).
@@ -164,8 +169,8 @@ normal_block <- function(data,
 #' @export
 NB_control <- function(
     niter                = 500,
-    threshold            = 1e-4,
-    convergence          = c("absolute", "relative"),
+    threshold            = NULL,
+    convergence          = c("relative", "absolute"),
     fixed_point_niter    = 5,
     sparsity_weights     = NULL,
     sparsity_penalties   = NULL,
@@ -180,7 +185,7 @@ NB_control <- function(
     acceleration         = NULL) {
 
   niter             <- check_count(niter)
-  check_number(threshold)
+  if (!is.null(threshold)) check_number(threshold)
   convergence <- match.arg(convergence)
   fixed_point_niter <- check_count(fixed_point_niter)
   if (!is.null(sparsity_weights) &&
