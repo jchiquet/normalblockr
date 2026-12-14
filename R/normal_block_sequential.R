@@ -101,6 +101,7 @@ fitted_mean_stage <- function(fit, data, zero_inflation, pick) {
 #' - `fitted()`: the sum of the fitted values of the two stages.
 #'   `residuals()` returns `Y - fitted(object)`; those of the first stage
 #'   alone are `residuals(stage(object, "mean"))`.
+#' - `nobs()`: the number of observations n.
 #' - `print()`, `summary()`: both stages and, when \pkg{aricode} is
 #'   available, the adjusted Rand index between their partitions.
 #' - `plot()`: the number of variables in each pair of a mean-block cluster
@@ -111,6 +112,7 @@ fitted_mean_stage <- function(fit, data, zero_inflation, pick) {
 #' @param ... not used, only here for S3 compatibility
 #' @return
 #' - `fitted()`, `residuals()`: an n x p matrix.
+#' - `nobs()`: a number.
 #' - `summary()`: an object of class `summary.normal_block_sequential`.
 #' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
@@ -121,6 +123,7 @@ fitted_mean_stage <- function(fit, data, zero_inflation, pick) {
 #' summary(fit)
 #' head(fitted(fit)[, 1:5])
 #' head(residuals(fit)[, 1:5])
+#' nobs(fit)
 #' plot(fit)
 #' @name sequential_methods
 NULL

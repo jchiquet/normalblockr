@@ -13,6 +13,7 @@ isNBcollection <- function(object) inherits(object, "NormalBlockCollection")
 #'
 #' @details
 #' - `logLik()`, `BIC()`: the values of every model of the collection.
+#' - `nobs()`: the number of observations n, shared by its models.
 #' - `print()`, `summary()`: the values explored and the table of criteria.
 #' - `plot()`: the criteria against q or the penalty, with a dashed line at
 #'   the model selected by each; a heatmap for a collection over both.
@@ -25,6 +26,7 @@ isNBcollection <- function(object) inherits(object, "NormalBlockCollection")
 #' and `n_intervals` for a collection over both. Not used by the other methods.
 #' @return
 #' - `logLik()`, `BIC()`: a vector with one value per model.
+#' - `nobs()`: a number.
 #' - `summary()`: an object of class `summary.NormalBlockCollection`.
 #' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
@@ -35,6 +37,7 @@ isNBcollection <- function(object) inherits(object, "NormalBlockCollection")
 #' summary(fits)
 #' logLik(fits)
 #' BIC(fits)
+#' nobs(fits)
 #' plot(fits)
 #' plot(fits, criteria = c("BIC", "ICL"))
 #' @name collection_methods

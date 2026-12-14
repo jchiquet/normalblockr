@@ -9,7 +9,7 @@ status](https://codecov.io/gh/jchiquet/normalblockr/branch/master/graph/badge.sv
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 [![License: GPL
-v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://cran.r-project.org/web/licenses/GPL-3)
 [![](https://img.shields.io/github/last-commit/jchiquet/normalblockr.svg)](https://github.com/jchiquet/normalblockr/commits/master)
 <!-- badges: end -->
 
