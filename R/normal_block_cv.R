@@ -53,7 +53,7 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
     if (folds > n) stop("`folds` cannot exceed the number of observations (", n, ").", call. = FALSE)
     ## stratified on the distinct rows of X when the design is categorical,
     ## so that every training set sees every category
-    design <- match(do.call(paste, as.data.frame(data$X)), unique(do.call(paste, as.data.frame(data$X))))
+    design <- design_categories(data$X)
     K <- folds
     folds <- integer(n)
     if (max(design) <= n / 2) {

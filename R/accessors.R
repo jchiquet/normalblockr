@@ -206,6 +206,8 @@ nobs.normal_block_cv <- function(object, ...) nrow(attr(object, "per_observation
 #'
 #' `stability_selection()` refits a sparsity path on subsamples of the
 #' observations, with the clustering held fixed (StARS, Liu et al., 2010).
+#' The subsamples keep every category of a categorical design, and every
+#' variable varies in them.
 #' `best_model(x, "StARS")` then returns the model with the smallest penalty
 #' whose network is stable enough, and runs `stability_selection()` first if
 #' needed.

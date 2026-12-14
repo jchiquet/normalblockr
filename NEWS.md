@@ -4,7 +4,8 @@ This release mostly changes the user interface. Fitted objects are explored
 with accessors and functions instead of the fields and methods of the R6
 objects, the arguments are checked before fitting, and the documentation is
 organized around the fitted objects. It also handles missing values in Y.
-On complete data, the fits are the same as with 1.0.0.
+On complete data, the fits are the same as with 1.0.0, except for the
+subsamples of stability selection.
 
 ## Accessors and methods
 
@@ -66,6 +67,16 @@ On complete data, the fits are the same as with 1.0.0.
   apply, cross-validation and stability selection included. As for the
   zero-inflated models, mean-block models then have a diagonal or spherical
   residual covariance, and no penalty.
+
+## Stability selection
+
+* The subsamples drawn by `stability_selection()` are stratified on the
+  categories of the design when it is categorical, as the folds of
+  `normal_block_cv()`, and drawn again when a variable is constant in them
+  or the covariates lose rank. Such subsamples made the fit fail: a rare
+  category left out of a subsample (one of the subtypes of `brca_rppa`), or
+  a rare variable absent from it. The same seed thus gives other subsamples
+  than with 1.0.0, hence a possibly different selected penalty.
 
 # normalblockr 1.0.0
 
