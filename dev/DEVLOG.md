@@ -43,6 +43,17 @@ stable).
    `refine()` repairs poor local optima, not that it removes every
    violation. Leads: iterate `refine()` until no model improves, or retry
    the remaining violating q from both neighbours with more candidates.
+4. **The relative rule stops large, slowly converging fits early.** On the
+   variance-block fits of the article's complexity study with q = 40
+   (n = 400, p = 200, objective about -1.25e5), relative 1e-8 amounts to an
+   absolute threshold of about 1e-3, looser than the 1e-4 of 1.0.0. With
+   SQUAREM, the fits stop 6.3 below a 1e-13 reference (median, worst 11.2),
+   against 2.4 with the rule of 1.0.0, in a quarter of its time. Relative
+   1e-9 gives 3.3 at twice the time of 1e-8. At q = 20 every rule ends
+   within 0.07. Kept for 1.1.0: the gap is about 5e-5 relative, and no
+   selected q changes on real data or in the criteria study. Leads: a
+   tighter default for large problems, or stopping only after several
+   successive small increments.
 
 Minor, same family of issues: with SQUAREM, unknown-cluster variance-block
 fits on the `testdata_normal.RDS` fixture decrease slightly once converged
@@ -169,6 +180,10 @@ iterations.
 
 Hence the relative rule, at 1e-8 without penalty and 1e-7 with one,
 resolved at fit time from `threshold = NULL`.
+
+`convergence/slow_fits.R`, run after the release branch was merged, finds a
+limit of this rule on slowly converging fits with many clusters (open issue
+4 above).
 
 SQUAREM with a penalty, tried again on the brca_rppa path (study-only
 switch): 3 times fewer iterations but no gain in time, since each
