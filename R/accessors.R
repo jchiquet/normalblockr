@@ -154,29 +154,18 @@ criteria.NormalBlockCollection <- function(x, ...) {
   crit
 }
 
-#' Number of Observations of a Normal-Block Fit
-#'
-#' @param object a model or a collection fitted by [normal_block()], a
-#' sequential fit ([normal_block_sequential()]) or a cross-validation
-#' ([normal_block_cv()]).
-#' @param ... not used, only here for S3 compatibility
-#' @return the number of observations n (rows of Y).
-#' @examples
-#' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
-#' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
-#' nobs(model)
+## nobs() methods, documented with the other methods of each class
 #' @importFrom stats nobs
-#' @name nobs.NormalBlockBase
+#' @rdname model_methods
 #' @export
 nobs.NormalBlockBase <- function(object, ...) object$n
-#' @rdname nobs.NormalBlockBase
+#' @rdname collection_methods
 #' @export
 nobs.NormalBlockCollection <- function(object, ...) leaf_models(object)[[1]]$n
-#' @rdname nobs.NormalBlockBase
+#' @rdname sequential_methods
 #' @export
 nobs.normal_block_sequential <- function(object, ...) nrow(object$residuals)
-#' @rdname nobs.NormalBlockBase
+#' @rdname cv_methods
 #' @export
 nobs.normal_block_cv <- function(object, ...) nrow(attr(object, "per_observation"))
 
@@ -217,6 +206,8 @@ nobs.normal_block_cv <- function(object, ...) nrow(attr(object, "per_observation
 #'
 #' `stability_selection()` refits a sparsity path on subsamples of the
 #' observations, with the clustering held fixed (StARS, Liu et al., 2010).
+#' The subsamples keep every category of a categorical design, and every
+#' variable varies in them.
 #' `best_model(x, "StARS")` then returns the model with the smallest penalty
 #' whose network is stable enough, and runs `stability_selection()` first if
 #' needed.

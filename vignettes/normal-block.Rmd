@@ -254,7 +254,7 @@ my_NB_sparse <- normal_block(data = my_data,
 plot(my_NB_sparse)
 ```
 
-A penalty is selected as a number of clusters is, with `pick_model()` and `best_model()`. The penalized criteria tend to favour weak penalties, hence dense networks. Stability selection (StARS) refits the path on subsamples of the observations, the clustering being held fixed, and keeps the smallest penalty whose network is stable enough; it is usually better suited to reading the network.
+A penalty is selected as a number of clusters is, with `pick_model()` and `best_model()`. The penalized criteria tend to favor weak penalties, hence dense networks. Stability selection (StARS) refits the path on subsamples of the observations, the clustering being held fixed, and keeps the smallest penalty whose network is stable enough; it is usually better suited to reading the network.
 
 ```{r, simulation1-NB-changing-sparsity-model-selection, warning = FALSE}
 myNB_sparse_BIC   <- best_model(my_NB_sparse, "BIC")

@@ -53,7 +53,7 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
     if (folds > n) stop("`folds` cannot exceed the number of observations (", n, ").", call. = FALSE)
     ## stratified on the distinct rows of X when the design is categorical,
     ## so that every training set sees every category
-    design <- match(do.call(paste, as.data.frame(data$X)), unique(do.call(paste, as.data.frame(data$X))))
+    design <- design_categories(data$X)
     K <- folds
     folds <- integer(n)
     if (max(design) <= n / 2) {
@@ -104,6 +104,7 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
 #'   clusters q, and the q selected.
 #' - `plot()`: the held-out log-likelihood against q, with one standard
 #'   error on either side.
+#' - `nobs()`: the number of observations n, split into the folds.
 #'
 #' @param object,x the output of [normal_block_cv()]; for
 #' `print.summary.normal_block_cv()`, the output of `summary()`.
@@ -113,6 +114,7 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
 #'   the q selected by the one-standard-error rule (`best`), the q maximizing
 #'   the held-out log-likelihood (`best_max`), and the `table` of held-out
 #'   log-likelihoods.
+#' - `nobs()`: a number.
 #' - `print()`: `x`, invisibly.
 #' - `plot()`: a [ggplot2::ggplot] object.
 #' @examples
@@ -122,6 +124,7 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
 #' cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 #' cv
 #' summary(cv)
+#' nobs(cv)
 #' plot(cv)
 #' @name cv_methods
 NULL

@@ -55,7 +55,8 @@ ZINormalBlockMeanKnownClusters <- R6::R6Class(
         C = private$C, B0 = init$B, Omega0 = init$Omega,
         noise_covariance = private$res_covariance,
         accelerate = private$use_acceleration(control),
-        niter = control$niter, threshold = control$threshold
+        niter = control$niter, threshold = control$threshold,
+        relative = relative_threshold(control)
       )
       private$niter <- res$niter
       list(B = res$B, Omega = res$Omega, ll_list = res$objective)

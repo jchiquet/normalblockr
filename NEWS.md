@@ -1,65 +1,33 @@
-# normalblockr (development version)
+# normalblockr 1.1.0
 
-## Accessors and methods
+## New features
 
-* New accessors, for models, collections and, where they apply, sequential
-  fits and cross-validations: `n_clusters()`, `clustering()`,
-  `memberships()`, `cluster_sizes()`, `n_edges()` and `criteria()`. They
-  return the corresponding fields, which remain available with `$`.
-* New functions equivalent to the R6 methods meant for users: `best_model()`
-  and `pick_model()` (`$get_best_model()`, `$get_model()`), `refine()`,
-  `stability_selection()`, `latent_network()`, `plot_network()`,
-  `within_block_correlations()` and `heldout_loglik()`.
+* Accessors for fitted objects: `n_clusters()`, `clustering()`,
+  `memberships()`, `cluster_sizes()`, `n_edges()`, `criteria()`; and
+  functions for the R6 methods meant for users: `best_model()`,
+  `pick_model()`, `refine()`, `stability_selection()`, `latent_network()`,
+  `plot_network()`, `within_block_correlations()`, `heldout_loglik()`.
 * New methods: `residuals()` and `nobs()` for models; `nobs()` for
-  collections; `summary()`, `plot()` (the cross-tabulation of the two
-  partitions), `fitted()`, `residuals()` and `nobs()` for sequential fits,
-  whose stages are extracted with `stage()`; `summary()` and `nobs()` for
-  cross-validations; a readable `print()` for `NormalBlockData`.
-* The printed models and collections list these functions instead of their
-  fields.
-* `get_model()`, which builds the model `normal_block()` fits without
-  fitting it, is no longer exported.
+  collections; `summary()`, `plot()`, `fitted()`, `residuals()`, `nobs()`
+  and `stage()` for sequential fits; `summary()` and `nobs()` for
+  cross-validations; `print()` for `NormalBlockData`.
+* Y may have missing values (missing at random), handled as the zeros of
+  the zero-inflated models.
+* The exported functions check their arguments before fitting.
 
-## Documentation
+## Changes
 
-* The generators of the R6 classes of models and collections
-  (`NormalBlockVarKnownClusters`, `NormalBlockVarCollectionClusters`...) are
-  no longer exported, since `normal_block()` creates these objects. Their
-  class names are unchanged, so that `inherits()` still applies, and their
-  pages remain available for developers. `NormalBlockData` is still exported.
-* Two pages describe the objects returned by `normal_block()` and the
-  functions that apply to them: `?normal_block_models` and
-  `?normal_block_collections`.
-* The methods of each kind of object are documented on a single page:
-  `?model_methods`, `?collection_methods`, `?sequential_methods` and
-  `?cv_methods`.
-* The vignettes, the README and the examples use the accessors and the new
-  functions instead of the fields and methods of the R6 objects.
-
-## Checks of the arguments
-
-* The exported functions check their arguments before fitting, and stop with
-  a message that names the argument, what was expected and what was received:
-  `normal_block()` (`data`, `blocks`, `sparsity`, `zero_inflation`,
-  `control`), every argument of `NB_control()`, `normal_block_cv()`,
-  `normal_block_sequential()`, the data generators, and the `refine()`,
-  `get_best_model()` and `stability_selection()` methods of collections.
-  A number of clusters must be a whole number between 1 and p, and a known
-  clustering a p x q indicator matrix.
-* `NormalBlockData$new()` refuses infinite values, and missing values in the
-  covariates, and accepts data frames of numeric columns.
-
-## Missing values
-
-* Y may have missing values, assumed missing at random. The models are
-  fitted on the observed entries only, by the mechanism of the zero-inflated
-  models, which leave the missing entries out as they leave the zeros out. A
-  model fitted on such data is thus of a zero-inflated class (`ZI...`), with
-  `zero_inflation = FALSE` unless asked otherwise. `fitted()` predicts the
-  missing entries from the observed entries of their row. All the functions
-  apply, cross-validation and stability selection included. As for the
-  zero-inflated models, mean-block models then have a diagonal or spherical
-  residual covariance, and no penalty.
+* The (V)EM stops on the increment of the objective relative to the
+  objective (`NB_control(convergence = )`), with `threshold = 1e-8` by
+  default, `1e-7` for a penalized network. `convergence = "absolute"` with
+  `threshold = 1e-4` gives the rule of 1.0.0.
+* The subsamples of `stability_selection()` are stratified on a categorical
+  design and redrawn when unusable, which made the fit fail.
+* Both changes can slightly change the fits of 1.0.0.
+* The generators of the R6 classes of models and collections and
+  `get_model()` are no longer exported. `NormalBlockData` still is.
+* The documentation is organized around the fitted objects
+  (`?normal_block_models`, `?normal_block_collections`, `?model_methods`...).
 
 # normalblockr 1.0.0
 
@@ -136,7 +104,7 @@ Users of 0.3.0 will see different results on the same calls:
   signals, since a block can only gather positively co-varying variables.
 * `plot()` method for collections of models: the criteria against q or the
   penalty, or a heatmap over both (it wraps the collections' `$plot()`). The
-  model selected by each criterion is marked on its curve and labelled with
+  model selected by each criterion is marked on its curve and labeled with
   the criterion and the selected q or penalty, so that it is clear which
   dashed line belongs to which criterion.
 * New fields `penalty_terms` and `penalty` (the BIC penalty, group by

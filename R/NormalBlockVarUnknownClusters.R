@@ -75,7 +75,8 @@ NormalBlockVarUnknownClusters <- R6::R6Class(
         sparsity = self$sparsity, sparsity_weights = self$sparsity_weights,
         noise_covariance = private$res_covariance, fixed_tau = isTRUE(control$fixed_tau),
         accelerate = !isFALSE(control$acceleration),
-        niter = control$niter, threshold = control$threshold
+        niter = control$niter, threshold = control$threshold,
+        relative = relative_threshold(control)
       )
       private$niter <- res$niter
       list(B = res$B, Omega = res$Omega, dm1 = res$dm1, alpha = res$alpha,

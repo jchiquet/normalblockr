@@ -135,6 +135,8 @@ qquad
 README
 renyi
 reoptimize
+Roeder
+roxygen
 rppa
 RPPA
 sampleId
@@ -143,6 +145,7 @@ SBM
 se
 selectable
 SNR
+sparsified
 sparsifying
 Sparsifying
 SQUAREM
@@ -168,6 +171,7 @@ varepsilon
 variational
 VE
 VEM
+Wasserman
 WebKB
 Woodbury
 XB

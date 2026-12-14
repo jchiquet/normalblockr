@@ -53,7 +53,8 @@ ZINormalBlockMeanUnknownClusters <- R6::R6Class(
         noise_covariance = private$res_covariance,
         fixed_tau = isTRUE(control$fixed_tau),
         accelerate = private$use_acceleration(control),
-        niter = control$niter, threshold = control$threshold
+        niter = control$niter, threshold = control$threshold,
+        relative = relative_threshold(control)
       )
       private$niter <- res$niter
       list(B = res$B, Omega = res$Omega, C = res$C, alpha = res$alpha,

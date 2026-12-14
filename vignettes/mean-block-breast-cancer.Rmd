@@ -108,7 +108,7 @@ The model groups 163 proteins into a few dozen clusters, i.e. only a handful of 
 table(clustering(selected))
 ```
 
-Each cluster's profile across the five subtypes is a column of `coef()`. A heatmap of these profiles, clusters ordered by a hierarchical clustering of their profiles, is the most direct summary of what the model found. The profiles differ above all by their overall level, since a cluster shares its whole profile, level included; centred on their mean, they show the contrasts between subtypes.
+Each cluster's profile across the five subtypes is a column of `coef()`. A heatmap of these profiles, clusters ordered by a hierarchical clustering of their profiles, is the most direct summary of what the model found. The profiles differ above all by their overall level, since a cluster shares its whole profile, level included; centered on their mean, they show the contrasts between subtypes.
 
 ```{r, cluster-profiles, fig.width=8, fig.height=3}
 library(ggplot2)
@@ -125,7 +125,7 @@ heatmap <- function(M, title) ggplot(as_long(M), aes(cluster, subtype, fill = va
   labs(x = "clusters", y = NULL, subtitle = title) + theme_minimal() +
   theme(axis.text.x = element_blank(), panel.grid = element_blank())
 heatmap(profiles, "cluster profiles")
-heatmap(sweep(profiles, 2, colMeans(profiles)), "profiles centred on their mean")
+heatmap(sweep(profiles, 2, colMeans(profiles)), "profiles centered on their mean")
 ```
 
 # Choosing the shape of the residual covariance

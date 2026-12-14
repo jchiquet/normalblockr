@@ -441,7 +441,8 @@ across the (V)EM iterations of the last call to \code{optimize()}.
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{show_increment}}{whether to add a second panel with the (log10)
-absolute increment between iterations and the convergence \code{threshold}
+increment between iterations, relative to the objective if the
+convergence rule is relative, and the convergence \code{threshold}
 (distinguishes true convergence from a flat-looking objective trace).}
     }
     \if{html}{\out{</div>}}

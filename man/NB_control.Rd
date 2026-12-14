@@ -6,7 +6,8 @@
 \usage{
 NB_control(
   niter = 500,
-  threshold = 1e-04,
+  threshold = NULL,
+  convergence = c("relative", "absolute"),
   fixed_point_niter = 5,
   sparsity_weights = NULL,
   sparsity_penalties = NULL,
@@ -25,8 +26,17 @@ NB_control(
 \item{niter}{maximal number of (V)EM iterations.}
 
 \item{threshold}{the (V)EM stops when the objective (log-likelihood or
-ELBO) increases by less than this. A negative value runs exactly \code{niter}
+ELBO) increases by less than this, relative to the objective by default
+(see \code{convergence}). Default \code{NULL}: \code{1e-8}, or \code{1e-7} when the network is
+penalized, since that (V)EM is not accelerated, converges slowly, and its
+network stops changing long before its objective; \code{1e-4} with
+\code{convergence = "absolute"}. A negative value runs exactly \code{niter}
 iterations, without the warning issued when \code{niter} is reached.}
+
+\item{convergence}{\code{"relative"} (default): the increment of the objective
+is compared with the objective itself, so that the rule does not depend on
+the size of the data. \code{"absolute"}: the increment itself, the rule of
+normalblockr 1.0.0.}
 
 \item{fixed_point_niter}{number of sweeps of the tau update for
 Normal-Block-Mean models with unknown clusters. Each sweep visits the rows
