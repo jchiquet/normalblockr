@@ -74,3 +74,30 @@ test_that("the subsamples of a zero-inflated path keep X0 and the zeros mask", {
   }
   expect_false(anyNA(path$stability))
 })
+
+test_that("the subsamples of StARS keep every category of the design and no constant variable", {
+  set.seed(6)
+  n <- 100
+  group <- factor(c(rep("rare", 3), sample(c("a", "b"), n - 3, replace = TRUE)))
+  X <- model.matrix(~ 0 + group)
+  Y <- matrix(rnorm(n * 4), n, 4)
+  Y[, 4] <- 0; Y[c(10, 60), 4] <- 1                    # a variable seen twice only
+  d <- NormalBlockData$new(Y, X)
+  for (i in 1:20) {
+    rows <- draw_subsample(d, 50)
+    expect_equal(qr(X[rows, ])$rank, ncol(X))
+    expect_true(any(rows %in% 1:3))
+    expect_true(any(rows %in% c(10, 60)))
+    expect_equal(length(rows), 50, tolerance = 0.05)
+  }
+  ## without categories, a plain subsample of the requested size
+  d1 <- NormalBlockData$new(Y, matrix(1, n, 1))
+  expect_length(draw_subsample(d1, 50), 50)
+})
+
+test_that("StARS stops with a clear message when no subsample can be used", {
+  set.seed(7)
+  Y <- cbind(matrix(rnorm(60), 20, 3), 1)                # a constant variable
+  d <- NormalBlockData$new(Y, matrix(1, 20, 1), check_constant = FALSE)
+  expect_error(draw_subsample(d, 10, max_draws = 3), "could not draw a subsample")
+})
