@@ -23,10 +23,7 @@ Main changes since 1.0.0 (see NEWS.md):
 ## Test environments
 
 * local: Ubuntu 24.04, R-release, GCC (`R CMD check --as-cran`)
-* win-builder: R-release (4.6.2), R-oldrelease (4.5.3), R-devel (2026-12-10
-  r91053). R-oldrelease: Status OK. R-release and R-devel: 1 NOTE, a timeout
-  reaching www.gnu.org from the license badge of the README; the badge now
-  links to the CRAN copy of the license.
+* win-builder: R-release, R-oldrelease and R-devel: Status OK.
 * GitHub Actions: Ubuntu 26.04 (R-release, R-devel, R-oldrel-1), macOS 26
   arm64 (R-release), Windows Server 2025 (R-release)
 
