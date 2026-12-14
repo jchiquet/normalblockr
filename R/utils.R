@@ -317,3 +317,38 @@ cat_criteria_table <- function(criteria) {
 # inverse variances dm1 of a masked fit and the numbers nY of non-zero cells
 # per variable: npY / sum_j ssq_j, with ssq_j = nY_j / dm1_j
 zi_pooled_precision <- function(dm1, nY) sum(nY) / sum(nY / dm1)
+
+## the category of each observation in the design: the index of its row of X
+## among the distinct rows
+design_categories <- function(X) {
+  rows <- do.call(paste, as.data.frame(X))
+  match(rows, unique(rows))
+}
+
+## A subsample of `size` observations for stability selection. It is
+## stratified on the categories of the design when the design is
+## categorical, so that every category stays, and redrawn while it leaves a
+## variable constant or the covariates rank deficient, either of which makes
+## the fit singular.
+draw_subsample <- function(data, size, max_draws = 100) {
+  n <- data$n
+  design <- design_categories(data$X)
+  stratified <- max(design) <= n / 2
+  usable <- function(rows) {
+    Y <- data$Y_original[rows, , drop = FALSE]
+    all(apply(Y, 2, function(y) length(unique(y[!is.na(y)])) >= 2)) &&
+      qr(data$X[rows, , drop = FALSE])$rank == ncol(data$X)
+  }
+  for (draw in seq_len(max_draws)) {
+    rows <- if (stratified) {
+      unlist(lapply(split(seq_len(n), design), function(g)
+        g[sample.int(length(g), max(1, round(size * length(g) / n)))]))
+    } else {
+      sample.int(n, size)
+    }
+    if (usable(rows)) return(sort(rows))
+  }
+  stop("Stability selection could not draw a subsample of ", size, " observations in which ",
+       "every variable varies and the covariates keep full rank. Give `subsamples` yourself.",
+       call. = FALSE)
+}

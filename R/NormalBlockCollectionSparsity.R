@@ -129,7 +129,7 @@ NormalBlockCollectionSparsity <- R6::R6Class(
     #' penalty path is refitted on subsamples of the observations, with the
     #' clustering held fixed, and the selection frequency of each edge is
     #' recorded at every penalty.
-    #' @param subsamples a list of vectors describing the subsamples. The number of vectors (or list length) determines the number of subsamples used in the stability selection. Automatically set to 10 subsamples with size `10*sqrt(n)` if `n >= 144` and `0.8*n` otherwise following Liu et al. (2010) recommendations.
+    #' @param subsamples a list of vectors describing the subsamples. The number of vectors (or list length) determines the number of subsamples used in the stability selection. Automatically set to 10 subsamples with size `10*sqrt(n)` if `n >= 144` and `0.8*n` otherwise following Liu et al. (2010) recommendations. These are stratified on the categories of the design when it is categorical, and drawn again when a variable is constant in them or the covariates lose rank.
     #' @param n_subsamples number of subsamples to create if the subsamples are not given
     stability_selection = function(subsamples = NULL, n_subsamples = 10) {
       if (!is.null(subsamples) &&
@@ -141,7 +141,7 @@ NormalBlockCollectionSparsity <- R6::R6Class(
       if (is.null(subsamples)) {
         check_count(n_subsamples, "n_subsamples")
         size <- round(ifelse(self$data$n >= 144, 10 * sqrt(self$data$n), 0.8 * self$data$n))
-        subsamples <- replicate(n_subsamples, sample.int(self$data$n, size), simplify = FALSE)
+        subsamples <- replicate(n_subsamples, draw_subsample(self$data, size), simplify = FALSE)
       }
       control_stabs <- self$control
       control_stabs$sparsity_penalties <- private$sparsity_
