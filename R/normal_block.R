@@ -103,6 +103,9 @@ normal_block <- function(data,
 #' @param threshold the (V)EM stops when the objective (log-likelihood or
 #' ELBO) increases by less than this. A negative value runs exactly `niter`
 #' iterations, without the warning issued when `niter` is reached.
+#' @param convergence whether `threshold` applies to the increment of the
+#' objective itself (`"absolute"`) or to the increment relative to the
+#' objective (`"relative"`).
 #' @param sparsity_weights a symmetric matrix of weights applied to the
 #' penalty, entry by entry: q x q (variance-block) or p x p (mean-block). By
 #' default, 1 off the diagonal and 0 on it (the diagonal is not penalized).
@@ -162,6 +165,7 @@ normal_block <- function(data,
 NB_control <- function(
     niter                = 500,
     threshold            = 1e-4,
+    convergence          = c("absolute", "relative"),
     fixed_point_niter    = 5,
     sparsity_weights     = NULL,
     sparsity_penalties   = NULL,
@@ -177,6 +181,7 @@ NB_control <- function(
 
   niter             <- check_count(niter)
   check_number(threshold)
+  convergence <- match.arg(convergence)
   fixed_point_niter <- check_count(fixed_point_niter)
   if (!is.null(sparsity_weights) &&
       !(is.matrix(sparsity_weights) && is.numeric(sparsity_weights) &&
@@ -205,6 +210,7 @@ NB_control <- function(
 
   structure(list(niter                = niter                ,
                  threshold            = threshold            ,
+                 convergence          = convergence          ,
                  fixed_point_niter    = fixed_point_niter    ,
                  sparsity_weights     = sparsity_weights     ,
                  sparsity_penalties   = sparsity_penalties   ,

@@ -7,6 +7,7 @@
 NB_control(
   niter = 500,
   threshold = 1e-04,
+  convergence = c("absolute", "relative"),
   fixed_point_niter = 5,
   sparsity_weights = NULL,
   sparsity_penalties = NULL,
@@ -27,6 +28,10 @@ NB_control(
 \item{threshold}{the (V)EM stops when the objective (log-likelihood or
 ELBO) increases by less than this. A negative value runs exactly \code{niter}
 iterations, without the warning issued when \code{niter} is reached.}
+
+\item{convergence}{whether \code{threshold} applies to the increment of the
+objective itself (\code{"absolute"}) or to the increment relative to the
+objective (\code{"relative"}).}
 
 \item{fixed_point_niter}{number of sweeps of the tau update for
 Normal-Block-Mean models with unknown clusters. Each sweep visits the rows

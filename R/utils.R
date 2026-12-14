@@ -284,6 +284,21 @@ cat_progress <- function(...) {
   utils::flush.console()
 }
 
+## whether the convergence threshold applies to the increment of the
+## objective relative to the objective itself (see NB_control())
+relative_threshold <- function(control) identical(control$convergence, "relative")
+
+## increments of an objective trace, relative to the objective when asked:
+## the quantity compared with the threshold, as in the C++ cores
+objective_increments <- function(trace, relative = FALSE) {
+  inc <- abs(diff(trace))
+  if (relative) inc / pmax(1, abs(trace[-length(trace)])) else inc
+}
+
+## whether the objective moved from `prev` to `cur` by less than the threshold
+has_converged <- function(prev, cur, threshold, relative = FALSE)
+  objective_increments(c(prev, cur), relative) < threshold
+
 ## prints text wrapped at the console width, after a label kept as is;
 ## continuation lines are indented
 cat_wrapped <- function(text, label = "", indent = 4) {

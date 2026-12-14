@@ -35,7 +35,13 @@ public:
   // to measure what it buys; it only ever runs where supports_acceleration().
   void set_acceleration(bool accelerate) { accelerate_requested_ = accelerate; }
 
-  void run_em(int maxit, double tol) {
+  // Stops when the objective increment falls below tol, in absolute value,
+  // or relative to the objective when `relative` is set.
+  void run_em(int maxit, double tol, bool relative = false) {
+    auto converged = [tol, relative](double prev, double cur) {
+      const double scale = relative ? std::max(1.0, std::abs(prev)) : 1.0;
+      return std::abs(cur - prev) < tol * scale;
+    };
     objective_trace_.clear();
     objective_trace_.push_back(objective());
     niter_ = 0;
@@ -44,7 +50,7 @@ public:
         em_cycle();
         objective_trace_.push_back(objective());
         niter_ = h + 1;
-        if (std::abs(objective_trace_[h + 1] - objective_trace_[h]) < tol) break;
+        if (converged(objective_trace_[h], objective_trace_[h + 1])) break;
       }
       return;
     }
@@ -56,7 +62,7 @@ public:
       double obj1 = objective();
       objective_trace_.push_back(obj1);
       ++niter_;
-      if (std::abs(obj1 - objective_trace_[objective_trace_.size() - 2]) < tol) return;
+      if (converged(objective_trace_[objective_trace_.size() - 2], obj1)) return;
       if (niter_ >= maxit) return;
       arma::vec p1 = get_state();
 
@@ -64,7 +70,7 @@ public:
       double obj2 = objective();
       objective_trace_.push_back(obj2);
       ++niter_;
-      if (std::abs(obj2 - obj1) < tol) return;
+      if (converged(obj1, obj2)) return;
       if (niter_ >= maxit) return;
       arma::vec p2 = get_state();
 
@@ -72,7 +78,7 @@ public:
         double obj_acc = objective();
         objective_trace_.push_back(obj_acc);
         ++niter_;
-        if (std::abs(obj_acc - obj2) < tol) return;
+        if (converged(obj2, obj_acc)) return;
       }
     }
   }

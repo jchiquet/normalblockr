@@ -151,6 +151,7 @@ NormalBlockBase <- R6::R6Class(
                                        fixed_point_niter = 5), warn = TRUE) {
       private$niter_max  <- control$niter
       private$threshold  <- control$threshold
+      private$relative   <- relative_threshold(control)
       optim_out <- private$optimizer(control)
       do.call(self$update, optim_out)
       if (warn) private$warn_if_not_converged()
@@ -337,7 +338,8 @@ NormalBlockBase <- R6::R6Class(
     ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     ## Graphical methods------------------
     #' @param show_increment whether to add a second panel with the (log10)
-    #' absolute increment between iterations and the convergence `threshold`
+    #' increment between iterations, relative to the objective if the
+    #' convergence rule is relative, and the convergence `threshold`
     #' (distinguishes true convergence from a flat-looking objective trace).
     #' @description plots the evolution of the objective (log-likelihood or ELBO)
     #' across the (V)EM iterations of the last call to `optimize()`.
@@ -357,7 +359,9 @@ NormalBlockBase <- R6::R6Class(
       obj_value  <- if (obj_is_neg) log10(-obj) else obj
 
       dplot <- data.frame(iteration = seq_along(obj), value = obj_value, facet = obj_facet)
-      last_increment <- abs(diff(ll))[length(obj)]
+      increments <- objective_increments(ll, private$relative)
+      inc_facet  <- if (private$relative) "log10(|relative increment|)" else "log10(|increment|)"
+      last_increment <- increments[length(obj)]
       converged <- !is.na(private$threshold) && last_increment < private$threshold
       subtitle  <- if (is.na(private$niter_max)) {
         sprintf("%d iterations", length(obj))
@@ -371,10 +375,10 @@ NormalBlockBase <- R6::R6Class(
       if (show_increment) {
         dplot <- rbind(
           dplot,
-          data.frame(iteration = seq_along(obj), value = log10(abs(diff(ll))), facet = "log10(|increment|)")
+          data.frame(iteration = seq_along(obj), value = log10(increments), facet = inc_facet)
         )
       }
-      dplot$facet <- factor(dplot$facet, levels = c(obj_facet, "log10(|increment|)"))
+      dplot$facet <- factor(dplot$facet, levels = c(obj_facet, inc_facet))
 
       p <- ggplot2::ggplot(dplot, ggplot2::aes(x = .data$iteration, y = .data$value)) +
         ggplot2::geom_line() + ggplot2::geom_point(size = .8) +
@@ -386,7 +390,7 @@ NormalBlockBase <- R6::R6Class(
         p <- p + ggplot2::facet_wrap(~ facet, ncol = 1, scales = "free_y", strip.position = "left")
         if (!is.na(private$threshold))
           p <- p + ggplot2::geom_hline(
-            data = data.frame(facet = factor("log10(|increment|)", levels = levels(dplot$facet)),
+            data = data.frame(facet = factor(inc_facet, levels = levels(dplot$facet)),
                               yintercept = log10(private$threshold)),
             ggplot2::aes(yintercept = .data$yintercept),
             linetype = "dashed", colour = "red", alpha = .6
@@ -524,6 +528,7 @@ NormalBlockBase <- R6::R6Class(
     niter_max         = NA, # niter cap passed to the last optimize() call (for plot_loglik()'s
     # and warn_if_not_converged()'s diagnostic)
     threshold         = NA, # convergence threshold passed to the last optimize() call (idem)
+    relative          = FALSE, # whether that threshold is relative to the objective (idem)
     warm_started      = FALSE, # set by warm_start_from() and by split()/merge(): tells
     # optim_initialize() to reuse the current B/dm1/Omega (and
     # C/M/S/alpha or gamma/mu) instead of (re-)deriving them
@@ -615,11 +620,12 @@ NormalBlockBase <- R6::R6Class(
     warn_if_not_converged = function() {
       if (is.na(private$niter) || private$niter < private$niter_max || private$threshold < 0)
         return(invisible())
-      last_increment <- abs(diff(private$ll_list))[private$niter]
+      last_increment <- objective_increments(private$ll_list, private$relative)[private$niter]
       if (last_increment >= private$threshold)
         warning(sprintf(
-          "%s: (V)EM stopped at the niter cap (%d) without reaching the convergence threshold (last increment = %.3g, threshold = %.1e). Consider raising `niter` in NB_control(), especially with many clusters -- see plot_loglik() to check.",
-          self$who_am_I, private$niter_max, last_increment, private$threshold), call. = FALSE)
+          "%s: (V)EM stopped at the niter cap (%d) without reaching the convergence threshold (last %sincrement = %.3g, threshold = %.1e). Consider raising `niter` in NB_control(), especially with many clusters -- see plot_loglik() to check.",
+          self$who_am_I, private$niter_max, if (private$relative) "relative " else "",
+          last_increment, private$threshold), call. = FALSE)
       invisible()
     },
 
