@@ -42,7 +42,6 @@ reference:
     - '`within_block_correlations`'
     - '`heldout_loglik`'
     - '`stage`'
-    - '`nobs.NormalBlockBase`'
 
 - title: 'S3 methods'
   desc: >

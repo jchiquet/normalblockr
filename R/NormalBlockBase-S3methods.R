@@ -27,6 +27,7 @@
 #' - `BIC()`: the (variational) BIC, whose penalty charges each group of
 #'   parameters the log of the number of observations informing it, unlike
 #'   [stats::BIC()] computed from `logLik()`.
+#' - `nobs()`: the number of observations n, the rows of Y.
 #' - `print()`, `summary()`: the model, its criteria, the cluster sizes and
 #'   the density of the network.
 #' - `plot()`: the objective along the iterations of the algorithm.
@@ -41,7 +42,7 @@
 #' - `sigma()`: a q x q (variance-block) or p x p (mean-block) matrix.
 #' - `fitted()`, `residuals()`, `predict()`: a matrix with p columns.
 #' - `logLik()`: an object of class `"logLik"`.
-#' - `BIC()`: a number.
+#' - `BIC()`, `nobs()`: a number.
 #' - `summary()`: an object of class `summary.NormalBlockBase`.
 #' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
@@ -57,6 +58,7 @@
 #' predict(model, ex$X[1:3, , drop = FALSE])[, 1:5]
 #' logLik(model)
 #' BIC(model)
+#' nobs(model)
 #' plot(model)
 #' @name model_methods
 NULL
