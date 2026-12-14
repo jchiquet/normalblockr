@@ -20,13 +20,15 @@
 #' @param noise_covariance either "diagonal" or "spherical"
 #' @param niter maximum number of EM iterations
 #' @param threshold convergence threshold on the objective increment
+#' @param relative whether the threshold applies to the increment relative to
+#' the objective, rather than to its absolute value
 #' @param accelerate whether to attempt the SQUAREM extrapolation on top of
 #' plain EM (never attempted when sparsity > 0)
 #' @return a list with the fitted parameters (B, dm1, Omega, gamma, mu), the
 #' objective (log-likelihood) trace and the number of iterations performed
 #' @noRd
-NormalBlockVarKnownClusters_fit <- function(Y, X, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate = TRUE) {
-    .Call(`_normalblockr_NormalBlockVarKnownClusters_fit`, Y, X, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate)
+NormalBlockVarKnownClusters_fit <- function(Y, X, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate = TRUE, relative = FALSE) {
+    .Call(`_normalblockr_NormalBlockVarKnownClusters_fit`, Y, X, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate, relative)
 }
 
 #' Fit a normal-block model with unknown clusters (Rcpp/Armadillo core, VEM)
@@ -45,8 +47,8 @@ NormalBlockVarKnownClusters_fit <- function(Y, X, C, B0, dm1_0, Omega0, sparsity
 #' @return a list with the fitted parameters (B, dm1, Omega, C, alpha, M, S),
 #' the ELBO trace and the number of iterations performed
 #' @noRd
-NormalBlockVarUnknownClusters_fit <- function(Y, X, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate = TRUE) {
-    .Call(`_normalblockr_NormalBlockVarUnknownClusters_fit`, Y, X, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate)
+NormalBlockVarUnknownClusters_fit <- function(Y, X, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate = TRUE, relative = FALSE) {
+    .Call(`_normalblockr_NormalBlockVarUnknownClusters_fit`, Y, X, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate, relative)
 }
 
 #' Fit a zero-inflated normal-block model with known clusters (Rcpp/Armadillo core)
@@ -77,8 +79,8 @@ NormalBlockVarUnknownClusters_fit <- function(Y, X, B0, dm1_0, Omega0, C0, alpha
 #' is a q x q x n array, one posterior covariance matrix per row), the
 #' log-likelihood trace and the number of iterations performed
 #' @noRd
-ZINormalBlockVarKnownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate = TRUE) {
-    .Call(`_normalblockr_ZINormalBlockVarKnownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate)
+ZINormalBlockVarKnownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate = TRUE, relative = FALSE) {
+    .Call(`_normalblockr_ZINormalBlockVarKnownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, C, B0, dm1_0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate, relative)
 }
 
 #' Fit a zero-inflated normal-block model with unknown clusters (Rcpp/Armadillo core, VEM)
@@ -99,8 +101,8 @@ ZINormalBlockVarKnownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, C, 
 #' @return a list with the fitted parameters (B, dm1, Omega, C, alpha, M, S),
 #' the ELBO trace and the number of iterations performed
 #' @noRd
-ZINormalBlockVarUnknownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate = TRUE) {
-    .Call(`_normalblockr_ZINormalBlockVarUnknownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate)
+ZINormalBlockVarUnknownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate = TRUE, relative = FALSE) {
+    .Call(`_normalblockr_ZINormalBlockVarUnknownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, noise_covariance, fixed_tau, niter, threshold, accelerate, relative)
 }
 
 #' Fit a mean-block model with known clusters (Rcpp/Armadillo core)
@@ -125,8 +127,8 @@ ZINormalBlockVarUnknownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, B
 #' @return a list with the fitted parameters (B, Omega), the log-likelihood
 #' trace and the number of iterations performed
 #' @noRd
-NormalBlockMeanKnownClusters_fit <- function(Y, X, C, B0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate = TRUE) {
-    .Call(`_normalblockr_NormalBlockMeanKnownClusters_fit`, Y, X, C, B0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate)
+NormalBlockMeanKnownClusters_fit <- function(Y, X, C, B0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate = TRUE, relative = FALSE) {
+    .Call(`_normalblockr_NormalBlockMeanKnownClusters_fit`, Y, X, C, B0, Omega0, sparsity, sparsity_weights, noise_covariance, niter, threshold, accelerate, relative)
 }
 
 #' Fit a mean-block model with unknown clusters (Rcpp/Armadillo core, VEM)
@@ -154,8 +156,8 @@ NormalBlockMeanKnownClusters_fit <- function(Y, X, C, B0, Omega0, sparsity, spar
 #' @return a list with the fitted parameters (B, Omega, C, alpha, Psi, Phi,
 #' Lambda), the ELBO trace and the number of iterations performed
 #' @noRd
-NormalBlockMeanUnknownClusters_fit <- function(Y, X, B0, Omega0, tau0, sparsity, sparsity_weights, noise_covariance, fixed_point_niter, niter, threshold, accelerate = TRUE, fixed_tau = FALSE) {
-    .Call(`_normalblockr_NormalBlockMeanUnknownClusters_fit`, Y, X, B0, Omega0, tau0, sparsity, sparsity_weights, noise_covariance, fixed_point_niter, niter, threshold, accelerate, fixed_tau)
+NormalBlockMeanUnknownClusters_fit <- function(Y, X, B0, Omega0, tau0, sparsity, sparsity_weights, noise_covariance, fixed_point_niter, niter, threshold, accelerate = TRUE, fixed_tau = FALSE, relative = FALSE) {
+    .Call(`_normalblockr_NormalBlockMeanUnknownClusters_fit`, Y, X, B0, Omega0, tau0, sparsity, sparsity_weights, noise_covariance, fixed_point_niter, niter, threshold, accelerate, fixed_tau, relative)
 }
 
 #' Fit a zero-inflated mean-block model with known clusters (Rcpp/Armadillo core)
@@ -180,8 +182,8 @@ NormalBlockMeanUnknownClusters_fit <- function(Y, X, B0, Omega0, tau0, sparsity,
 #' @return a list with the fitted parameters (B, Omega), the log-likelihood
 #' trace and the number of iterations performed
 #' @noRd
-ZINormalBlockMeanKnownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, C, B0, Omega0, noise_covariance, niter, threshold, accelerate = TRUE) {
-    .Call(`_normalblockr_ZINormalBlockMeanKnownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, C, B0, Omega0, noise_covariance, niter, threshold, accelerate)
+ZINormalBlockMeanKnownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, C, B0, Omega0, noise_covariance, niter, threshold, accelerate = TRUE, relative = FALSE) {
+    .Call(`_normalblockr_ZINormalBlockMeanKnownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, C, B0, Omega0, noise_covariance, niter, threshold, accelerate, relative)
 }
 
 #' Fit a zero-inflated mean-block model with unknown clusters (Rcpp/Armadillo core, VEM)
@@ -197,8 +199,8 @@ ZINormalBlockMeanKnownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, C,
 #' @return a list with the fitted parameters (B, Omega, C, alpha), the ELBO
 #' trace and the number of iterations performed
 #' @noRd
-ZINormalBlockMeanUnknownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, B0, Omega0, tau0, noise_covariance, niter, threshold, accelerate = TRUE, fixed_tau = FALSE) {
-    .Call(`_normalblockr_ZINormalBlockMeanUnknownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, B0, Omega0, tau0, noise_covariance, niter, threshold, accelerate, fixed_tau)
+ZINormalBlockMeanUnknownClusters_fit <- function(Y, X, zeros_bar, zi_cond_mean, B0, Omega0, tau0, noise_covariance, niter, threshold, accelerate = TRUE, fixed_tau = FALSE, relative = FALSE) {
+    .Call(`_normalblockr_ZINormalBlockMeanUnknownClusters_fit`, Y, X, zeros_bar, zi_cond_mean, B0, Omega0, tau0, noise_covariance, niter, threshold, accelerate, fixed_tau, relative)
 }
 
 #' Graphical lasso (Rcpp/Armadillo core)

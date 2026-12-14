@@ -56,16 +56,16 @@ Rcpp::List unknown_clusters_result(const Model& model) {
 // (V)EM and wraps the result.
 template <typename Diagonal, typename Spherical, typename Result, typename... Args>
 Rcpp::List fit_by_noise(const std::string& noise_covariance, bool accelerate, int niter,
-                        double threshold, Result result, Args&&... args) {
+                        double threshold, bool relative, Result result, Args&&... args) {
   if (noise_covariance == "diagonal") {
     Diagonal model(std::forward<Args>(args)...);
     model.set_acceleration(accelerate);
-    model.run_em(niter, threshold);
+    model.run_em(niter, threshold, relative);
     return result(model);
   } else if (noise_covariance == "spherical") {
     Spherical model(std::forward<Args>(args)...);
     model.set_acceleration(accelerate);
-    model.run_em(niter, threshold);
+    model.run_em(niter, threshold, relative);
     return result(model);
   }
   Rcpp::stop("noise_covariance must be either \"diagonal\" or \"spherical\"");
@@ -92,6 +92,8 @@ Rcpp::List fit_by_noise(const std::string& noise_covariance, bool accelerate, in
 //' @param noise_covariance either "diagonal" or "spherical"
 //' @param niter maximum number of EM iterations
 //' @param threshold convergence threshold on the objective increment
+//' @param relative whether the threshold applies to the increment relative to
+//' the objective, rather than to its absolute value
 //' @param accelerate whether to attempt the SQUAREM extrapolation on top of
 //' plain EM (never attempted when sparsity > 0)
 //' @return a list with the fitted parameters (B, dm1, Omega, gamma, mu), the
@@ -102,11 +104,12 @@ Rcpp::List NormalBlockVarKnownClusters_fit(const arma::mat& Y, const arma::mat& 
                                   arma::mat B0, arma::vec dm1_0, arma::mat Omega0,
                                   double sparsity, arma::mat sparsity_weights,
                                   std::string noise_covariance,
-                                  int niter, double threshold, bool accelerate = true) {
+                                  int niter, double threshold, bool accelerate = true,
+    bool relative = false) {
   NormalBlockData data(Y, X);
   return fit_by_noise<norm_block_var_cov_diag_noise_known_clusters,
                       norm_block_var_cov_spherical_noise_known_clusters>(
-    noise_covariance, accelerate, niter, threshold,
+    noise_covariance, accelerate, niter, threshold, relative,
     [](const auto& model) { return known_clusters_result(model); },
     data, C, B0, dm1_0, Omega0, sparsity, sparsity_weights);
 }
@@ -133,11 +136,12 @@ Rcpp::List NormalBlockVarUnknownClusters_fit(const arma::mat& Y, const arma::mat
                                     arma::mat C0, arma::vec alpha0, arma::mat M0, arma::vec S0,
                                     double sparsity, arma::mat sparsity_weights,
                                     std::string noise_covariance, bool fixed_tau,
-                                    int niter, double threshold, bool accelerate = true) {
+                                    int niter, double threshold, bool accelerate = true,
+    bool relative = false) {
   NormalBlockData data(Y, X);
   return fit_by_noise<norm_block_var_cov_diag_noise_unknown_clusters,
                       norm_block_var_cov_spherical_noise_unknown_clusters>(
-    noise_covariance, accelerate, niter, threshold,
+    noise_covariance, accelerate, niter, threshold, relative,
     [](const auto& model) { return unknown_clusters_result(model); },
     data, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, fixed_tau);
 }
@@ -176,11 +180,12 @@ Rcpp::List ZINormalBlockVarKnownClusters_fit(const arma::mat& Y, const arma::mat
                                   arma::mat B0, arma::vec dm1_0, arma::mat Omega0,
                                   double sparsity, arma::mat sparsity_weights,
                                   std::string noise_covariance,
-                                  int niter, double threshold, bool accelerate = true) {
+                                  int niter, double threshold, bool accelerate = true,
+    bool relative = false) {
   ZINormalBlockData data(Y, X, zeros_bar, zi_cond_mean);
   return fit_by_noise<zi_norm_block_var_cov_diag_noise_known_clusters,
                       zi_norm_block_var_cov_spherical_noise_known_clusters>(
-    noise_covariance, accelerate, niter, threshold,
+    noise_covariance, accelerate, niter, threshold, relative,
     [](const auto& model) { return known_clusters_result(model); },
     data, C, B0, dm1_0, Omega0, sparsity, sparsity_weights);
 }
@@ -210,11 +215,12 @@ Rcpp::List ZINormalBlockVarUnknownClusters_fit(const arma::mat& Y, const arma::m
                                     arma::mat C0, arma::vec alpha0, arma::mat M0, arma::mat S0,
                                     double sparsity, arma::mat sparsity_weights,
                                     std::string noise_covariance, bool fixed_tau,
-                                    int niter, double threshold, bool accelerate = true) {
+                                    int niter, double threshold, bool accelerate = true,
+    bool relative = false) {
   ZINormalBlockData data(Y, X, zeros_bar, zi_cond_mean);
   return fit_by_noise<zi_norm_block_var_cov_diag_noise_unknown_clusters,
                       zi_norm_block_var_cov_spherical_noise_unknown_clusters>(
-    noise_covariance, accelerate, niter, threshold,
+    noise_covariance, accelerate, niter, threshold, relative,
     [](const auto& model) { return unknown_clusters_result(model); },
     data, B0, dm1_0, Omega0, C0, alpha0, M0, S0, sparsity, sparsity_weights, fixed_tau);
 }
@@ -246,11 +252,12 @@ Rcpp::List NormalBlockMeanKnownClusters_fit(const arma::mat& Y, const arma::mat&
                                             arma::mat B0, arma::mat Omega0,
                                             double sparsity, arma::mat sparsity_weights,
                                             std::string noise_covariance,
-                                            int niter, double threshold, bool accelerate = true) {
+                                            int niter, double threshold, bool accelerate = true,
+    bool relative = false) {
   NormalBlockData data(Y, X);
   norm_block_mean_known_clusters model(data, C, B0, Omega0, sparsity, sparsity_weights, accelerate,
                                        noise_covariance);
-  model.run_em(niter, threshold);
+  model.run_em(niter, threshold, relative);
   return Rcpp::List::create(
     Rcpp::Named("B")         = model.B(),
     Rcpp::Named("Omega")     = model.Omega(),
@@ -291,12 +298,13 @@ Rcpp::List NormalBlockMeanUnknownClusters_fit(const arma::mat& Y, const arma::ma
                                               std::string noise_covariance,
                                               int fixed_point_niter,
                                               int niter, double threshold, bool accelerate = true,
-                                              bool fixed_tau = false) {
+                                              bool fixed_tau = false,
+    bool relative = false) {
   NormalBlockData data(Y, X);
   norm_block_mean_unknown_clusters model(data, B0, Omega0, tau0, sparsity, sparsity_weights,
                                          fixed_point_niter, accelerate, fixed_tau,
                                          noise_covariance);
-  model.run_em(niter, threshold);
+  model.run_em(niter, threshold, relative);
   return Rcpp::List::create(
     Rcpp::Named("B")         = model.B(),
     Rcpp::Named("Omega")     = model.Omega(),
@@ -339,10 +347,11 @@ Rcpp::List ZINormalBlockMeanKnownClusters_fit(const arma::mat& Y, const arma::ma
                                               arma::mat B0, arma::mat Omega0,
                                               std::string noise_covariance,
                                               int niter, double threshold,
-                                              bool accelerate = true) {
+                                              bool accelerate = true,
+    bool relative = false) {
   ZINormalBlockData data(Y, X, zeros_bar, zi_cond_mean);
   zi_norm_block_mean_known_clusters model(data, C, B0, Omega0, accelerate, noise_covariance);
-  model.run_em(niter, threshold);
+  model.run_em(niter, threshold, relative);
   return Rcpp::List::create(
     Rcpp::Named("B")         = model.B(),
     Rcpp::Named("Omega")     = model.Omega(),
@@ -371,11 +380,12 @@ Rcpp::List ZINormalBlockMeanUnknownClusters_fit(const arma::mat& Y, const arma::
                                                 std::string noise_covariance,
                                                 int niter, double threshold,
                                                 bool accelerate = true,
-                                                bool fixed_tau = false) {
+                                                bool fixed_tau = false,
+    bool relative = false) {
   ZINormalBlockData data(Y, X, zeros_bar, zi_cond_mean);
   zi_norm_block_mean_unknown_clusters model(data, B0, Omega0, tau0, accelerate, fixed_tau,
                                             noise_covariance);
-  model.run_em(niter, threshold);
+  model.run_em(niter, threshold, relative);
   return Rcpp::List::create(
     Rcpp::Named("B")         = model.B(),
     Rcpp::Named("Omega")     = model.Omega(),

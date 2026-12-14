@@ -68,7 +68,8 @@ NormalBlockMeanKnownClusters <- R6::R6Class(
         sparsity = self$sparsity, sparsity_weights = self$sparsity_weights,
         noise_covariance = private$res_covariance,
         accelerate = private$use_acceleration(control),
-        niter = control$niter, threshold = control$threshold
+        niter = control$niter, threshold = control$threshold,
+        relative = relative_threshold(control)
       )
       private$niter <- res$niter
       list(B = res$B, Omega = res$Omega, ll_list = res$objective)
@@ -91,7 +92,7 @@ NormalBlockMeanKnownClusters <- R6::R6Class(
 
         ll_current <- private$compute_loglik(B, Omega)
         ll_list     <- c(ll_list, ll_current)
-        if(abs(ll_current - ll_prev) < control$threshold){
+        if (has_converged(ll_prev, ll_current, control$threshold, relative_threshold(control))) {
           break
         }else{ll_prev <- ll_current}
       }

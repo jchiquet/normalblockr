@@ -20,7 +20,8 @@ test_that("every combination fits and an unknown clustering is recovered", {
     expect_equal(model$sparsity, sparsity)
     expect_gt(model$loglik, min_loglik[[noise]])
     expect_lt(rmse(model), 1.1)
-    if (sparsity == 0) expect_true(all(diff(model$objective) > -1e-5))
+    ## SQUAREM can leave decreases at the scale of the stopping rule
+    if (sparsity == 0) expect_true(all(diff(model$objective) > -1e-7 * abs(model$loglik)))
     if (!known) expect_equal(aricode::ARI(model$clustering, get_clusters(C)), 1)
   }
 })

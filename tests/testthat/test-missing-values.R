@@ -22,13 +22,16 @@ test_that("NormalBlockData keeps the missing values apart from the zeros", {
 
 test_that("a model on data with missing values is the masked model without zero-inflation", {
   data <- NormalBlockData$new(Y_na, ex$X, scale = FALSE)
-  model <- normal_block(data, blocks = ex$parameters$C, control = ctrl)
+  ## the same number of iterations for both: their objectives differ by the
+  ## zero-inflation term, hence a relative stopping rule stops them apart
+  fixed <- NB_control(verbose = FALSE, niter = 30, threshold = -1)
+  model <- normal_block(data, blocks = ex$parameters$C, control = fixed)
   expect_false(model$zero_inflation)
   expect_false("kappa" %in% model$penalty_terms$group)
   ## same Gaussian part as a zero-inflated model whose zeros are the missing entries
   Y0 <- Y_na; Y0[miss] <- 0
   zi <- normal_block(NormalBlockData$new(Y0, ex$X, scale = FALSE, zeros = 1 * miss),
-                     blocks = ex$parameters$C, zero_inflation = TRUE, control = ctrl)
+                     blocks = ex$parameters$C, zero_inflation = TRUE, control = fixed)
   expect_equal(model$model_par$B, zi$model_par$B, tolerance = 1e-6)
   expect_equal(model$model_par$dm1, zi$model_par$dm1, tolerance = 1e-6)
   expect_equal(model$model_par$Omega, zi$model_par$Omega, tolerance = 1e-6)
