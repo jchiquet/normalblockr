@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">normalblockr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -122,7 +122,7 @@
 <div class="sourceCode" id="cb7"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>A diagonal normal<span class="sc">-</span>block<span class="sc">-</span>var model with fixed clusters.</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="sc">==</span><span class="er">============================================================================</span></span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a> nb_param q n_edges sparsity    loglik deviance      BIC      ICL   EBIC niter</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>      <span class="dv">999</span> <span class="dv">6</span>      <span class="dv">15</span>        <span class="dv">0</span> <span class="sc">-</span><span class="fl">70387.84</span> <span class="fl">140775.7</span> <span class="fl">146616.3</span> <span class="fl">146616.3</span> <span class="dv">146670</span>    <span class="dv">14</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>      <span class="dv">999</span> <span class="dv">6</span>      <span class="dv">15</span>        <span class="dv">0</span> <span class="sc">-</span><span class="fl">70387.84</span> <span class="fl">140775.7</span> <span class="fl">146616.3</span> <span class="fl">146616.3</span> <span class="dv">146670</span>    <span class="dv">12</span></span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="sc">==</span><span class="er">============================================================================</span></span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="er">*</span> Accessors<span class="sc">:</span> <span class="fu">n_clusters</span>(), <span class="fu">clustering</span>(), <span class="fu">memberships</span>(), <span class="fu">cluster_sizes</span>(),</span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="fu">n_edges</span>(), <span class="fu">criteria</span>(), <span class="fu">latent_network</span>(), <span class="fu">plot_network</span>()</span>
@@ -136,7 +136,7 @@
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m_unknown</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">30</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>Fitting a collection of diagonal normal<span class="sc">-</span>block<span class="sc">-</span>var models over q </span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>     <span class="fu">refine</span>()<span class="sc">:</span> improved <span class="dv">26</span> of <span class="dv">29</span> models</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>     <span class="fu">refine</span>()<span class="sc">:</span> improved <span class="dv">27</span> of <span class="dv">29</span> models</span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>DONE</span></code></pre></div>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
@@ -264,7 +264,7 @@
 <li><a href="https://github.com/jchiquet/normalblockr/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/jchiquet/normalblockr/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://app.codecov.io/github/jchiquet/normalblockr?branch=master" class="external-link"><img src="https://codecov.io/gh/jchiquet/normalblockr/branch/master/graph/badge.svg" alt="Coverage status"></a></li>
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a></li>
-<li><a href="https://www.gnu.org/licenses/gpl-3.0" class="external-link"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a></li>
+<li><a href="https://cran.r-project.org/web/licenses/GPL-3" class="external-link"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a></li>
 <li><a href="https://github.com/jchiquet/normalblockr/commits/master" class="external-link"><img src="https://img.shields.io/github/last-commit/jchiquet/normalblockr.svg"></a></li>
 </ul>
 </div>

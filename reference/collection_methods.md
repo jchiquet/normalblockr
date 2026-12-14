@@ -26,6 +26,9 @@ summary(object, ...)
 
 # S3 method for class 'summary.NormalBlockCollection'
 print(x, ...)
+
+# S3 method for class 'NormalBlockCollection'
+nobs(object, ...)
 ```
 
 ## Arguments
@@ -51,6 +54,8 @@ print(x, ...)
   [`BIC()`](https://rdrr.io/r/stats/AIC.html): a vector with one value
   per model.
 
+- [`nobs()`](https://rdrr.io/r/stats/nobs.html): a number.
+
 - [`summary()`](https://rdrr.io/r/base/summary.html): an object of class
   `summary.NormalBlockCollection`.
 
@@ -64,6 +69,9 @@ print(x, ...)
 - [`logLik()`](https://rdrr.io/r/stats/logLik.html),
   [`BIC()`](https://rdrr.io/r/stats/AIC.html): the values of every model
   of the collection.
+
+- [`nobs()`](https://rdrr.io/r/stats/nobs.html): the number of
+  observations n, shared by its models.
 
 - [`print()`](https://rdrr.io/r/base/print.html),
   [`summary()`](https://rdrr.io/r/base/summary.html): the values
@@ -94,14 +102,16 @@ summary(fits)
 #>     q ranging from 2 to 5 
 #> ===========================================================================
 #>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-#>        44 2       1        0 -631.232 1262.464 1433.677 1433.677 1435.063    10
-#>        48 3       3        0 -486.925  973.851 1159.795 1159.795 1166.387     7
-#>        53 4       6        0 -474.422  948.844 1153.432 1153.434 1170.067    13
-#>        59 5      10        0 -470.235  940.470 1167.614 1167.614 1199.803    15
+#>        44 2       1        0 -623.597 1247.194 1418.407 1418.407 1419.793    14
+#>        48 3       3        0 -484.462  968.925 1154.869 1154.869 1161.461    10
+#>        53 4       6        0 -451.020  902.041 1106.629 1106.629 1123.264     7
+#>        59 5      10        0 -444.078  888.155 1115.299 1115.304 1147.488    16
 logLik(fits)
-#> [1] -631.2322 -486.9254 -474.4218 -470.2349
+#> [1] -623.5970 -484.4625 -451.0203 -444.0776
 BIC(fits)
-#> [1] 1433.677 1159.795 1153.432 1167.614
+#> [1] 1418.407 1154.869 1106.629 1115.299
+nobs(fits)
+#> [1] 50
 plot(fits)
 
 plot(fits, criteria = c("BIC", "ICL"))

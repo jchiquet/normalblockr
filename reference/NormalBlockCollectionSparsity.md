@@ -225,7 +225,9 @@ penalty.
   list length) determines the number of subsamples used in the stability
   selection. Automatically set to 10 subsamples with size `10*sqrt(n)`
   if `n >= 144` and `0.8*n` otherwise following Liu et al. (2010)
-  recommendations.
+  recommendations. These are stratified on the categories of the design
+  when it is categorical, and drawn again when a variable is constant in
+  them or the covariates lose rank.
 
 - `n_subsamples`:
 

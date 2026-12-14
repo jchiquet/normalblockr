@@ -7,7 +7,8 @@ Control the model settings and various optimization parameters
 ``` r
 NB_control(
   niter = 500,
-  threshold = 1e-04,
+  threshold = NULL,
+  convergence = c("relative", "absolute"),
   fixed_point_niter = 5,
   sparsity_weights = NULL,
   sparsity_penalties = NULL,
@@ -32,8 +33,19 @@ NB_control(
 - threshold:
 
   the (V)EM stops when the objective (log-likelihood or ELBO) increases
-  by less than this. A negative value runs exactly `niter` iterations,
-  without the warning issued when `niter` is reached.
+  by less than this, relative to the objective by default (see
+  `convergence`). Default `NULL`: `1e-8`, or `1e-7` when the network is
+  penalized, since that (V)EM is not accelerated, converges slowly, and
+  its network stops changing long before its objective; `1e-4` with
+  `convergence = "absolute"`. A negative value runs exactly `niter`
+  iterations, without the warning issued when `niter` is reached.
+
+- convergence:
+
+  `"relative"` (default): the increment of the objective is compared
+  with the objective itself, so that the rule does not depend on the
+  size of the data. `"absolute"`: the increment itself, the rule of
+  normalblockr 1.0.0.
 
 - fixed_point_niter:
 
@@ -144,7 +156,7 @@ summary(collection)
 #>     q ranging from 2 to 4 
 #> ===========================================================================
 #>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-#>        44 2       1        0 -673.677 1347.354 1518.567 1518.567 1519.953    10
-#>        48 3       3        0 -582.783 1165.566 1351.510 1351.510 1358.102    11
-#>        53 4       6        0 -572.438 1144.876 1349.464 1349.537 1366.100    14
+#>        44 2       1        0 -673.677 1347.354 1518.567 1518.567 1519.953    12
+#>        48 3       3        0 -582.783 1165.566 1351.510 1351.510 1358.102    13
+#>        53 4       6        0 -572.438 1144.876 1349.464 1349.537 1366.100    17
 ```

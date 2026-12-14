@@ -52,5 +52,5 @@ data <- NormalBlockData$new(ex$Y, ex$X)
 models <- normal_block(data, blocks = ex$parameters$C, sparsity = TRUE,
                        control = NB_control(verbose = FALSE, n_sparsity_penalties = 5))
 best_model(models, "BIC")$sparsity
-#> [1] 0.0120645
+#> [1] 0.03088438
 ```

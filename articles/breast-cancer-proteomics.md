@@ -133,7 +133,7 @@ print(NB_prot_group)
 #> A diagonal normal-block-var model with fixed clusters.
 #> ==============================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL   EBIC niter
-#>       999 6      15        0 -70387.84 140775.7 146616.3 146616.3 146670    14
+#>       999 6      15        0 -70387.84 140775.7 146616.3 146616.3 146670    12
 #> ==============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
@@ -154,12 +154,12 @@ with the ones the fitted model implies:
 
 within_block_correlations(NB_prot_group)
 #>   block size   mean_cor    min_cor prop_negative model_cor
-#> 1     1   18 0.23721985 -0.2016547    0.14379085 0.2679674
-#> 2     2   34 0.27230730 -0.1436343    0.05882353 0.3422232
-#> 3     3   31 0.33595194 -0.2609743    0.06666667 0.4367069
-#> 4     4   26 0.10972075 -0.2547531    0.22769231 0.1277935
-#> 5     5   28 0.24108436 -0.2079646    0.03968254 0.2729286
-#> 6     6   26 0.08398501 -0.3428242    0.34461538 0.1089980
+#> 1     1   18 0.23721985 -0.2016547    0.14379085 0.2680028
+#> 2     2   34 0.27230730 -0.1436343    0.05882353 0.3423131
+#> 3     3   31 0.33595194 -0.2609743    0.06666667 0.4368305
+#> 4     4   26 0.10972075 -0.2547531    0.22769231 0.1277992
+#> 5     5   28 0.24108436 -0.2079646    0.03968254 0.2730063
+#> 6     6   26 0.08398501 -0.3428242    0.34461538 0.1090096
 ```
 
 ## Letting the model infer its own clustering
@@ -223,34 +223,34 @@ above, we call it explicitly:
 
 refine(NB_prot_subtype)
 #>   refine: q = 2 -- deviance 146766.1 -> 146766.1 (improved via split )
-#>   refine: q = 3 -- deviance 142087.1 -> 142087.1 (improved via split )
+#>   refine: q = 3 -- no improvement found ( split )
 #>   refine: q = 4 -- no improvement found ( split )
 #>   refine: q = 5 -- no improvement found ( split )
 #>   refine: q = 6 -- deviance 138644.3 -> 138409.3 (improved via split )
 #>   refine: q = 7 -- deviance 138047.7 -> 137629 (improved via split )
 #>   refine: q = 8 -- deviance 137409.7 -> 137107.1 (improved via split )
-#>   refine: q = 9 -- deviance 136731 -> 136672.8 (improved via split )
+#>   refine: q = 9 -- deviance 136739.1 -> 136672.8 (improved via split )
 #>   refine: q = 10 -- no improvement found ( split )
 #>   refine: q = 11 -- deviance 135864.5 -> 135493.1 (improved via split )
 #>   refine: q = 12 -- deviance 135833.7 -> 135157.5 (improved via split )
 #>   refine: q = 13 -- deviance 135087 -> 134873.9 (improved via split )
 #>   refine: q = 14 -- deviance 135019.4 -> 134669.1 (improved via split )
 #>   refine: q = 15 -- deviance 134286.7 -> 134048.9 (improved via split )
-#>   refine: q = 16 -- deviance 133884.8 -> 133765.4 (improved via split )
+#>   refine: q = 16 -- deviance 133910 -> 133765.4 (improved via split )
 #>   refine: q = 17 -- deviance 133394.8 -> 133255.6 (improved via split )
 #>   refine: q = 18 -- deviance 133391.2 -> 133054.4 (improved via split )
 #>   refine: q = 19 -- no improvement found ( split )
 #>   refine: q = 20 -- deviance 132974.8 -> 132465.9 (improved via split )
 #>   refine: q = 21 -- deviance 133028.7 -> 132257.8 (improved via split )
-#>   refine: q = 22 -- deviance 132062 -> 132020 (improved via split )
-#>   refine: q = 23 -- deviance 132335.8 -> 131777.5 (improved via split )
+#>   refine: q = 22 -- deviance 132062.1 -> 132020 (improved via split )
+#>   refine: q = 23 -- deviance 132335.9 -> 131777.5 (improved via split )
 #>   refine: q = 24 -- deviance 132104.2 -> 131602.6 (improved via split )
-#>   refine: q = 25 -- deviance 131391.5 -> 131380.4 (improved via split )
-#>   refine: q = 26 -- deviance 131808.2 -> 131231.8 (improved via split )
-#>   refine: q = 27 -- deviance 131309.7 -> 130914 (improved via split )
+#>   refine: q = 25 -- deviance 131391.6 -> 131380.4 (improved via split )
+#>   refine: q = 26 -- deviance 131808.3 -> 131231.8 (improved via split )
+#>   refine: q = 27 -- deviance 131310.1 -> 130914 (improved via split )
 #>   refine: q = 28 -- deviance 131045.1 -> 130743 (improved via split )
 #>   refine: q = 29 -- deviance 131177.5 -> 130542.6 (improved via split )
-#>   refine: q = 30 -- deviance 130980.4 -> 130341.2 (improved via split )
+#>   refine: q = 30 -- deviance 130980.5 -> 130341.2 (improved via split )
 #>   refine: q = 29 -- deviance 130542.6 -> 130477.2 (improved via merge )
 #>   refine: q = 28 -- deviance 130743 -> 130631 (improved via merge )
 #>   refine: q = 27 -- deviance 130914 -> 130805.7 (improved via merge )
@@ -275,11 +275,11 @@ refine(NB_prot_subtype)
 #>   refine: q = 8 -- deviance 137107.1 -> 136974.8 (improved via merge )
 #>   refine: q = 7 -- no improvement found ( merge )
 #>   refine: q = 6 -- no improvement found ( merge )
-#>   refine: q = 5 -- no improvement found ( merge )
+#>   refine: q = 5 -- deviance 139187.3 -> 139187.3 (improved via merge )
 #>   refine: q = 4 -- no improvement found ( merge )
 #>   refine: q = 3 -- deviance 142087.1 -> 142080.9 (improved via merge )
 #>   refine: q = 2 -- no improvement found ( merge )
-#>   refine: q = 1 -- no improvement found ( merge )
+#>   refine: q = 1 -- deviance 153453 -> 153453 (improved via merge )
 ```
 
 ``` r
@@ -326,14 +326,14 @@ plot(NB_prot_sparse, c("EBIC", "deviance"))
 
 ![](breast-cancer-proteomics_files/figure-html/plotting-criteria-sparse-1.png)
 
-The criteria favour weak penalties, hence dense networks: the EBIC keeps
+The criteria favor weak penalties, hence dense networks: the EBIC keeps
 many of the possible edges.
 
 ``` r
 
 sparse_ebic <- best_model(NB_prot_sparse, "EBIC")
 paste0("EBIC keeps ", n_edges(sparse_ebic), " edges out of ", choose(n_clusters(sparse_ebic), 2), ".")
-#> [1] "EBIC keeps 180 edges out of 378."
+#> [1] "EBIC keeps 179 edges out of 378."
 ```
 
 Stability selection (StARS) is better suited to reading the network. It

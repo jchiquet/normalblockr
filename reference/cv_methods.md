@@ -7,6 +7,9 @@ The usual methods for the output of
 
 ``` r
 # S3 method for class 'normal_block_cv'
+nobs(object, ...)
+
+# S3 method for class 'normal_block_cv'
 summary(object, ...)
 
 # S3 method for class 'summary.normal_block_cv'
@@ -40,6 +43,8 @@ plot(x, ...)
   log-likelihood (`best_max`), and the `table` of held-out
   log-likelihoods.
 
+- [`nobs()`](https://rdrr.io/r/stats/nobs.html): a number.
+
 - [`print()`](https://rdrr.io/r/base/print.html): `x`, invisibly.
 
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html): a
@@ -55,6 +60,9 @@ plot(x, ...)
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html): the held-out
   log-likelihood against q, with one standard error on either side.
 
+- [`nobs()`](https://rdrr.io/r/stats/nobs.html): the number of
+  observations n, split into the folds.
+
 ## Examples
 
 ``` r
@@ -65,17 +73,19 @@ cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 cv
 #> Cross-validated log-likelihood, 3 folds (larger is better)
 #>  q    loglik       se
-#>  2 -1662.872 39.88484
-#>  3 -1584.673 35.83313
-#>  4 -1545.143 35.05613
-#> Best: q = 4 (one-standard-error rule; maximum at q = 4)
+#>  2 -1740.103 30.46213
+#>  3 -1631.551 30.28396
+#>  4 -1623.246 29.22072
+#> Best: q = 3 (one-standard-error rule; maximum at q = 4)
 summary(cv)
 #> Cross-validated log-likelihood over 60 observations, 3 folds
-#>   q selected (one-standard-error rule): 4 
+#>   q selected (one-standard-error rule): 3 
 #>   q maximizing the held-out log-likelihood: 4 
 #>  q    loglik       se
-#>  2 -1662.872 39.88484
-#>  3 -1584.673 35.83313
-#>  4 -1545.143 35.05613
+#>  2 -1740.103 30.46213
+#>  3 -1631.551 30.28396
+#>  4 -1623.246 29.22072
+nobs(cv)
+#> [1] 60
 plot(cv)
 ```

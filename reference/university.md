@@ -66,9 +66,9 @@ best_model(out, "ICL")
 #> A diagonal normal-block-var model with 6 unknown clusters.
 #> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>       226 6      15        0 -71159.77 142319.5 143717.8 143717.8 143771.5
+#>       226 6      15        0 -71159.72 142319.4 143717.7 143717.7 143771.4
 #>  niter
-#>    250
+#>     10
 #> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()

@@ -223,7 +223,7 @@ runs it by default; since we turned it off above, we call it explicitly:
 ``` r
 
 refine(out)
-#>   refine: q = 3 -- deviance 27235.92 -> 27194.75 (improved via split )
+#>   refine: q = 3 -- deviance 27235.92 -> 27195.13 (improved via split )
 #>   refine: q = 4 -- no improvement found ( split )
 #>   refine: q = 5 -- no improvement found ( split )
 #>   refine: q = 6 -- no improvement found ( split )
@@ -233,8 +233,8 @@ refine(out)
 #>   refine: q = 6 -- deviance 27038.71 -> 27034 (improved via merge )
 #>   refine: q = 5 -- deviance 27038.71 -> 27034 (improved via merge )
 #>   refine: q = 4 -- deviance 27034 -> 27034 (improved via merge )
-#>   refine: q = 3 -- deviance 27194.75 -> 27096.46 (improved via merge )
-#>   refine: q = 2 -- deviance 27370.52 -> 27261.14 (improved via merge )
+#>   refine: q = 3 -- deviance 27195.13 -> 27096.46 (improved via merge )
+#>   refine: q = 2 -- deviance 27370.53 -> 27261.14 (improved via merge )
 plot(out, criteria = c("BIC", "EBIC", "deviance"))
 ```
 

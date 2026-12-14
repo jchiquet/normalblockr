@@ -52,11 +52,6 @@ normal_block_sequential() and normal_block_cv()
   : Held-Out Log-Likelihood of a Normal-Block Model
 - [`stage()`](https://jchiquet.github.io/normalblockr/reference/stage.md)
   : One Stage of a Sequential Fit
-- [`nobs(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
-  [`nobs(`*`<NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
-  [`nobs(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
-  [`nobs(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/nobs.NormalBlockBase.md)
-  : Number of Observations of a Normal-Block Fit
 
 ## S3 methods
 
@@ -74,6 +69,7 @@ kind of fitted object
   [`summary(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/model_methods.md)
   [`print(`*`<summary.NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/model_methods.md)
   [`plot(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/model_methods.md)
+  [`nobs(`*`<NormalBlockBase>`*`)`](https://jchiquet.github.io/normalblockr/reference/model_methods.md)
   : Methods for a Normal-Block Model
 - [`logLik(`*`<NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)
   [`BIC(`*`<NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)
@@ -81,15 +77,18 @@ kind of fitted object
   [`print(`*`<NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)
   [`summary(`*`<NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)
   [`print(`*`<summary.NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)
+  [`nobs(`*`<NormalBlockCollection>`*`)`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md)
   : Methods for a Collection of Normal-Block Models
-- [`print(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
+- [`nobs(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
+  [`print(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
   [`fitted(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
   [`residuals(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
   [`summary(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
   [`print(`*`<summary.normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
   [`plot(`*`<normal_block_sequential>`*`)`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
   : Methods for a Sequential Mean-then-Variance Fit
-- [`summary(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/cv_methods.md)
+- [`nobs(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/cv_methods.md)
+  [`summary(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/cv_methods.md)
   [`print(`*`<summary.normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/cv_methods.md)
   [`print(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/cv_methods.md)
   [`plot(`*`<normal_block_cv>`*`)`](https://jchiquet.github.io/normalblockr/reference/cv_methods.md)

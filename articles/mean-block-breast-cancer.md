@@ -102,7 +102,7 @@ NB_go
 #>  nb_param  q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
 #>       303 28       0        0 -72448.57 144897.1 147381.7 147381.7 147381.7
 #>  niter
-#>     31
+#>     26
 #> ===========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
@@ -198,7 +198,7 @@ Each cluster’s profile across the five subtypes is a column of
 profiles, clusters ordered by a hierarchical clustering of their
 profiles, is the most direct summary of what the model found. The
 profiles differ above all by their overall level, since a cluster shares
-its whole profile, level included; centred on their mean, they show the
+its whole profile, level included; centered on their mean, they show the
 contrasts between subtypes.
 
 ``` r
@@ -228,7 +228,7 @@ heatmap(profiles, "cluster profiles")
 
 ``` r
 
-heatmap(sweep(profiles, 2, colMeans(profiles)), "profiles centred on their mean")
+heatmap(sweep(profiles, 2, colMeans(profiles)), "profiles centered on their mean")
 ```
 
 ![](mean-block-breast-cancer_files/figure-html/cluster-profiles-2.png)

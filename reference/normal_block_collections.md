@@ -49,21 +49,21 @@ data <- NormalBlockData$new(ex$Y, ex$X)
 fits <- normal_block(data, blocks = 2:5, control = NB_control(verbose = FALSE))
 criteria(fits)
 #>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#> 1       44 2       1        0 -758.4320 1516.864 1688.077 1688.077 1689.463
-#> 2       48 3       3        0 -603.9430 1207.886 1393.830 1393.830 1400.422
-#> 3       53 4       6        0 -576.9789 1153.958 1358.546 1358.562 1375.182
-#> 4       59 5      10        0 -567.7183 1135.437 1362.581 1362.602 1394.770
+#> 1       44 2       1        0 -765.4277 1530.855 1702.068 1702.068 1703.454
+#> 2       48 3       3        0 -641.8255 1283.651 1469.596 1469.596 1476.187
+#> 3       53 4       6        0 -610.7731 1221.546 1426.135 1426.135 1442.770
+#> 4       59 5      10        0 -586.4631 1172.926 1400.070 1400.070 1432.259
 #>   niter
-#> 1     7
+#> 1    13
 #> 2     5
-#> 3     9
-#> 4    14
+#> 3    11
+#> 4    22
 pick_model(fits, q = 3)
 #> A diagonal normal-block-var model with 3 unknown clusters.
-#> =============================================================================
-#>  nb_param q n_edges sparsity   loglik deviance     BIC     ICL     EBIC niter
-#>        48 3       3        0 -603.943 1207.886 1393.83 1393.83 1400.422     5
-#> =============================================================================
+#> ===============================================================================
+#>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
+#>        48 3       3        0 -641.825 1283.651 1469.596 1469.596 1476.187     5
+#> ===============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),

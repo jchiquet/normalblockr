@@ -80,9 +80,10 @@ calls it by default.
 
 `stability_selection()` refits a sparsity path on subsamples of the
 observations, with the clustering held fixed (StARS, Liu et al., 2010).
-`best_model(x, "StARS")` then returns the model with the smallest
-penalty whose network is stable enough, and runs `stability_selection()`
-first if needed.
+The subsamples keep every category of a categorical design, and every
+variable varies in them. `best_model(x, "StARS")` then returns the model
+with the smallest penalty whose network is stable enough, and runs
+`stability_selection()` first if needed.
 
 ## References
 
@@ -107,5 +108,5 @@ path <- normal_block(data, blocks = 3, sparsity = TRUE,
                      control = NB_control(verbose = FALSE, n_sparsity_penalties = 5))
 stability_selection(path, n_subsamples = 5)
 n_edges(best_model(path, "StARS"))
-#> [1] 3
+#> [1] 1
 ```

@@ -111,5 +111,5 @@ ex <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 dim(ex$Y)
 #> [1] 50 20
 colSums(ex$parameters$C) # sizes of the clusters
-#> [1] 11  4  5
+#> [1] 8 6 6
 ```

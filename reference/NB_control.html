@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">normalblockr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,8 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">NB_control</span><span class="op">(</span></span>
 <span>  niter <span class="op">=</span> <span class="fl">500</span>,</span>
-<span>  threshold <span class="op">=</span> <span class="fl">1e-04</span>,</span>
+<span>  threshold <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  convergence <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"relative"</span>, <span class="st">"absolute"</span><span class="op">)</span>,</span>
 <span>  fixed_point_niter <span class="op">=</span> <span class="fl">5</span>,</span>
 <span>  sparsity_weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sparsity_penalties <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -75,8 +76,19 @@
 
 <dt id="arg-threshold">threshold<a class="anchor" aria-label="anchor" href="#arg-threshold"></a></dt>
 <dd><p>the (V)EM stops when the objective (log-likelihood or
-ELBO) increases by less than this. A negative value runs exactly <code>niter</code>
+ELBO) increases by less than this, relative to the objective by default
+(see <code>convergence</code>). Default <code>NULL</code>: <code>1e-8</code>, or <code>1e-7</code> when the network is
+penalized, since that (V)EM is not accelerated, converges slowly, and its
+network stops changing long before its objective; <code>1e-4</code> with
+<code>convergence = "absolute"</code>. A negative value runs exactly <code>niter</code>
 iterations, without the warning issued when <code>niter</code> is reached.</p></dd>
+
+
+<dt id="arg-convergence">convergence<a class="anchor" aria-label="anchor" href="#arg-convergence"></a></dt>
+<dd><p><code>"relative"</code> (default): the increment of the objective
+is compared with the objective itself, so that the rule does not depend on
+the size of the data. <code>"absolute"</code>: the increment itself, the rule of
+normalblockr 1.0.0.</p></dd>
 
 
 <dt id="arg-fixed-point-niter">fixed_point_niter<a class="anchor" aria-label="anchor" href="#arg-fixed-point-niter"></a></dt>
@@ -182,9 +194,9 @@ argument.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     q ranging from 2 to 4 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ===========================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        44 2       1        0 -673.677 1347.354 1518.567 1518.567 1519.953    10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        48 3       3        0 -582.783 1165.566 1351.510 1351.510 1358.102    11</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        53 4       6        0 -572.438 1144.876 1349.464 1349.537 1366.100    14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        44 2       1        0 -673.677 1347.354 1518.567 1518.567 1519.953    12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        48 3       3        0 -582.783 1165.566 1351.510 1351.510 1358.102    13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        53 4       6        0 -572.438 1144.876 1349.464 1349.537 1366.100    17</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

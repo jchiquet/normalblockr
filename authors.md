@@ -30,12 +30,12 @@ association network inference. Computational Statistics & Data Analysis,
 
 Tous, J., Chiquet, J., & Ngalala Manguitini, N. (2026). normalblockr:
 Gaussian Models with Latent Clustering of Variables. R package version
-1.0.0. https://github.com/jchiquet/normalblockr
+1.1.0. https://github.com/jchiquet/normalblockr
 
     @Manual{,
       title = {{normalblockr}: Gaussian Models with Latent Clustering of Variables},
       author = {Jeanne Tous and Julien Chiquet and Nestor {Ngalala Manguitini}},
       year = {2026},
-      note = {R package version 1.0.0},
+      note = {R package version 1.1.0},
       url = {https://github.com/jchiquet/normalblockr},
     }

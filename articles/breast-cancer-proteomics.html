@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">normalblockr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@
                         <h4 data-toc-skip class="author">Julien Chiquet
 &amp; Jeanne Tous</h4>
             
-            <h4 data-toc-skip class="date">2026-12-11</h4>
+            <h4 data-toc-skip class="date">2026-12-14</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/master/vignettes/breast-cancer-proteomics.Rmd" class="external-link"><code>vignettes/breast-cancer-proteomics.Rmd</code></a></small>
       <div class="d-none name"><code>breast-cancer-proteomics.Rmd</code></div>
@@ -203,7 +203,7 @@ between the 6 blocks, not the grouping itself.</p>
 <span><span class="co">#&gt; A diagonal normal-block-var model with fixed clusters.</span></span>
 <span><span class="co">#&gt; ==============================================================================</span></span>
 <span><span class="co">#&gt;  nb_param q n_edges sparsity    loglik deviance      BIC      ICL   EBIC niter</span></span>
-<span><span class="co">#&gt;       999 6      15        0 -70387.84 140775.7 146616.3 146616.3 146670    14</span></span>
+<span><span class="co">#&gt;       999 6      15        0 -70387.84 140775.7 146616.3 146616.3 146670    12</span></span>
 <span><span class="co">#&gt; ==============================================================================</span></span>
 <span><span class="co">#&gt; * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),</span></span>
 <span><span class="co">#&gt;     n_edges(), criteria(), latent_network(), plot_network()</span></span>
@@ -220,12 +220,12 @@ implies:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/within_block_correlations.html">within_block_correlations</a></span><span class="op">(</span><span class="va">NB_prot_group</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   block size   mean_cor    min_cor prop_negative model_cor</span></span>
-<span><span class="co">#&gt; 1     1   18 0.23721985 -0.2016547    0.14379085 0.2679674</span></span>
-<span><span class="co">#&gt; 2     2   34 0.27230730 -0.1436343    0.05882353 0.3422232</span></span>
-<span><span class="co">#&gt; 3     3   31 0.33595194 -0.2609743    0.06666667 0.4367069</span></span>
-<span><span class="co">#&gt; 4     4   26 0.10972075 -0.2547531    0.22769231 0.1277935</span></span>
-<span><span class="co">#&gt; 5     5   28 0.24108436 -0.2079646    0.03968254 0.2729286</span></span>
-<span><span class="co">#&gt; 6     6   26 0.08398501 -0.3428242    0.34461538 0.1089980</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     1   18 0.23721985 -0.2016547    0.14379085 0.2680028</span></span>
+<span><span class="co">#&gt; 2     2   34 0.27230730 -0.1436343    0.05882353 0.3423131</span></span>
+<span><span class="co">#&gt; 3     3   31 0.33595194 -0.2609743    0.06666667 0.4368305</span></span>
+<span><span class="co">#&gt; 4     4   26 0.10972075 -0.2547531    0.22769231 0.1277992</span></span>
+<span><span class="co">#&gt; 5     5   28 0.24108436 -0.2079646    0.03968254 0.2730063</span></span>
+<span><span class="co">#&gt; 6     6   26 0.08398501 -0.3428242    0.34461538 0.1090096</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="letting-the-model-infer-its-own-clustering">Letting the model infer its own clustering<a class="anchor" aria-label="anchor" href="#letting-the-model-infer-its-own-clustering"></a>
@@ -287,34 +287,34 @@ we call it explicitly:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/model_selection.html">refine</a></span><span class="op">(</span><span class="va">NB_prot_subtype</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   refine: q = 2 -- deviance 146766.1 -&gt; 146766.1 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 3 -- deviance 142087.1 -&gt; 142087.1 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 3 -- no improvement found ( split )</span></span>
 <span><span class="co">#&gt;   refine: q = 4 -- no improvement found ( split )</span></span>
 <span><span class="co">#&gt;   refine: q = 5 -- no improvement found ( split )</span></span>
 <span><span class="co">#&gt;   refine: q = 6 -- deviance 138644.3 -&gt; 138409.3 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 7 -- deviance 138047.7 -&gt; 137629 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 8 -- deviance 137409.7 -&gt; 137107.1 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 9 -- deviance 136731 -&gt; 136672.8 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 9 -- deviance 136739.1 -&gt; 136672.8 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 10 -- no improvement found ( split )</span></span>
 <span><span class="co">#&gt;   refine: q = 11 -- deviance 135864.5 -&gt; 135493.1 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 12 -- deviance 135833.7 -&gt; 135157.5 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 13 -- deviance 135087 -&gt; 134873.9 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 14 -- deviance 135019.4 -&gt; 134669.1 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 15 -- deviance 134286.7 -&gt; 134048.9 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 16 -- deviance 133884.8 -&gt; 133765.4 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 16 -- deviance 133910 -&gt; 133765.4 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 17 -- deviance 133394.8 -&gt; 133255.6 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 18 -- deviance 133391.2 -&gt; 133054.4 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 19 -- no improvement found ( split )</span></span>
 <span><span class="co">#&gt;   refine: q = 20 -- deviance 132974.8 -&gt; 132465.9 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 21 -- deviance 133028.7 -&gt; 132257.8 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 22 -- deviance 132062 -&gt; 132020 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 23 -- deviance 132335.8 -&gt; 131777.5 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 22 -- deviance 132062.1 -&gt; 132020 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 23 -- deviance 132335.9 -&gt; 131777.5 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 24 -- deviance 132104.2 -&gt; 131602.6 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 25 -- deviance 131391.5 -&gt; 131380.4 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 26 -- deviance 131808.2 -&gt; 131231.8 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 27 -- deviance 131309.7 -&gt; 130914 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 25 -- deviance 131391.6 -&gt; 131380.4 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 26 -- deviance 131808.3 -&gt; 131231.8 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 27 -- deviance 131310.1 -&gt; 130914 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 28 -- deviance 131045.1 -&gt; 130743 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 29 -- deviance 131177.5 -&gt; 130542.6 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 30 -- deviance 130980.4 -&gt; 130341.2 (improved via split )</span></span>
+<span><span class="co">#&gt;   refine: q = 30 -- deviance 130980.5 -&gt; 130341.2 (improved via split )</span></span>
 <span><span class="co">#&gt;   refine: q = 29 -- deviance 130542.6 -&gt; 130477.2 (improved via merge )</span></span>
 <span><span class="co">#&gt;   refine: q = 28 -- deviance 130743 -&gt; 130631 (improved via merge )</span></span>
 <span><span class="co">#&gt;   refine: q = 27 -- deviance 130914 -&gt; 130805.7 (improved via merge )</span></span>
@@ -339,11 +339,11 @@ we call it explicitly:</p>
 <span><span class="co">#&gt;   refine: q = 8 -- deviance 137107.1 -&gt; 136974.8 (improved via merge )</span></span>
 <span><span class="co">#&gt;   refine: q = 7 -- no improvement found ( merge )</span></span>
 <span><span class="co">#&gt;   refine: q = 6 -- no improvement found ( merge )</span></span>
-<span><span class="co">#&gt;   refine: q = 5 -- no improvement found ( merge )</span></span>
+<span><span class="co">#&gt;   refine: q = 5 -- deviance 139187.3 -&gt; 139187.3 (improved via merge )</span></span>
 <span><span class="co">#&gt;   refine: q = 4 -- no improvement found ( merge )</span></span>
 <span><span class="co">#&gt;   refine: q = 3 -- deviance 142087.1 -&gt; 142080.9 (improved via merge )</span></span>
 <span><span class="co">#&gt;   refine: q = 2 -- no improvement found ( merge )</span></span>
-<span><span class="co">#&gt;   refine: q = 1 -- no improvement found ( merge )</span></span></code></pre></div>
+<span><span class="co">#&gt;   refine: q = 1 -- deviance 153453 -&gt; 153453 (improved via merge )</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">NB_prot_subtype</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"deviance"</span>, <span class="st">"BIC"</span>, <span class="st">"ICL"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="breast-cancer-proteomics_files/figure-html/plotting-criteria-refined-1.png" class="r-plt" alt="" width="672"></p>
@@ -377,12 +377,12 @@ they are not shown here.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">NB_prot_sparse</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"EBIC"</span>, <span class="st">"deviance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="breast-cancer-proteomics_files/figure-html/plotting-criteria-sparse-1.png" class="r-plt" alt="" width="672"></p>
-<p>The criteria favour weak penalties, hence dense networks: the EBIC
+<p>The criteria favor weak penalties, hence dense networks: the EBIC
 keeps many of the possible edges.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sparse_ebic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">NB_prot_sparse</span>, <span class="st">"EBIC"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"EBIC keeps "</span>, <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">sparse_ebic</span><span class="op">)</span>, <span class="st">" edges out of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html" class="external-link">choose</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">sparse_ebic</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"."</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "EBIC keeps 180 edges out of 378."</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "EBIC keeps 179 edges out of 378."</span></span></code></pre></div>
 <p>Stability selection (StARS) is better suited to reading the network.
 It refits the path on subsamples of the observations, the clustering
 being held fixed, and keeps the smallest penalty whose network is stable

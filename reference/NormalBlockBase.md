@@ -547,8 +547,9 @@ plots the evolution of the objective (log-likelihood or ELBO) across the
 
 - `show_increment`:
 
-  whether to add a second panel with the (log10) absolute increment
-  between iterations and the convergence `threshold` (distinguishes true
+  whether to add a second panel with the (log10) increment between
+  iterations, relative to the objective if the convergence rule is
+  relative, and the convergence `threshold` (distinguishes true
   convergence from a flat-looking objective trace).
 
 #### Returns

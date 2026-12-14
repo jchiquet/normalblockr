@@ -1,111 +1,60 @@
 # Changelog
 
-## normalblockr (development version)
+## normalblockr 1.1.0
 
-### Accessors and methods
+### New features
 
-- New accessors, for models, collections and, where they apply,
-  sequential fits and cross-validations:
+- Accessors for fitted objects:
   [`n_clusters()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
   [`clustering()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
   [`memberships()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
   [`cluster_sizes()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
-  [`n_edges()`](https://jchiquet.github.io/normalblockr/reference/accessors.md)
-  and
-  [`criteria()`](https://jchiquet.github.io/normalblockr/reference/accessors.md).
-  They return the corresponding fields, which remain available with `$`.
-- New functions equivalent to the R6 methods meant for users:
-  [`best_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-  and
-  [`pick_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-  (`$get_best_model()`, `$get_model()`),
+  [`n_edges()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
+  [`criteria()`](https://jchiquet.github.io/normalblockr/reference/accessors.md);
+  and functions for the R6 methods meant for users:
+  [`best_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
+  [`pick_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
   [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
   [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
   [`latent_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md),
   [`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md),
-  [`within_block_correlations()`](https://jchiquet.github.io/normalblockr/reference/within_block_correlations.md)
-  and
+  [`within_block_correlations()`](https://jchiquet.github.io/normalblockr/reference/within_block_correlations.md),
   [`heldout_loglik()`](https://jchiquet.github.io/normalblockr/reference/heldout_loglik.md).
 - New methods: [`residuals()`](https://rdrr.io/r/stats/residuals.html)
   and [`nobs()`](https://rdrr.io/r/stats/nobs.html) for models;
   [`nobs()`](https://rdrr.io/r/stats/nobs.html) for collections;
   [`summary()`](https://rdrr.io/r/base/summary.html),
-  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) (the
-  cross-tabulation of the two partitions),
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html),
   [`fitted()`](https://rdrr.io/r/stats/fitted.values.html),
-  [`residuals()`](https://rdrr.io/r/stats/residuals.html) and
-  [`nobs()`](https://rdrr.io/r/stats/nobs.html) for sequential fits,
-  whose stages are extracted with
-  [`stage()`](https://jchiquet.github.io/normalblockr/reference/stage.md);
+  [`residuals()`](https://rdrr.io/r/stats/residuals.html),
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) and
+  [`stage()`](https://jchiquet.github.io/normalblockr/reference/stage.md)
+  for sequential fits;
   [`summary()`](https://rdrr.io/r/base/summary.html) and
-  [`nobs()`](https://rdrr.io/r/stats/nobs.html) for cross-validations; a
-  readable [`print()`](https://rdrr.io/r/base/print.html) for
-  `NormalBlockData`.
-- The printed models and collections list these functions instead of
-  their fields.
-- [`get_model()`](https://jchiquet.github.io/normalblockr/reference/get_model.md),
-  which builds the model
-  [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
-  fits without fitting it, is no longer exported.
+  [`nobs()`](https://rdrr.io/r/stats/nobs.html) for cross-validations;
+  [`print()`](https://rdrr.io/r/base/print.html) for `NormalBlockData`.
+- Y may have missing values (missing at random), handled as the zeros of
+  the zero-inflated models.
+- The exported functions check their arguments before fitting.
 
-### Documentation
+### Changes
 
-- The generators of the R6 classes of models and collections
-  (`NormalBlockVarKnownClusters`, `NormalBlockVarCollectionClusters`…)
-  are no longer exported, since
-  [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
-  creates these objects. Their class names are unchanged, so that
-  [`inherits()`](https://rdrr.io/r/base/class.html) still applies, and
-  their pages remain available for developers. `NormalBlockData` is
-  still exported.
-- Two pages describe the objects returned by
-  [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
-  and the functions that apply to them:
-  [`?normal_block_models`](https://jchiquet.github.io/normalblockr/reference/normal_block_models.md)
-  and
-  [`?normal_block_collections`](https://jchiquet.github.io/normalblockr/reference/normal_block_collections.md).
-- The methods of each kind of object are documented on a single page:
-  [`?model_methods`](https://jchiquet.github.io/normalblockr/reference/model_methods.md),
-  [`?collection_methods`](https://jchiquet.github.io/normalblockr/reference/collection_methods.md),
-  [`?sequential_methods`](https://jchiquet.github.io/normalblockr/reference/sequential_methods.md)
-  and
-  [`?cv_methods`](https://jchiquet.github.io/normalblockr/reference/cv_methods.md).
-- The vignettes, the README and the examples use the accessors and the
-  new functions instead of the fields and methods of the R6 objects.
-
-### Checks of the arguments
-
-- The exported functions check their arguments before fitting, and stop
-  with a message that names the argument, what was expected and what was
-  received:
-  [`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
-  (`data`, `blocks`, `sparsity`, `zero_inflation`, `control`), every
-  argument of
-  [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md),
-  [`normal_block_cv()`](https://jchiquet.github.io/normalblockr/reference/normal_block_cv.md),
-  [`normal_block_sequential()`](https://jchiquet.github.io/normalblockr/reference/normal_block_sequential.md),
-  the data generators, and the
-  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
-  `get_best_model()` and
+- The (V)EM stops on the increment of the objective relative to the
+  objective (`NB_control(convergence = )`), with `threshold = 1e-8` by
+  default, `1e-7` for a penalized network. `convergence = "absolute"`
+  with `threshold = 1e-4` gives the rule of 1.0.0.
+- The subsamples of
   [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-  methods of collections. A number of clusters must be a whole number
-  between 1 and p, and a known clustering a p x q indicator matrix.
-- `NormalBlockData$new()` refuses infinite values, and missing values in
-  the covariates, and accepts data frames of numeric columns.
-
-### Missing values
-
-- Y may have missing values, assumed missing at random. The models are
-  fitted on the observed entries only, by the mechanism of the
-  zero-inflated models, which leave the missing entries out as they
-  leave the zeros out. A model fitted on such data is thus of a
-  zero-inflated class (`ZI...`), with `zero_inflation = FALSE` unless
-  asked otherwise.
-  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) predicts the
-  missing entries from the observed entries of their row. All the
-  functions apply, cross-validation and stability selection included. As
-  for the zero-inflated models, mean-block models then have a diagonal
-  or spherical residual covariance, and no penalty.
+  are stratified on a categorical design and redrawn when unusable,
+  which made the fit fail.
+- Both changes can slightly change the fits of 1.0.0.
+- The generators of the R6 classes of models and collections and
+  [`get_model()`](https://jchiquet.github.io/normalblockr/reference/get_model.md)
+  are no longer exported. `NormalBlockData` still is.
+- The documentation is organized around the fitted objects
+  ([`?normal_block_models`](https://jchiquet.github.io/normalblockr/reference/normal_block_models.md),
+  [`?normal_block_collections`](https://jchiquet.github.io/normalblockr/reference/normal_block_collections.md),
+  [`?model_methods`](https://jchiquet.github.io/normalblockr/reference/model_methods.md)…).
 
 ## normalblockr 1.0.0
 
@@ -211,8 +160,8 @@ Users of 0.3.0 will see different results on the same calls:
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
   collections of models: the criteria against q or the penalty, or a
   heatmap over both (it wraps the collections’ `$plot()`). The model
-  selected by each criterion is marked on its curve and labelled with
-  the criterion and the selected q or penalty, so that it is clear which
+  selected by each criterion is marked on its curve and labeled with the
+  criterion and the selected q or penalty, so that it is clear which
   dashed line belongs to which criterion.
 - New fields `penalty_terms` and `penalty` (the BIC penalty, group by
   group), `NormalBlockData$for_family()` (the data a family is fitted

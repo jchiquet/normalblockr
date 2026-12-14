@@ -37,7 +37,7 @@ data <- NormalBlockData$new(ex$Y, ex$X)
 model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 within_block_correlations(model)
 #>   block size  mean_cor   min_cor prop_negative model_cor
-#> 1     1    7 0.8515841 0.7854689             0 0.8300644
-#> 2     2   10 0.6947081 0.5708743             0 0.5928948
-#> 3     3    3 0.8812851 0.8646099             0 0.6023139
+#> 1     1    9 0.7907023 0.6558468             0 0.7117577
+#> 2     2    8 0.8412372 0.7718702             0 0.7595548
+#> 3     3    3 0.9165017 0.8978405             0 0.7682712
 ```
