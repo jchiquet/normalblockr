@@ -1,103 +1,33 @@
 # normalblockr 1.1.0
 
-This release mostly changes the user interface. Fitted objects are explored
-with accessors and functions instead of the fields and methods of the R6
-objects, the arguments are checked before fitting, and the documentation is
-organized around the fitted objects. It also handles missing values in Y.
-The (V)EM now stops on the increment of the objective relative to the
-objective, and stability selection draws its subsamples differently, so
-that the fits can differ slightly from those of 1.0.0.
+## New features
 
-## Accessors and methods
-
-* New accessors, for models, collections and, where they apply, sequential
-  fits and cross-validations: `n_clusters()`, `clustering()`,
-  `memberships()`, `cluster_sizes()`, `n_edges()` and `criteria()`. They
-  return the corresponding fields, which remain available with `$`.
-* New functions equivalent to the R6 methods meant for users: `best_model()`
-  and `pick_model()` (`$get_best_model()`, `$get_model()`), `refine()`,
-  `stability_selection()`, `latent_network()`, `plot_network()`,
-  `within_block_correlations()` and `heldout_loglik()`.
+* Accessors for fitted objects: `n_clusters()`, `clustering()`,
+  `memberships()`, `cluster_sizes()`, `n_edges()`, `criteria()`; and
+  functions for the R6 methods meant for users: `best_model()`,
+  `pick_model()`, `refine()`, `stability_selection()`, `latent_network()`,
+  `plot_network()`, `within_block_correlations()`, `heldout_loglik()`.
 * New methods: `residuals()` and `nobs()` for models; `nobs()` for
-  collections; `summary()`, `plot()` (the cross-tabulation of the two
-  partitions), `fitted()`, `residuals()` and `nobs()` for sequential fits,
-  whose stages are extracted with `stage()`; `summary()` and `nobs()` for
-  cross-validations; a readable `print()` for `NormalBlockData`.
-* The printed models and collections list these functions instead of their
-  fields.
-* `get_model()`, which builds the model `normal_block()` fits without
-  fitting it, is no longer exported.
+  collections; `summary()`, `plot()`, `fitted()`, `residuals()`, `nobs()`
+  and `stage()` for sequential fits; `summary()` and `nobs()` for
+  cross-validations; `print()` for `NormalBlockData`.
+* Y may have missing values (missing at random), handled as the zeros of
+  the zero-inflated models.
+* The exported functions check their arguments before fitting.
 
-## Documentation
+## Changes
 
-* The generators of the R6 classes of models and collections
-  (`NormalBlockVarKnownClusters`, `NormalBlockVarCollectionClusters`...) are
-  no longer exported, since `normal_block()` creates these objects. Their
-  class names are unchanged, so that `inherits()` still applies, and their
-  pages remain available for developers. `NormalBlockData` is still exported.
-* Two pages describe the objects returned by `normal_block()` and the
-  functions that apply to them: `?normal_block_models` and
-  `?normal_block_collections`.
-* The methods of each kind of object are documented on a single page:
-  `?model_methods`, `?collection_methods`, `?sequential_methods` and
-  `?cv_methods`.
-* The vignettes, the README and the examples use the accessors and the new
-  functions instead of the fields and methods of the R6 objects.
-
-## Checks of the arguments
-
-* The exported functions check their arguments before fitting, and stop with
-  a message that names the argument, what was expected and what was received:
-  `normal_block()` (`data`, `blocks`, `sparsity`, `zero_inflation`,
-  `control`), every argument of `NB_control()`, `normal_block_cv()`,
-  `normal_block_sequential()`, the data generators, and the `refine()`,
-  `get_best_model()` and `stability_selection()` methods of collections.
-  A number of clusters must be a whole number between 1 and p, and a known
-  clustering a p x q indicator matrix.
-* `NormalBlockData$new()` refuses infinite values, and missing values in the
-  covariates, and accepts data frames of numeric columns.
-
-## Missing values
-
-* Y may have missing values, assumed missing at random. The models are
-  fitted on the observed entries only, by the mechanism of the zero-inflated
-  models, which leave the missing entries out as they leave the zeros out. A
-  model fitted on such data is thus of a zero-inflated class (`ZI...`), with
-  `zero_inflation = FALSE` unless asked otherwise. `fitted()` predicts the
-  missing entries from the observed entries of their row. All the functions
-  apply, cross-validation and stability selection included. As for the
-  zero-inflated models, mean-block models then have a diagonal or spherical
-  residual covariance, and no penalty.
-
-## Stopping rule of the (V)EM
-
-* The (V)EM stops when the increment of the objective, relative to the
-  objective, falls below `threshold`: `NB_control()` gains `convergence =
-  c("relative", "absolute")`. The objective grows with the size of the data,
-  so that the absolute rule of 1.0.0 was loose on small data and tight on
-  large data.
-* `threshold` defaults to `NULL`: `1e-8`, or `1e-7` when the network is
-  penalized. A penalized (V)EM is not accelerated and converges slowly,
-  while its network stops changing long before its objective: with the
-  rule of 1.0.0, such fits often stopped at the `niter` cap, with a
-  warning, in particular on the subsamples of stability selection. They now
-  converge several times faster. `convergence = "absolute"` with
+* The (V)EM stops on the increment of the objective relative to the
+  objective (`NB_control(convergence = )`), with `threshold = 1e-8` by
+  default, `1e-7` for a penalized network. `convergence = "absolute"` with
   `threshold = 1e-4` gives the rule of 1.0.0.
-* On the data sets of the package, the selected numbers of clusters do not
-  change; along a sparsity path, the selected penalty can move to a
-  neighbour on the grid.
-* The warning at the `niter` cap and `plot_loglik()` show the increment
-  that the rule compares with the threshold.
-
-## Stability selection
-
-* The subsamples drawn by `stability_selection()` are stratified on the
-  categories of the design when it is categorical, as the folds of
-  `normal_block_cv()`, and drawn again when a variable is constant in them
-  or the covariates lose rank. Such subsamples made the fit fail: a rare
-  category left out of a subsample (one of the subtypes of `brca_rppa`), or
-  a rare variable absent from it. The same seed thus gives other subsamples
-  than with 1.0.0, hence a possibly different selected penalty.
+* The subsamples of `stability_selection()` are stratified on a categorical
+  design and redrawn when unusable, which made the fit fail.
+* Both changes can slightly change the fits of 1.0.0.
+* The generators of the R6 classes of models and collections and
+  `get_model()` are no longer exported. `NormalBlockData` still is.
+* The documentation is organized around the fitted objects
+  (`?normal_block_models`, `?normal_block_collections`, `?model_methods`...).
 
 # normalblockr 1.0.0
 
