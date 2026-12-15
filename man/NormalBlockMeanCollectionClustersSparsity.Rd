@@ -11,7 +11,7 @@ both a range of cluster counts (q) and a sparsity path, i.e. one
 }
 \examples{
 ex <- generate_normal_block_mean_data(n = 60, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 models <- normal_block(data, blocks = 2:4, sparsity = TRUE, model = "mean",
                        control = NB_control(n_sparsity_penalties = 4))
 plot(models, criterion = "BIC")

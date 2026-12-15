@@ -11,11 +11,14 @@ normal_block_cv(
   zero_inflation = FALSE,
   sparsity = 0,
   folds = 5,
-  control = NB_control(verbose = FALSE)
+  control = NB_control(verbose = FALSE),
+  X = NULL
 )
 }
 \arguments{
-\item{data}{a \link{NormalBlockData} object}
+\item{data}{the responses Y: a numeric n x p matrix (or a data frame of
+numeric columns), with the covariates in \code{X}; or a \link{NormalBlockData}
+object, built by \code{\link[=normal_block_data]{normal_block_data()}}, holding both.}
 
 \item{blocks}{as in \code{\link[=normal_block]{normal_block()}}: a range of numbers of clusters, a
 single one, or a known clustering (p x q indicator matrix)}
@@ -31,6 +34,10 @@ rows of the design X when it is categorical (e.g. a factor coded by
 \code{model.matrix()}), so that every training set sees every category.}
 
 \item{control}{a list of controls, see \code{\link[=NB_control]{NB_control()}}}
+
+\item{X}{the covariates (a numeric n x d matrix) when \code{data} is a matrix
+of responses; \code{NULL} (the default) for an intercept only. Not used when
+\code{data} is a \link{NormalBlockData} object.}
 }
 \value{
 an object of class \code{normal_block_cv}: a data frame with one row
@@ -52,7 +59,7 @@ compares models of different families, shapes of Sigma or scalings.
 }
 \examples{
 ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 set.seed(1)
 cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 cv

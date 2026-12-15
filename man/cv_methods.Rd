@@ -50,7 +50,7 @@ error on either side.
 }
 \examples{
 ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 set.seed(1)
 cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 cv

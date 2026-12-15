@@ -11,11 +11,14 @@ normal_block_sequential(
   crit = c("ICL", "BIC"),
   zero_inflation = FALSE,
   control_mean = NB_control(verbose = FALSE),
-  control_var = NB_control(verbose = FALSE)
+  control_var = NB_control(verbose = FALSE),
+  X = NULL
 )
 }
 \arguments{
-\item{data}{a \link{NormalBlockData} object}
+\item{data}{the responses Y: a numeric n x p matrix (or a data frame of
+numeric columns), with the covariates in \code{X}; or a \link{NormalBlockData}
+object, built by \code{\link[=normal_block_data]{normal_block_data()}}, holding both.}
 
 \item{blocks_mean}{number of clusters for the mean-block stage: an integer,
 a vector of integers to explore, or a p x q indicator matrix. It can also be
@@ -35,6 +38,10 @@ re-derive it from residuals, which are never exactly zero.}
 \item{control_mean}{control list for the mean-block stage, see \code{\link[=NB_control]{NB_control()}}}
 
 \item{control_var}{control list for the variance-block stage}
+
+\item{X}{the covariates (a numeric n x d matrix) when \code{data} is a matrix
+of responses; \code{NULL} (the default) for an intercept only. Not used when
+\code{data} is a \link{NormalBlockData} object.}
 }
 \value{
 an object of class \code{normal_block_sequential}, a list with the fitted
@@ -57,7 +64,7 @@ This is a heuristic two-stage estimator, not a joint model.
 }
 \examples{
 ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
 fit
 }

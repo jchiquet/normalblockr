@@ -66,7 +66,7 @@ model_labels <- function(x) {
 #' collection, [latent_network()] for the network itself.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' fits <- normal_block(data, blocks = 2:4, control = NB_control(verbose = FALSE))
 #' n_clusters(fits)
 #' criteria(fits)
@@ -224,7 +224,7 @@ nobs.normal_block_cv <- function(object, ...) nrow(attr(object, "per_observation
 #'   `refine(fits)` and `fits <- refine(fits)` are equivalent.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' fits <- normal_block(data, blocks = 2:4,
 #'                      control = NB_control(verbose = FALSE, refine = FALSE))
 #' refine(fits)
@@ -323,7 +323,7 @@ stability_selection.NormalBlockCollectionSparsity <- function(x, ...) {
 #' `plot_network()`: the igraph object or the matrix drawn, invisibly.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = 3, sparsity = 0.1,
 #'                       control = NB_control(verbose = FALSE))
 #' latent_network(model, "support")
@@ -366,7 +366,7 @@ plot_network.NormalBlockBase <- function(x, type = c("partial_cor", "support"), 
 #' with fewer than two variables.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 #' within_block_correlations(model)
 #' @export
@@ -392,8 +392,8 @@ within_block_correlations.NormalBlockVarBase <- function(x, ...) x$within_block_
 #' @return the held-out log-likelihood, or a vector of `newdata$n` values.
 #' @examples
 #' ex    <- generate_normal_block_var_data(n = 80, p = 20, d = 1, q = 3)
-#' train <- NormalBlockData$new(ex$Y[1:60, ], ex$X[1:60, , drop = FALSE])
-#' test  <- NormalBlockData$new(ex$Y[61:80, ], ex$X[61:80, , drop = FALSE])
+#' train <- normal_block_data(ex$Y[1:60, ], ex$X[1:60, , drop = FALSE])
+#' test  <- normal_block_data(ex$Y[61:80, ], ex$X[61:80, , drop = FALSE])
 #' model <- normal_block(train, blocks = 3, control = NB_control(verbose = FALSE))
 #' heldout_loglik(model, test)
 #' @export
@@ -420,7 +420,7 @@ heldout_loglik.NormalBlockBase <- function(x, newdata, per_observation = FALSE, 
 #' @return the fitted model of that stage.
 #' @examples
 #' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
 #' coef(stage(fit, "mean"))
 #' @export

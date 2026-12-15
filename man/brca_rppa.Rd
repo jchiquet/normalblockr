@@ -61,7 +61,7 @@ extraction code.
 \examples{
 expr <- brca_rppa$expr
 X <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
-nb_data <- NormalBlockData$new(expr, X)
+nb_data <- normal_block_data(expr, X)
 table(brca_rppa$gene_annotation$go_bp_term)
 }
 \keyword{datasets}

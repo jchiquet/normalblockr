@@ -2,6 +2,8 @@
 
 ## New features
 
+* The fitting functions take the responses directly, with a new `X`
+  argument; `normal_block_data()` prepares the data for several analyses.
 * Accessors for fitted objects: `n_clusters()`, `clustering()`,
   `memberships()`, `cluster_sizes()`, `n_edges()`, `criteria()`; and
   functions for the R6 methods meant for users: `best_model()`,

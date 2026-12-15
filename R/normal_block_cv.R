@@ -10,7 +10,12 @@
 #' collection. It selects the number of clusters without a penalty, and
 #' compares models of different families, shapes of Sigma or scalings.
 #'
-#' @param data a [NormalBlockData] object
+#' @param data the responses Y: a numeric n x p matrix (or a data frame of
+#' numeric columns), with the covariates in `X`; or a [NormalBlockData]
+#' object, built by [normal_block_data()], holding both.
+#' @param X the covariates (a numeric n x d matrix) when `data` is a matrix
+#' of responses; `NULL` (the default) for an intercept only. Not used when
+#' `data` is a [NormalBlockData] object.
 #' @param blocks as in [normal_block()]: a range of numbers of clusters, a
 #' single one, or a known clustering (p x q indicator matrix)
 #' @param model,zero_inflation,sparsity as in [normal_block()]. A sparsity
@@ -33,15 +38,16 @@
 #' tends to over-select.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' set.seed(1)
 #' cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 #' cv
 #' @export
 normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflation = FALSE,
-                            sparsity = 0, folds = 5, control = NB_control(verbose = FALSE)) {
+                            sparsity = 0, folds = 5, control = NB_control(verbose = FALSE),
+                            X = NULL) {
   model <- match.arg(model)
-  check_data(data)
+  data <- as_normal_block_data(data, X)
   check_blocks(blocks, data$p)
   check_flag(zero_inflation)
   check_control(control)
@@ -119,7 +125,7 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
 #' - `plot()`: a [ggplot2::ggplot] object.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' set.seed(1)
 #' cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 #' cv

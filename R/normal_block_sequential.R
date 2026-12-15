@@ -16,7 +16,12 @@
 #'
 #' This is a heuristic two-stage estimator, not a joint model.
 #'
-#' @param data a [NormalBlockData] object
+#' @param data the responses Y: a numeric n x p matrix (or a data frame of
+#' numeric columns), with the covariates in `X`; or a [NormalBlockData]
+#' object, built by [normal_block_data()], holding both.
+#' @param X the covariates (a numeric n x d matrix) when `data` is a matrix
+#' of responses; `NULL` (the default) for an intercept only. Not used when
+#' `data` is a [NormalBlockData] object.
 #' @param blocks_mean number of clusters for the mean-block stage: an integer,
 #' a vector of integers to explore, or a p x q indicator matrix. It can also be
 #' a mean-block model or collection already fitted on `data` (by
@@ -35,7 +40,7 @@
 #' stage to the other.
 #' @examples
 #' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
 #' fit
 #' @importFrom stats fitted
@@ -44,8 +49,9 @@ normal_block_sequential <- function(data, blocks_mean, blocks_var,
                                     crit = c("ICL", "BIC"),
                                     zero_inflation = FALSE,
                                     control_mean = NB_control(verbose = FALSE),
-                                    control_var  = NB_control(verbose = FALSE)) {
-  check_data(data)
+                                    control_var  = NB_control(verbose = FALSE),
+                                    X = NULL) {
+  data <- as_normal_block_data(data, X)
   crit <- match.arg(crit)
   check_flag(zero_inflation)
   check_control(control_mean, "control_mean")
@@ -117,7 +123,7 @@ fitted_mean_stage <- function(fit, data, zero_inflation, pick) {
 #' - `print()`, `plot()`: `x` or the [ggplot2::ggplot] object, invisibly.
 #' @examples
 #' ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
 #' fit
 #' summary(fit)

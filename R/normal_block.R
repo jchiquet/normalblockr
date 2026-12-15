@@ -4,9 +4,10 @@
 #' The arguments select the model: the family (`model`), whether the
 #' clustering is known (`blocks`), whether the network is penalized
 #' (`sparsity`) and whether Y is zero-inflated (`zero_inflation`).
-#' @param data a [NormalBlockData] object, holding the responses (Y, n x p),
-#' possibly with missing values, and the covariates (X, n x d). Missing
-#' values are handled by the zero-inflation mechanism, hence a zero-inflated
+#' @param data the responses Y: a numeric n x p matrix (or a data frame of
+#' numeric columns), with the covariates in `X`; or a [NormalBlockData]
+#' object, built by [normal_block_data()], holding both. Y may have missing
+#' values, handled by the zero-inflation mechanism, hence a zero-inflated
 #' class for the model (see the section "Missing values" of [NormalBlockData]).
 #' @param blocks the clustering of the variables: a p x q indicator matrix
 #' for a known clustering (e.g. `model.matrix(~ 0 + factor(labels))`), a
@@ -25,25 +26,28 @@
 #' available for both families, except a penalty together with
 #' zero-inflation for the mean-block family, whose zero-inflated models have
 #' a diagonal or spherical Sigma.
+#' @param X the covariates (a numeric n x d matrix) when `data` is a matrix
+#' of responses; `NULL` (the default) for an intercept only. Not used when
+#' `data` is a [NormalBlockData] object.
 #' @return a fitted model ([normal_block_models]) or a collection of fitted
 #' models ([normal_block_collections]): R6 objects, explored with the
 #' functions listed in these pages.
 #' @examples
 #' ## Variance-block models over a range of q
 #' ex_data <- generate_normal_block_var_data(n = 100, p = 30, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
-#' my_normal_block <- normal_block(data, blocks = 1:5)
+#' my_normal_block <- normal_block(ex_data$Y, X = ex_data$X, blocks = 1:5)
 #' plot(my_normal_block)
 #' best <- best_model(my_normal_block, "ICL")
 #' plot(ex_data$Y, fitted(best)); abline(0, 1)
 #' ## the same with zero-inflation
 #' ex_data_zi <- generate_normal_block_var_data(n = 50, p = 30, d = 1, q = 3,
 #'                                              kappa = rep(0.5, 30))
-#' zidata <- NormalBlockData$new(ex_data_zi$Y, ex_data_zi$X)
-#' my_zi_block <- normal_block(zidata, blocks = 3, zero_inflation = TRUE)
+#' my_zi_block <- normal_block(ex_data_zi$Y, X = ex_data_zi$X, blocks = 3,
+#'                             zero_inflation = TRUE)
 #' ## a mean-block model (clustering in the mean rather than the covariance)
 #' ex_mean <- generate_normal_block_mean_data(n = 50, p = 20, d = 1, q = 3)
-#' mean_data <- NormalBlockData$new(ex_mean$Y, ex_mean$X)
+#' ## the data prepared once, for several fits
+#' mean_data <- normal_block_data(ex_mean$Y, ex_mean$X)
 #' my_mean_block <- normal_block(mean_data, blocks = 3, model = "mean")
 #' coef(my_mean_block)
 #' @export
@@ -52,10 +56,11 @@ normal_block <- function(data,
                          sparsity = 0,
                          zero_inflation = FALSE,
                          control = NB_control(),
-                         model = c("var", "mean")) {
+                         model = c("var", "mean"),
+                         X = NULL) {
   ## Recovering the requested model from the function arguments
   model <- match.arg(model)
-  check_data(data)
+  data <- as_normal_block_data(data, X)
   check_blocks(blocks, data$p)
   sparsity <- check_sparsity(sparsity)
   check_flag(zero_inflation)
@@ -161,7 +166,7 @@ normal_block <- function(data,
 #' argument.
 #' @examples
 #' ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex_data$Y, ex_data$X)
+#' data <- normal_block_data(ex_data$Y, ex_data$X)
 #' ## silent fits, without the split and merge search
 #' ctrl <- NB_control(verbose = FALSE, refine = FALSE)
 #' collection <- normal_block(data, blocks = 2:4, control = ctrl)
