@@ -66,6 +66,18 @@ into it, hence a test tolerance relative to the objective.
 (Fixed before the release: zero-inflated spherical models started from
 per-variable variances; they now start from the pooled masked estimate.)
 
+## Open questions from the 1.1.0 review
+
+- Rows of Y entirely missing are accepted: they carry no information but
+  count in n (the log n penalties, `nobs()`). Drop them, or warn?
+- The penalties of the criteria use n and n p whatever the missing values
+  (and the zeros of zero-inflated models): consistent, but slightly liberal
+  when many values are missing. Keep and document, or count the observed
+  cells?
+- The stratified folds of `normal_block_cv()` and the stratified subsamples
+  of StARS (`draw_subsample()`) are two routines; merging them would change
+  the random draws, hence the folds and subsamples of a given seed.
+
 ## Model-selection criteria (1.0.0, #55, checked in #59)
 
 - **Per-group BIC penalties** `sum nu_g log N_g`, after Daudin, Picard &

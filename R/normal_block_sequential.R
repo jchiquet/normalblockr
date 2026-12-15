@@ -67,9 +67,9 @@ normal_block_sequential <- function(data, blocks_mean, blocks_var,
   }
   residuals <- data$Y_original - fitted(fit_mean)
 
-  intercept <- matrix(1, data$n, 1, dimnames = list(NULL, "(Intercept)"))
-  ## same scale request as the original data: NULL lets each family apply its own default
-  data_var  <- NormalBlockData$new(residuals, intercept, zeros = data$zeros, scale = data$scale)
+  ## intercept only; same scale request as the original data: NULL lets each
+  ## family apply its own default
+  data_var  <- normal_block_data(residuals, zeros = data$zeros, scale = data$scale)
   fit_var   <- pick(normal_block(data_var, blocks_var,
                                  zero_inflation = zero_inflation, control = control_var))
 

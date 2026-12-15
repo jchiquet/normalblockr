@@ -63,13 +63,22 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
     K <- folds
     folds <- integer(n)
     if (max(design) <= n / 2) {
-      for (g in unique(design)) folds[design == g] <- sample(rep_len(sample(K), sum(design == g)))
+      ## a category seen once is missing from the training set of its fold
+      if (any(tabulate(design) == 1))
+        stop("`normal_block_cv()` needs at least two observations of every category of ",
+             "the design: one category of `X` is observed once.", call. = FALSE)
+      ## x[sample.int(length(x))] rather than sample(x): a category with a
+      ## single observation would make sample() draw from 1:x
+      shuffle <- function(x) x[sample.int(length(x))]
+      for (g in unique(design)) folds[design == g] <- shuffle(rep_len(sample.int(K), sum(design == g)))
     } else {
       folds <- sample(rep_len(seq_len(K), n))
     }
   }
-  stopifnot("folds must give one label per observation" = length(folds) == n,
-            "at least two folds are needed" = length(unique(folds)) >= 2)
+  if (length(folds) != n || anyNA(folds))
+    stop("`folds` must be a number of folds, or one fold label per observation (", n,
+         "), without missing values.", call. = FALSE)
+  if (length(unique(folds)) < 2) stop("`folds` must define at least two folds.", call. = FALSE)
 
   ## the data of a fold, with the same scale request
   rows_data <- function(rows, k, what) {

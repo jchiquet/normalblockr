@@ -234,6 +234,12 @@ NormalBlockData <- R6::R6Class(
       invisible(self)
     },
 
+    #' @description Whether a model on these data is fitted with a mask on Y:
+    #' zero-inflated, or with missing values.
+    #' @param zero_inflation whether the model is zero-inflated
+    #' @return `TRUE` or `FALSE`
+    is_masked = function(zero_inflation = FALSE) isTRUE(zero_inflation) || self$has_missing,
+
     #' @description Ordinary-least-squares fit of Y on X, with its residuals
     #' and their covariance. Computed once and memoized.
     #' @return a list with `B` (d x p), `R` (n x p residuals) and `Sigma`

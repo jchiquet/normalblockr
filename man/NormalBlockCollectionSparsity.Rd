@@ -115,15 +115,16 @@ way the generic \link{NormalBlockCollection} \code{optimize()} would. \code{bloc
 changes, so the warm start is always between models of matching shape.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{NormalBlockCollectionSparsity$optimize(
-  control = list(niter = 500, threshold = 1e-04, verbose = TRUE)
-)}
+    \preformatted{NormalBlockCollectionSparsity$optimize(control = self$control, warn = TRUE)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{control}}{optimization parameters (niter and threshold)}
+      \item{\code{control}}{a list built with \code{\link[=NB_control]{NB_control()}}; by default the one the
+collection was built with}
+      \item{\code{warn}}{whether a fit that stops at the iteration cap warns (not
+for the subsample paths of \code{stability_selection()})}
     }
     \if{html}{\out{</div>}}
   }
@@ -133,7 +134,8 @@ changes, so the warm start is always between models of matching shape.
 \if{html}{\out{<a id="method-NormalBlockCollectionSparsity-get_model"></a>}}
 \if{latex}{\out{\hypertarget{method-NormalBlockCollectionSparsity-get_model}{}}}
 \subsection{\code{NormalBlockCollectionSparsity$get_model()}}{
-  returns the NormalBlockVarKnownClusters model corresponding to given penalty
+  The model of the path with the given penalty (the closest
+one, with a message, if the penalty is not on the path).
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{NormalBlockCollectionSparsity$get_model(sparsity)}
@@ -142,12 +144,12 @@ changes, so the warm start is always between models of matching shape.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{sparsity}}{sparsity penalty asked by user}
+      \item{\code{sparsity}}{a penalty}
     }
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    A NormalBlockVarKnownClusters (sparse) object with given value penalty
+    a fitted model, of the class of the path's models
   }
 }
 

@@ -10,12 +10,11 @@ as_indicator <- function(clustering) {
   Z
 }
 
-# Validates a known clustering: a p x q indicator matrix without empty column
+# Validates a known clustering: a p x q indicator matrix without empty
+# column (the matrix case of check_blocks(), for the constructors)
 check_known_clustering <- function(C, p) {
-  stopifnot("C must be a matrix" = is.matrix(C),
-            "C must have one row per variable (column of Y)" = nrow(C) == p,
-            "There cannot be empty clusters" = ncol(C) > 0 && min(colSums(C)) > 0)
-  invisible(C)
+  if (!is.matrix(C)) stop_arg("C", "a p x q indicator matrix", C)
+  check_blocks(C, p, "C")
 }
 
 # keeps variational probabilities (tau) away from the {0, 1} boundaries, NaN
@@ -217,16 +216,20 @@ spectral_clustering_path <- function(R, q_list) {
 # fallback in heuristic_clustering().
 clustering_path_for_collection <- function(R, q_list, method) {
   if (!is.character(method) || length(method) != 1) return(NULL)
-  path <- switch(method,
-                 "sbm"      = sbm_clustering_path(R, q_list),
-                 "ward2"    = ward2_clustering_path(R, q_list),
-                 "spectral" = spectral_clustering_path(R, q_list),
-                 "kmeans"   = kmeans_clustering_path(R, q_list),
+  ## as many clusters as variables: one variable per cluster, no heuristic
+  heur <- q_list[q_list < ncol(R)]
+  path <- if (length(heur) == 0) list() else switch(method,
+                 "sbm"      = sbm_clustering_path(R, heur),
+                 "ward2"    = ward2_clustering_path(R, heur),
+                 "spectral" = spectral_clustering_path(R, heur),
+                 "kmeans"   = kmeans_clustering_path(R, heur),
                  NULL)
   if (is.null(path)) return(NULL)
   lapply(stats::setNames(seq_along(q_list), q_list), function(i) {
-    cl <- path[[i]]
-    if (length(unique(cl)) == q_list[i]) cl else method
+    q <- q_list[i]
+    if (q >= ncol(R)) return(seq_len(ncol(R)))
+    cl <- path[[match(q, heur)]]
+    if (length(unique(cl)) == q) cl else method
   })
 }
 
@@ -242,7 +245,7 @@ clustering_path_for_family <- function(mydata, q_list, family = c("var", "mean")
   if (!is.character(method) || length(method) != 1) return(NULL)
   if (!method %in% c("sbm", "ward2", "spectral", "kmeans")) return(NULL)
 
-  masked <- zero_inflation || mydata$has_missing
+  masked <- mydata$is_masked(zero_inflation)
   R <- if (family == "var") {
     if (masked) mydata$masked_fit(zero_inflation)$R else mydata$ols_fit()$R
   } else {

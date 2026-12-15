@@ -17,7 +17,17 @@
   the zero-inflated models.
 * The exported functions check their arguments before fitting.
 
+## Bug fixes
+
+* `refine()` fitted its candidates with the stopping rule of 1.0.0, whatever
+  `NB_control()` said.
+* An unknown clustering into as many clusters as variables failed.
+* `normal_block_cv()` failed with a category of the design observed once;
+  it now says so, and checks `folds`.
+
 ## Changes
+
+* `heldout_loglik()` takes new responses as a matrix, with `X`.
 
 * The (V)EM stops on the increment of the objective relative to the
   objective (`NB_control(convergence = )`), with `threshold = 1e-8` by

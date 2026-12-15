@@ -108,6 +108,7 @@ for the family default (see \code{for_family()})}
     \item \href{#method-NormalBlockData-for_family}{\code{NormalBlockData$for_family()}}
     \item \href{#method-NormalBlockData-subset}{\code{NormalBlockData$subset()}}
     \item \href{#method-NormalBlockData-print}{\code{NormalBlockData$print()}}
+    \item \href{#method-NormalBlockData-is_masked}{\code{NormalBlockData$is_masked()}}
     \item \href{#method-NormalBlockData-ols_fit}{\code{NormalBlockData$ols_fit()}}
     \item \href{#method-NormalBlockData-gaussian_mask}{\code{NormalBlockData$gaussian_mask()}}
     \item \href{#method-NormalBlockData-masked_fit}{\code{NormalBlockData$masked_fit()}}
@@ -218,6 +219,29 @@ values in Y.
     \if{html}{\out{<div class="r">}}
     \preformatted{NormalBlockData$print()}
     \if{html}{\out{</div>}}
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-NormalBlockData-is_masked"></a>}}
+\if{latex}{\out{\hypertarget{method-NormalBlockData-is_masked}{}}}
+\subsection{\code{NormalBlockData$is_masked()}}{
+  Whether a model on these data is fitted with a mask on Y:
+zero-inflated, or with missing values.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{NormalBlockData$is_masked(zero_inflation = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{zero_inflation}}{whether the model is zero-inflated}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    \code{TRUE} or \code{FALSE}
   }
 }
 

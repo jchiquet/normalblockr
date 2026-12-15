@@ -75,8 +75,11 @@ NormalBlockCollectionSparsity <- R6::R6Class(
     #' way the generic [NormalBlockCollection] `optimize()` would. `blocks`
     #' (hence q) is fixed across the whole path, only the sparsity penalty
     #' changes, so the warm start is always between models of matching shape.
-    #' @param control optimization parameters (niter and threshold)
-    optimize = function(control = list(niter = 500, threshold = 1e-4, verbose = TRUE)) {
+    #' @param control a list built with [NB_control()]; by default the one the
+    #' collection was built with
+    #' @param warn whether a fit that stops at the iteration cap warns (not
+    #' for the subsample paths of `stability_selection()`)
+    optimize = function(control = self$control, warn = TRUE) {
       previous <- NULL
       self$models <- lapply(self$models, function(model) {
         ## a line rewritten in place only makes sense in a console
@@ -85,16 +88,17 @@ NormalBlockCollectionSparsity <- R6::R6Class(
           flush.console()
         }
         if (!is.null(previous)) model$warm_start_from(previous)
-        model$optimize(control)
+        model$optimize(control, warn = warn)
         previous <<- model
         model
       })
       invisible(self)
     },
 
-    #' @description returns the NormalBlockVarKnownClusters model corresponding to given penalty
-    #' @param sparsity sparsity penalty asked by user
-    #' @return A NormalBlockVarKnownClusters (sparse) object with given value penalty
+    #' @description The model of the path with the given penalty (the closest
+    #' one, with a message, if the penalty is not on the path).
+    #' @param sparsity a penalty
+    #' @return a fitted model, of the class of the path's models
     get_model = function(sparsity) {
       if (!(sparsity %in% private$sparsity_)) {
         sparsity <-  private$sparsity_[[which.min(abs(private$sparsity_ - sparsity))]]
@@ -153,7 +157,7 @@ NormalBlockCollectionSparsity <- R6::R6Class(
       nets <- lapply(subsamples, function(rows) {
         sub_data <- self$data$subset(rows, check_constant = FALSE)
         path <- private$subsample_path(sub_data, control_stabs)
-        path$optimize(control_stabs)
+        path$optimize(control_stabs, warn = FALSE)
         do.call(cbind, lapply(path$models, function(m) as.matrix(m$latent_network("support"))[upper]))
       })
       prob <- Reduce("+", nets) / length(subsamples)

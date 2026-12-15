@@ -42,7 +42,7 @@ NormalBlockBase <- R6::R6Class(
       private$approx <- control$heuristic
       private$zi <- zero_inflation
       ## the entries of Y the Gaussian part sees, when not all of them are
-      private$masked <- zero_inflation || data$has_missing
+      private$masked <- data$is_masked(zero_inflation)
       if (private$masked) private$mask <- data$gaussian_mask(zero_inflation)
 
       ## control$clustering_init is either the name of a clustering heuristic
@@ -139,7 +139,7 @@ NormalBlockBase <- R6::R6Class(
     },
 
     #' @description calls optimization (EM or heuristic) and updates relevant fields
-    #' @param control a list for controlling the optimization process
+    #' @param control a list built with [NB_control()]
     #' @param warn whether to warn when the (V)EM stops at the `niter` cap
     #' without reaching `threshold` (see `private$warn_if_not_converged()`).
     #' Set to `FALSE` for deliberately-truncated trial fits (cheap candidate
@@ -147,8 +147,7 @@ NormalBlockBase <- R6::R6Class(
     #' warm-start probe in [NormalBlockCollectionSparsity]) where stopping at
     #' the cap is expected and not a sign of trouble.
     #' @return optimizes the model and updates its parameters
-    optimize = function(control = list(niter = 500, threshold = 1e-4,
-                                       fixed_point_niter = 5), warn = TRUE) {
+    optimize = function(control = NB_control(verbose = FALSE), warn = TRUE) {
       control$threshold  <- convergence_threshold(control, penalized = isTRUE(self$sparsity > 0))
       private$niter_max  <- control$niter
       private$threshold  <- control$threshold
@@ -177,7 +176,7 @@ NormalBlockBase <- R6::R6Class(
     #' object; reassign the result (`model <- model$best_of_inits()`).
     best_of_inits = function(inits = private$default_inits,
                              trial_niter = 10, max_training = 2,
-                             control = list(niter = 500, threshold = 1e-4, fixed_point_niter = 5)) {
+                             control = NB_control(verbose = FALSE)) {
       stopifnot(
         "best_of_inits() only applies to an unknown clustering: a known one has no initialization to choose" =
           !private$known_clusters,
@@ -539,8 +538,9 @@ NormalBlockBase <- R6::R6Class(
     # keep their own, different, already-tested initialization path).
 
     ## Control list for the deliberately-truncated trial fits of
-    ## best_of_inits()/candidates_split()/candidates_merge(). fixed_point_niter
-    ## is only read by the mean-block family; the variance-block one ignores it.
+    ## best_of_inits()/candidates_split()/candidates_merge(): a few iterations
+    ## to rank the candidates, whatever the stopping rule of the final fits.
+    ## fixed_point_niter is only read by the mean-block family.
     trial_control = function(trial_niter) {
       list(niter = trial_niter, threshold = 1e-4, fixed_point_niter = 5)
     },
@@ -684,6 +684,8 @@ NormalBlockBase <- R6::R6Class(
     ),
 
     heuristic_clustering = function(R) {
+      ## as many clusters as variables: one variable per cluster
+      if (self$q >= ncol(R)) return(as_indicator(seq_len(ncol(R))))
       clustering <- private$clustering_methods[[private$clustering_approx]](R, self$q)
       if (length(unique(clustering)) < self$q) {
         ## ward2's hclust()/cutree() always yields exactly q groups (modulo

@@ -384,8 +384,11 @@ within_block_correlations.NormalBlockVarBase <- function(x, ...) x$within_block_
 #' given on Y's original scale. [normal_block_cv()] uses it to select the
 #' number of clusters by cross-validation.
 #' @param x a model fitted by [normal_block()].
-#' @param newdata a [NormalBlockData] object with the same variables and
-#' covariates (and zero-inflation covariates) as the training data.
+#' @param newdata the new responses, a numeric matrix with the same
+#' variables as the training data and their covariates in `X`; or a
+#' [NormalBlockData] object holding both (and zero-inflation covariates).
+#' @param X the covariates of the new observations, when `newdata` is a
+#' matrix; `NULL` for an intercept only.
 #' @param per_observation whether to return one value per observation
 #' rather than their sum.
 #' @param ... not used, only here for S3 compatibility
@@ -402,8 +405,8 @@ heldout_loglik <- function(x, newdata, per_observation = FALSE, ...) UseMethod("
 heldout_loglik.default <- function(x, newdata, per_observation = FALSE, ...)
   stop_no_method("heldout_loglik", x, "a model fitted by normal_block()")
 #' @export
-heldout_loglik.NormalBlockBase <- function(x, newdata, per_observation = FALSE, ...) {
-  check_data(newdata, "newdata")
+heldout_loglik.NormalBlockBase <- function(x, newdata, per_observation = FALSE, X = NULL, ...) {
+  newdata <- as_normal_block_data(newdata, X, "newdata")
   check_flag(per_observation)
   x$heldout_loglik(newdata, per_observation)
 }

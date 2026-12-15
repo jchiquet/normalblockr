@@ -34,7 +34,7 @@ NormalBlockMeanBase <- R6::R6Class(
       if (is.null(control$clustering_init)) control$clustering_init <- "kmeans"
       ## "diagonal" by default. Asking for sparsity means asking for off-diagonal
       ## structure, so it implies a full Sigma unless one was named explicitly.
-      masked <- zero_inflation || data$has_missing
+      masked <- data$is_masked(zero_inflation)
       if (is.null(control$noise_covariance))
         control$noise_covariance <- if (isTRUE(sparsity > 0) && !masked) "full" else "diagonal"
       private$res_covariance <- control$noise_covariance

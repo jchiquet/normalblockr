@@ -50,7 +50,9 @@ NormalBlockCollectionClustersSparsity <- R6::R6Class(
     #' @param sparsity sparsity penalty asked by user
     #' @return either a sparsity sub-collection or a single model object
     get_model = function(q, sparsity = NA) {
-      stopifnot("No such model in the collection. Acceptable values can be found via $q" = q %in% self$q_list)
+      if (!(length(q) == 1 && q %in% self$q_list))
+        stop("`q` must be one of the numbers of clusters of the collection: ",
+             paste(self$q_list, collapse = ", "), ".", call. = FALSE)
       model <- self$models[[which(self$q_list == q)]]
       if (!is.na(sparsity)) {
         if (!(sparsity %in% model$sparsity)) {

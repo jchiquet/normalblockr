@@ -163,15 +163,14 @@ calls \verb{$refine()} automatically, reporting in one line how many models
 it improved.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{NormalBlockCollectionClusters$optimize(
-  control = list(niter = 500, threshold = 1e-04, verbose = TRUE)
-)}
+    \preformatted{NormalBlockCollectionClusters$optimize(control = self$control)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{control}}{optimization parameters (niter, threshold, verbose)}
+      \item{\code{control}}{a list built with \code{\link[=NB_control]{NB_control()}}; by default the one the
+collection was built with}
     }
     \if{html}{\out{</div>}}
   }

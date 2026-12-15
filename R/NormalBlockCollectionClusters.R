@@ -48,7 +48,9 @@ NormalBlockCollectionClusters <- R6::R6Class(
     #' @param q a number of clusters among those of the collection (`$q_list`)
     #' @return a fitted model, of the class of the collection's models
     get_model = function(q) {
-      stopifnot("No such model in the collection. Acceptable values can be found via $q" = q %in% self$q_list)
+      if (!(length(q) == 1 && q %in% self$q_list))
+        stop("`q` must be one of the numbers of clusters of the collection: ",
+             paste(self$q_list, collapse = ", "), ".", call. = FALSE)
       self$models[[which(self$q_list == q)]]
     },
 
@@ -77,8 +79,9 @@ NormalBlockCollectionClusters <- R6::R6Class(
     #' `control$refine` is `TRUE` (see [NB_control()], the default) --
     #' calls `$refine()` automatically, reporting in one line how many models
     #' it improved.
-    #' @param control optimization parameters (niter, threshold, verbose)
-    optimize = function(control = list(niter = 500, threshold = 1e-4, verbose = TRUE)) {
+    #' @param control a list built with [NB_control()]; by default the one the
+    #' collection was built with
+    optimize = function(control = self$control) {
       super$optimize(control)
       ## heuristic fits have no likelihood for refine() to compare
       if (isTRUE(self$control$refine) && !isTRUE(self$control$heuristic)) {
@@ -145,7 +148,10 @@ NormalBlockCollectionClusters <- R6::R6Class(
       try_candidate <- function(idx_target, candidates, label) {
         if (length(candidates) == 0) return(invisible())
         best_candidate <- candidates[[which.min(map_dbl(candidates, "ICL"))]]
-        if (inherits(try(best_candidate$optimize(), silent = TRUE), "try-error")) return(invisible())
+        ## fully optimized with the collection's own control, as its other
+        ## models; kept only if it lowers the deviance, hence no warning
+        if (inherits(try(best_candidate$optimize(self$control, warn = FALSE), silent = TRUE), "try-error"))
+          return(invisible())
         deviance_before <- self$models[[idx_target]]$deviance
         if (best_candidate$deviance < deviance_before) {
           if (verbose) cat("\t refine: q =", self$models[[idx_target]]$q, "-- deviance", round(deviance_before, 2),
