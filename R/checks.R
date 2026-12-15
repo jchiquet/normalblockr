@@ -72,8 +72,8 @@ check_data <- function(data, arg = "data") {
   if (inherits(data, "NormalBlockData")) return(invisible(data))
   if (is.matrix(data) || is.data.frame(data))
     stop("`", arg, "` must be a NormalBlockData object, not ", describe_value(data),
-         ". Build it with NormalBlockData$new(Y, X), X holding the covariates ",
-         "(a column of ones for an intercept only).", call. = FALSE)
+         ". Build it with normal_block_data(Y, X), X holding the covariates ",
+         "(omitted for an intercept only).", call. = FALSE)
   stop_arg(arg, "a NormalBlockData object", data)
 }
 

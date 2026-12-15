@@ -14,9 +14,10 @@ get_model(
 )
 }
 \arguments{
-\item{data}{a \link{NormalBlockData} object, holding the responses (Y, n x p),
-possibly with missing values, and the covariates (X, n x d). Missing
-values are handled by the zero-inflation mechanism, hence a zero-inflated
+\item{data}{the responses Y: a numeric n x p matrix (or a data frame of
+numeric columns), with the covariates in \code{X}; or a \link{NormalBlockData}
+object, built by \code{\link[=normal_block_data]{normal_block_data()}}, holding both. Y may have missing
+values, handled by the zero-inflation mechanism, hence a zero-inflated
 class for the model (see the section "Missing values" of \link{NormalBlockData}).}
 
 \item{blocks}{the clustering of the variables: a p x q indicator matrix

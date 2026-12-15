@@ -109,20 +109,18 @@ pheatmap::pheatmap(my_nb_data_zi$Y,
 
 
 # Prepare the data for a Normal-Block analysis
-A specific data object of class `NormalBlockData` needs to be created to analyse the data with `normalblockr`.
-
-One can use $Y$ and $X$ alone to create the `NormalBlockData` object.
+The fitting functions accept the matrix of responses $Y$ directly, with the covariates in their `X` argument: `normal_block(Y, X = X, blocks = 3)`; without `X`, each variable only gets its own mean. When several analyses are run on the same data, as below, it is worth preparing them once with `normal_block_data()`: the computations that do not depend on the number of clusters are then shared by all the fits.
 
 ```{r, NormalBlockData}
-my_data    <- NormalBlockData$new(my_nb_data$Y, my_nb_data$X)
-my_data_zi <- NormalBlockData$new(my_nb_data_zi$Y, my_nb_data_zi$X)
+my_data    <- normal_block_data(my_nb_data$Y, my_nb_data$X)
+my_data_zi <- normal_block_data(my_nb_data_zi$Y, my_nb_data_zi$X)
 ```
 
 Alternatively, if one only wants to include some of the covariates contained in $X$, a formula can be used to specify which one:
 
 ```{r, NormalBlockData-alt}
 colnames(my_data$X) <- c("X1", "X2")
-my_data_alt    <- NormalBlockData$new(my_data$Y, my_data$X, formula = ~ 0 + X1)
+my_data_alt    <- normal_block_data(my_data$Y, my_data$X, formula = ~ 0 + X1)
 ```
 
 
@@ -313,7 +311,7 @@ $Y$ may have missing values, assumed missing at random. The models are then fitt
 Y_na <- my_nb_data$Y
 is_missing <- matrix(runif(length(Y_na)) < 0.2, nrow(Y_na))
 Y_na[is_missing] <- NA
-my_NB_na <- normal_block(data = NormalBlockData$new(Y_na, my_nb_data$X),
+my_NB_na <- normal_block(data = normal_block_data(Y_na, my_nb_data$X),
                          blocks = q)
 aricode::ARI(clustering(my_NB_na),
              apply(my_nb_data$parameters$C, 1, which.max))
