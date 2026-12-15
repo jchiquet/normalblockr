@@ -154,7 +154,7 @@ best_model(m_unknown, "ICL")
      nb_param  q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
          1411 28     378        0 -65263.36 130526.7 138755.7 138755.7 141274.9
      niter
-        26
+        24
     ===========================================================================
     * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
         n_edges(), criteria(), latent_network(), plot_network()
