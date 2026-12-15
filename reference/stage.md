@@ -33,5 +33,5 @@ data <- normal_block_data(ex$Y, ex$X)
 fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
 coef(stage(fit, "mean"))
 #>      Cluster_1  Cluster_2 Cluster_3
-#> [1,] 0.7024024 0.05928255 0.2590856
+#> [1,] 0.2578258 0.05978365 0.7035791
 ```

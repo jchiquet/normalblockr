@@ -74,8 +74,8 @@ cv
 #> Cross-validated log-likelihood, 3 folds (larger is better)
 #>  q    loglik       se
 #>  2 -1740.103 30.46213
-#>  3 -1631.551 30.28357
-#>  4 -1623.230 29.22191
+#>  3 -1631.551 30.28396
+#>  4 -1623.246 29.22072
 #> Best: q = 3 (one-standard-error rule; maximum at q = 4)
 summary(cv)
 #> Cross-validated log-likelihood over 60 observations, 3 folds
@@ -83,8 +83,8 @@ summary(cv)
 #>   q maximizing the held-out log-likelihood: 4 
 #>  q    loglik       se
 #>  2 -1740.103 30.46213
-#>  3 -1631.551 30.28357
-#>  4 -1623.230 29.22191
+#>  3 -1631.551 30.28396
+#>  4 -1623.246 29.22072
 nobs(cv)
 #> [1] 60
 plot(cv)
