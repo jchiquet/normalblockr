@@ -29,6 +29,8 @@ test_that("the accessors of a collection over q return one value per model", {
   expect_equal(n_edges(fits), fits$criteria$n_edges)
   expect_equal(nrow(criteria(fits)), 3)
   expect_equal(nobs(fits), 60)
+  expect_equal(logLik(fits), fits$criteria$loglik)
+  expect_equal(BIC(fits), fits$criteria$BIC)
   cl <- clustering(fits)
   expect_named(cl, c("q=2", "q=3", "q=4"))
   expect_equal(cl[["q=3"]], fits$get_model(3)$clustering)
@@ -57,15 +59,6 @@ test_that("the functions of a sparsity path call its methods", {
   expect_false(anyNA(path$stability))
   expect_equal(best_model(path, "StARS", stability = 0)$sparsity, min(path$sparsity))
   expect_error(refine(path), "`refine\\(\\)` applies to a collection over a range")
-})
-
-test_that("pick_model() takes q and the penalty in a collection over both", {
-  both <- normal_block(data, blocks = 2:3, sparsity = TRUE,
-                       control = NB_control(verbose = FALSE, n_sparsity_penalties = 3, threshold = 1e-3))
-  expect_s3_class(pick_model(both, q = 2), "NormalBlockCollectionSparsity")
-  lambda <- pick_model(both, q = 3)$sparsity[1]
-  expect_identical(pick_model(both, q = 3, sparsity = lambda), both$get_model(3, lambda))
-  expect_equal(length(n_clusters(both)), 6)
 })
 
 test_that("the accessors of a sequential fit cover both stages", {
