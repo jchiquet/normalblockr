@@ -177,15 +177,15 @@ how many models it improved.
 
 #### Usage
 
-    NormalBlockCollectionClusters$optimize(
-      control = list(niter = 500, threshold = 1e-04, verbose = TRUE)
-    )
+    NormalBlockCollectionClusters$optimize(control = self$control)
 
 #### Arguments
 
 - `control`:
 
-  optimization parameters (niter, threshold, verbose)
+  a list built with
+  [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md);
+  by default the one the collection was built with
 
 ------------------------------------------------------------------------
 

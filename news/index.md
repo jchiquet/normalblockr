@@ -41,20 +41,49 @@
   the zero-inflated models.
 - The exported functions check their arguments before fitting.
 
+### Bug fixes
+
+- [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  fitted its candidates with the stopping rule of 1.0.0, whatever
+  [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)
+  said.
+- An unknown clustering into as many clusters as variables failed.
+- [`normal_block_cv()`](https://jchiquet.github.io/normalblockr/reference/normal_block_cv.md)
+  failed with a category of the design observed once; it now says so,
+  and checks `folds`.
+
 ### Changes
+
+- [`heldout_loglik()`](https://jchiquet.github.io/normalblockr/reference/heldout_loglik.md)
+  takes new responses as a matrix, with `X`.
+
+- Rows of Y without any observed value are dropped, with a warning.
+
+- With missing values, the penalties of the criteria count the observed
+  entries of Y only.
+
+- The folds of
+  [`normal_block_cv()`](https://jchiquet.github.io/normalblockr/reference/normal_block_cv.md)
+  and the subsamples of
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
+  share one stratification, which changes their draws for a given seed.
 
 - The (V)EM stops on the increment of the objective relative to the
   objective (`NB_control(convergence = )`), with `threshold = 1e-8` by
   default, `1e-7` for a penalized network. `convergence = "absolute"`
   with `threshold = 1e-4` gives the rule of 1.0.0.
+
 - The subsamples of
   [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
   are stratified on a categorical design and redrawn when unusable,
   which made the fit fail.
+
 - Both changes can slightly change the fits of 1.0.0.
+
 - The generators of the R6 classes of models and collections and
   [`get_model()`](https://jchiquet.github.io/normalblockr/reference/get_model.md)
   are no longer exported. `NormalBlockData` still is.
+
 - The documentation is organized around the fitted objects
   ([`?normal_block_models`](https://jchiquet.github.io/normalblockr/reference/normal_block_models.md),
   [`?normal_block_collections`](https://jchiquet.github.io/normalblockr/reference/normal_block_collections.md),

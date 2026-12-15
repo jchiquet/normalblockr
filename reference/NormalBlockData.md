@@ -15,7 +15,10 @@ thus an object of a zero-inflated class (`ZINormalBlock...`), with
 [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) predicts the
 missing entries from the observed entries of their row. As for the
 zero-inflated models, a mean-block model then has a diagonal or
-spherical residual covariance, and no penalty.
+spherical residual covariance, and no penalty. Rows of Y without any
+observed value are dropped, with a warning. The penalties of the
+criteria count the observed entries only (see the `penalty_terms` field
+of the models).
 
 ## Rescaling Y (`scale`)
 
@@ -130,6 +133,11 @@ within a block).
 
   whether Y has missing values
 
+- `n_observed`:
+
+  the number of observed (non-missing) entries of each variable, zeros
+  included
+
 ## Methods
 
 ### Public methods
@@ -141,6 +149,8 @@ within a block).
 - [`NormalBlockData$subset()`](#method-NormalBlockData-subset)
 
 - [`NormalBlockData$print()`](#method-NormalBlockData-print)
+
+- [`NormalBlockData$is_masked()`](#method-NormalBlockData-is_masked)
 
 - [`NormalBlockData$ols_fit()`](#method-NormalBlockData-ols_fit)
 
@@ -271,6 +281,27 @@ requested for Y and the proportions of zeros and missing values in Y.
 #### Usage
 
     NormalBlockData$print()
+
+------------------------------------------------------------------------
+
+### `NormalBlockData$is_masked()`
+
+Whether a model on these data is fitted with a mask on Y: zero-inflated,
+or with missing values.
+
+#### Usage
+
+    NormalBlockData$is_masked(zero_inflation = FALSE)
+
+#### Arguments
+
+- `zero_inflation`:
+
+  whether the model is zero-inflated
+
+#### Returns
+
+`TRUE` or `FALSE`
 
 ------------------------------------------------------------------------
 

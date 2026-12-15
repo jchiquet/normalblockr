@@ -223,10 +223,10 @@ above, we call it explicitly:
 
 refine(NB_prot_subtype)
 #>   refine: q = 2 -- deviance 146766.1 -> 146766.1 (improved via split )
-#>   refine: q = 3 -- no improvement found ( split )
+#>   refine: q = 3 -- deviance 142087.1 -> 142087.1 (improved via split )
 #>   refine: q = 4 -- no improvement found ( split )
 #>   refine: q = 5 -- no improvement found ( split )
-#>   refine: q = 6 -- deviance 138644.3 -> 138409.3 (improved via split )
+#>   refine: q = 6 -- deviance 138644.3 -> 138409.2 (improved via split )
 #>   refine: q = 7 -- deviance 138047.7 -> 137629 (improved via split )
 #>   refine: q = 8 -- deviance 137409.7 -> 137107.1 (improved via split )
 #>   refine: q = 9 -- deviance 136739.1 -> 136672.8 (improved via split )
@@ -237,33 +237,33 @@ refine(NB_prot_subtype)
 #>   refine: q = 14 -- deviance 135019.4 -> 134669.1 (improved via split )
 #>   refine: q = 15 -- deviance 134286.7 -> 134048.9 (improved via split )
 #>   refine: q = 16 -- deviance 133910 -> 133765.4 (improved via split )
-#>   refine: q = 17 -- deviance 133394.8 -> 133255.6 (improved via split )
+#>   refine: q = 17 -- deviance 133394.8 -> 133336.8 (improved via split )
 #>   refine: q = 18 -- deviance 133391.2 -> 133054.4 (improved via split )
 #>   refine: q = 19 -- no improvement found ( split )
 #>   refine: q = 20 -- deviance 132974.8 -> 132465.9 (improved via split )
 #>   refine: q = 21 -- deviance 133028.7 -> 132257.8 (improved via split )
-#>   refine: q = 22 -- deviance 132062.1 -> 132020 (improved via split )
-#>   refine: q = 23 -- deviance 132335.9 -> 131777.5 (improved via split )
-#>   refine: q = 24 -- deviance 132104.2 -> 131602.6 (improved via split )
-#>   refine: q = 25 -- deviance 131391.6 -> 131380.4 (improved via split )
-#>   refine: q = 26 -- deviance 131808.3 -> 131231.8 (improved via split )
-#>   refine: q = 27 -- deviance 131310.1 -> 130914 (improved via split )
-#>   refine: q = 28 -- deviance 131045.1 -> 130743 (improved via split )
-#>   refine: q = 29 -- deviance 131177.5 -> 130542.6 (improved via split )
-#>   refine: q = 30 -- deviance 130980.5 -> 130341.2 (improved via split )
-#>   refine: q = 29 -- deviance 130542.6 -> 130477.2 (improved via merge )
-#>   refine: q = 28 -- deviance 130743 -> 130631 (improved via merge )
-#>   refine: q = 27 -- deviance 130914 -> 130805.7 (improved via merge )
-#>   refine: q = 26 -- deviance 131231.8 -> 130987.5 (improved via merge )
-#>   refine: q = 25 -- deviance 131380.4 -> 131182.1 (improved via merge )
-#>   refine: q = 24 -- deviance 131602.6 -> 131395.6 (improved via merge )
-#>   refine: q = 23 -- deviance 131777.5 -> 131611.1 (improved via merge )
-#>   refine: q = 22 -- deviance 132020 -> 131840.7 (improved via merge )
-#>   refine: q = 21 -- deviance 132257.8 -> 132075 (improved via merge )
-#>   refine: q = 20 -- deviance 132465.9 -> 132307.1 (improved via merge )
-#>   refine: q = 19 -- deviance 132692.6 -> 132519.5 (improved via merge )
-#>   refine: q = 18 -- deviance 133054.4 -> 132795.2 (improved via merge )
-#>   refine: q = 17 -- deviance 133255.6 -> 133075.5 (improved via merge )
+#>   refine: q = 22 -- deviance 132062.1 -> 131880.1 (improved via split )
+#>   refine: q = 23 -- deviance 132335.9 -> 131640.8 (improved via split )
+#>   refine: q = 24 -- deviance 132104.2 -> 131478.3 (improved via split )
+#>   refine: q = 25 -- deviance 131391.6 -> 131220.4 (improved via split )
+#>   refine: q = 26 -- deviance 131808.3 -> 130997.4 (improved via split )
+#>   refine: q = 27 -- deviance 131310.1 -> 130682.6 (improved via split )
+#>   refine: q = 28 -- deviance 131045.1 -> 130482.6 (improved via split )
+#>   refine: q = 29 -- deviance 131177.5 -> 130300.9 (improved via split )
+#>   refine: q = 30 -- deviance 130980.5 -> 130099.4 (improved via split )
+#>   refine: q = 29 -- deviance 130300.9 -> 130237.4 (improved via merge )
+#>   refine: q = 28 -- deviance 130482.6 -> 130417.4 (improved via merge )
+#>   refine: q = 27 -- deviance 130682.6 -> 130600.6 (improved via merge )
+#>   refine: q = 26 -- deviance 130997.4 -> 130796.2 (improved via merge )
+#>   refine: q = 25 -- deviance 131220.4 -> 131016.1 (improved via merge )
+#>   refine: q = 24 -- deviance 131478.3 -> 131245.6 (improved via merge )
+#>   refine: q = 23 -- deviance 131640.8 -> 131480.2 (improved via merge )
+#>   refine: q = 22 -- deviance 131880.1 -> 131717.4 (improved via merge )
+#>   refine: q = 21 -- deviance 132257.8 -> 131932.1 (improved via merge )
+#>   refine: q = 20 -- deviance 132465.9 -> 132212.6 (improved via merge )
+#>   refine: q = 19 -- deviance 132692.6 -> 132506.3 (improved via merge )
+#>   refine: q = 18 -- deviance 133054.4 -> 132786.7 (improved via merge )
+#>   refine: q = 17 -- deviance 133336.8 -> 133075.5 (improved via merge )
 #>   refine: q = 16 -- deviance 133765.4 -> 133397.1 (improved via merge )
 #>   refine: q = 15 -- deviance 134048.9 -> 133741.5 (improved via merge )
 #>   refine: q = 14 -- deviance 134669.1 -> 134073.5 (improved via merge )
@@ -293,7 +293,7 @@ plot(NB_prot_subtype, criteria = c("deviance", "BIC", "ICL"))
 
 selected_NB_refined <- best_model(NB_prot_subtype, "ICL")
 paste0("After refine(), ICL selects ", n_clusters(selected_NB_refined), " clusters.")
-#> [1] "After refine(), ICL selects 28 clusters."
+#> [1] "After refine(), ICL selects 29 clusters."
 ```
 
 On this dataset,
@@ -333,7 +333,7 @@ many of the possible edges.
 
 sparse_ebic <- best_model(NB_prot_sparse, "EBIC")
 paste0("EBIC keeps ", n_edges(sparse_ebic), " edges out of ", choose(n_clusters(sparse_ebic), 2), ".")
-#> [1] "EBIC keeps 179 edges out of 378."
+#> [1] "EBIC keeps 159 edges out of 406."
 ```
 
 Stability selection (StARS) is better suited to reading the network. It
@@ -346,7 +346,7 @@ enough:
 set.seed(1)
 sparse_stars <- best_model(NB_prot_sparse, "StARS")
 paste0("StARS keeps ", n_edges(sparse_stars), " edges.")
-#> [1] "StARS keeps 51 edges."
+#> [1] "StARS keeps 59 edges."
 ```
 
 ``` r

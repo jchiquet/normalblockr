@@ -78,22 +78,22 @@ cross-validation.</p></div>
 <span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fits</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">5</span>, control <span class="op">=</span> <span class="fu"><a href="NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="accessors.html">criteria</a></span><span class="op">(</span><span class="va">fits</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       44 2       1        0 -765.4277 1530.855 1702.068 1702.068 1703.454</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2       48 3       3        0 -641.8255 1283.651 1469.596 1469.596 1476.187</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3       53 4       6        0 -610.7731 1221.546 1426.135 1426.135 1442.770</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4       59 5      10        0 -586.4631 1172.926 1400.070 1400.070 1432.259</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   nb_param q n_edges sparsity    loglik  deviance      BIC      ICL     EBIC</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       44 2       1        0 -587.7871 1175.5741 1346.787 1347.011 1348.173</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       48 3       3        0 -495.5098  991.0195 1176.964 1176.964 1183.556</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       53 4       6        0 -458.2619  916.5239 1121.112 1121.112 1137.748</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       59 5      10        0 -440.8891  881.7782 1108.922 1108.923 1141.111</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   niter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    13</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    11</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    16</span>
 <span class="r-in"><span><span class="fu"><a href="model_selection.html">pick_model</a></span><span class="op">(</span><span class="va">fits</span>, q <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A diagonal normal-block-var model with 3 unknown clusters.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ===============================================================================</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        48 3       3        0 -641.825 1283.651 1469.596 1469.596 1476.187     5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ===============================================================================</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ==============================================================================</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  nb_param q n_edges sparsity  loglik deviance      BIC      ICL     EBIC niter</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        48 3       3        0 -495.51   991.02 1176.964 1176.964 1183.556     7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ==============================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     n_edges(), criteria(), latent_network(), plot_network()</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),</span>

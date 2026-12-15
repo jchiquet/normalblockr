@@ -51,12 +51,24 @@
 <li>The exported functions check their arguments before fitting.</li>
 </ul></div>
 <div class="section level3">
+<h3 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/model_selection.html">refine()</a></code> fitted its candidates with the stopping rule of 1.0.0, whatever <code><a href="../reference/NB_control.html">NB_control()</a></code> said.</li>
+<li>An unknown clustering into as many clusters as variables failed.</li>
+<li>
+<code><a href="../reference/normal_block_cv.html">normal_block_cv()</a></code> failed with a category of the design observed once; it now says so, and checks <code>folds</code>.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="changes-1-1-0">Changes<a class="anchor" aria-label="anchor" href="#changes-1-1-0"></a></h3>
-<ul><li>The (V)EM stops on the increment of the objective relative to the objective (<code>NB_control(convergence = )</code>), with <code>threshold = 1e-8</code> by default, <code>1e-7</code> for a penalized network. <code>convergence = "absolute"</code> with <code>threshold = 1e-4</code> gives the rule of 1.0.0.</li>
-<li>The subsamples of <code><a href="../reference/model_selection.html">stability_selection()</a></code> are stratified on a categorical design and redrawn when unusable, which made the fit fail.</li>
-<li>Both changes can slightly change the fits of 1.0.0.</li>
-<li>The generators of the R6 classes of models and collections and <code><a href="../reference/get_model.html">get_model()</a></code> are no longer exported. <code>NormalBlockData</code> still is.</li>
-<li>The documentation is organized around the fitted objects (<code><a href="../reference/normal_block_models.html">?normal_block_models</a></code>, <code><a href="../reference/normal_block_collections.html">?normal_block_collections</a></code>, <code><a href="../reference/model_methods.html">?model_methods</a></code>…).</li>
+<ul><li><p><code><a href="../reference/heldout_loglik.html">heldout_loglik()</a></code> takes new responses as a matrix, with <code>X</code>.</p></li>
+<li><p>Rows of Y without any observed value are dropped, with a warning.</p></li>
+<li><p>With missing values, the penalties of the criteria count the observed entries of Y only.</p></li>
+<li><p>The folds of <code><a href="../reference/normal_block_cv.html">normal_block_cv()</a></code> and the subsamples of <code><a href="../reference/model_selection.html">stability_selection()</a></code> share one stratification, which changes their draws for a given seed.</p></li>
+<li><p>The (V)EM stops on the increment of the objective relative to the objective (<code>NB_control(convergence = )</code>), with <code>threshold = 1e-8</code> by default, <code>1e-7</code> for a penalized network. <code>convergence = "absolute"</code> with <code>threshold = 1e-4</code> gives the rule of 1.0.0.</p></li>
+<li><p>The subsamples of <code><a href="../reference/model_selection.html">stability_selection()</a></code> are stratified on a categorical design and redrawn when unusable, which made the fit fail.</p></li>
+<li><p>Both changes can slightly change the fits of 1.0.0.</p></li>
+<li><p>The generators of the R6 classes of models and collections and <code><a href="../reference/get_model.html">get_model()</a></code> are no longer exported. <code>NormalBlockData</code> still is.</p></li>
+<li><p>The documentation is organized around the fitted objects (<code><a href="../reference/normal_block_models.html">?normal_block_models</a></code>, <code><a href="../reference/normal_block_collections.html">?normal_block_collections</a></code>, <code><a href="../reference/model_methods.html">?model_methods</a></code>…).</p></li>
 </ul></div>
 </div>
     <div class="section level2">

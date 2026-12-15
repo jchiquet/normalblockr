@@ -56,7 +56,7 @@ number of clusters by cross-validation.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">heldout_loglik</span><span class="op">(</span><span class="va">x</span>, <span class="va">newdata</span>, per_observation <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">heldout_loglik</span><span class="op">(</span><span class="va">x</span>, <span class="va">newdata</span>, per_observation <span class="op">=</span> <span class="cn">FALSE</span>, X <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -68,13 +68,19 @@ number of clusters by cross-validation.</p>
 
 
 <dt id="arg-newdata">newdata<a class="anchor" aria-label="anchor" href="#arg-newdata"></a></dt>
-<dd><p>a <a href="NormalBlockData.html">NormalBlockData</a> object with the same variables and
-covariates (and zero-inflation covariates) as the training data.</p></dd>
+<dd><p>the new responses, a numeric matrix with the same
+variables as the training data and their covariates in <code>X</code>; or a
+<a href="NormalBlockData.html">NormalBlockData</a> object holding both (and zero-inflation covariates).</p></dd>
 
 
 <dt id="arg-per-observation">per_observation<a class="anchor" aria-label="anchor" href="#arg-per-observation"></a></dt>
 <dd><p>whether to return one value per observation
 rather than their sum.</p></dd>
+
+
+<dt id="arg-x">X<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>the covariates of the new observations, when <code>newdata</code> is a
+matrix; <code>NULL</code> for an intercept only.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -93,7 +99,7 @@ rather than their sum.</p></dd>
 <span class="r-in"><span><span class="va">test</span>  <span class="op">&lt;-</span> <span class="fu"><a href="normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span><span class="fl">61</span><span class="op">:</span><span class="fl">80</span>, <span class="op">]</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">[</span><span class="fl">61</span><span class="op">:</span><span class="fl">80</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">train</span>, blocks <span class="op">=</span> <span class="fl">3</span>, control <span class="op">=</span> <span class="fu"><a href="NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">heldout_loglik</span><span class="op">(</span><span class="va">model</span>, <span class="va">test</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -674.3379</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -697.4002</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

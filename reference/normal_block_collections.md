@@ -48,22 +48,22 @@ ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
 data <- normal_block_data(ex$Y, ex$X)
 fits <- normal_block(data, blocks = 2:5, control = NB_control(verbose = FALSE))
 criteria(fits)
-#>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#> 1       44 2       1        0 -765.4277 1530.855 1702.068 1702.068 1703.454
-#> 2       48 3       3        0 -641.8255 1283.651 1469.596 1469.596 1476.187
-#> 3       53 4       6        0 -610.7731 1221.546 1426.135 1426.135 1442.770
-#> 4       59 5      10        0 -586.4631 1172.926 1400.070 1400.070 1432.259
+#>   nb_param q n_edges sparsity    loglik  deviance      BIC      ICL     EBIC
+#> 1       44 2       1        0 -587.7871 1175.5741 1346.787 1347.011 1348.173
+#> 2       48 3       3        0 -495.5098  991.0195 1176.964 1176.964 1183.556
+#> 3       53 4       6        0 -458.2619  916.5239 1121.112 1121.112 1137.748
+#> 4       59 5      10        0 -440.8891  881.7782 1108.922 1108.923 1141.111
 #>   niter
-#> 1    13
-#> 2     5
-#> 3    11
-#> 4    22
+#> 1     8
+#> 2     7
+#> 3    31
+#> 4    16
 pick_model(fits, q = 3)
 #> A diagonal normal-block-var model with 3 unknown clusters.
-#> ===============================================================================
-#>  nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC niter
-#>        48 3       3        0 -641.825 1283.651 1469.596 1469.596 1476.187     5
-#> ===============================================================================
+#> ==============================================================================
+#>  nb_param q n_edges sparsity  loglik deviance      BIC      ICL     EBIC niter
+#>        48 3       3        0 -495.51   991.02 1176.964 1176.964 1183.556     7
+#> ==============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),

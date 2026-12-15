@@ -80,7 +80,11 @@ model families.
   and Keribin et al. (2015) for latent block models, the cluster
   proportions are charged `log(p)` (the variables are the units being
   clustered), parameters shared by every cell of a block `log(n * p)`,
-  and the remaining ones `log(n)`.
+  and the remaining ones `log(n)`. With missing values only the observed
+  entries count: the number of observed cells instead of `n * p`, and
+  for the parameters of each variable the geometric mean of the numbers
+  of observed entries of the variables instead of `n`. A zero of a
+  zero-inflated model is an observed entry.
 
 - `nb_param`:
 
@@ -306,16 +310,14 @@ calls optimization (EM or heuristic) and updates relevant fields
 
 #### Usage
 
-    NormalBlockBase$optimize(
-      control = list(niter = 500, threshold = 1e-04, fixed_point_niter = 5),
-      warn = TRUE
-    )
+    NormalBlockBase$optimize(control = NB_control(verbose = FALSE), warn = TRUE)
 
 #### Arguments
 
 - `control`:
 
-  a list for controlling the optimization process
+  a list built with
+  [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)
 
 - `warn`:
 
@@ -350,7 +352,7 @@ the `max_training` best-screened ones are fully retrained with
       inits = private$default_inits,
       trial_niter = 10,
       max_training = 2,
-      control = list(niter = 500, threshold = 1e-04, fixed_point_niter = 5)
+      control = NB_control(verbose = FALSE)
     )
 
 #### Arguments

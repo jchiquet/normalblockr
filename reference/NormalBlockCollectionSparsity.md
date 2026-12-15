@@ -142,22 +142,28 @@ changes, so the warm start is always between models of matching shape.
 
 #### Usage
 
-    NormalBlockCollectionSparsity$optimize(
-      control = list(niter = 500, threshold = 1e-04, verbose = TRUE)
-    )
+    NormalBlockCollectionSparsity$optimize(control = self$control, warn = TRUE)
 
 #### Arguments
 
 - `control`:
 
-  optimization parameters (niter and threshold)
+  a list built with
+  [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md);
+  by default the one the collection was built with
+
+- `warn`:
+
+  whether a fit that stops at the iteration cap warns (not for the
+  subsample paths of
+  [`stability_selection()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md))
 
 ------------------------------------------------------------------------
 
 ### `NormalBlockCollectionSparsity$get_model()`
 
-returns the NormalBlockVarKnownClusters model corresponding to given
-penalty
+The model of the path with the given penalty (the closest one, with a
+message, if the penalty is not on the path).
 
 #### Usage
 
@@ -167,11 +173,11 @@ penalty
 
 - `sparsity`:
 
-  sparsity penalty asked by user
+  a penalty
 
 #### Returns
 
-A NormalBlockVarKnownClusters (sparse) object with given value penalty
+a fitted model, of the class of the path's models
 
 ------------------------------------------------------------------------
 

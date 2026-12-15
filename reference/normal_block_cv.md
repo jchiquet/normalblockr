@@ -95,8 +95,8 @@ cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 cv
 #> Cross-validated log-likelihood, 3 folds (larger is better)
 #>  q    loglik       se
-#>  2 -1779.414 45.86249
-#>  3 -1631.190 35.83964
-#>  4 -1610.395 33.03521
-#> Best: q = 3 (one-standard-error rule; maximum at q = 4)
+#>  2 -1637.553 37.56838
+#>  3 -1568.898 30.29042
+#>  4 -1572.989 31.00511
+#> Best: q = 3 (one-standard-error rule; maximum at q = 3)
 ```

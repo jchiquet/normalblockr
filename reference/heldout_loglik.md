@@ -9,7 +9,7 @@ uses it to select the number of clusters by cross-validation.
 ## Usage
 
 ``` r
-heldout_loglik(x, newdata, per_observation = FALSE, ...)
+heldout_loglik(x, newdata, per_observation = FALSE, X = NULL, ...)
 ```
 
 ## Arguments
@@ -21,14 +21,19 @@ heldout_loglik(x, newdata, per_observation = FALSE, ...)
 
 - newdata:
 
-  a
+  the new responses, a numeric matrix with the same variables as the
+  training data and their covariates in `X`; or a
   [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
-  object with the same variables and covariates (and zero-inflation
-  covariates) as the training data.
+  object holding both (and zero-inflation covariates).
 
 - per_observation:
 
   whether to return one value per observation rather than their sum.
+
+- X:
+
+  the covariates of the new observations, when `newdata` is a matrix;
+  `NULL` for an intercept only.
 
 - ...:
 
@@ -46,5 +51,5 @@ train <- normal_block_data(ex$Y[1:60, ], ex$X[1:60, , drop = FALSE])
 test  <- normal_block_data(ex$Y[61:80, ], ex$X[61:80, , drop = FALSE])
 model <- normal_block(train, blocks = 3, control = NB_control(verbose = FALSE))
 heldout_loglik(model, test)
-#> [1] -674.3379
+#> [1] -697.4002
 ```

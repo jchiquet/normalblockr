@@ -106,7 +106,8 @@ n_clusters(pick_model(fits, q = 2))
 ## a sparsity path
 path <- normal_block(data, blocks = 3, sparsity = TRUE,
                      control = NB_control(verbose = FALSE, n_sparsity_penalties = 5))
+#> Warning: diagonal normal-block-var model with 3 unknown clusters: (V)EM stopped at the niter cap (500) without reaching the convergence threshold (last relative increment = 1.64e-07, threshold = 1.0e-07). Consider raising `niter` in NB_control(), especially with many clusters -- see plot_loglik() to check.
 stability_selection(path, n_subsamples = 5)
 n_edges(best_model(path, "StARS"))
-#> [1] 1
+#> [1] 2
 ```

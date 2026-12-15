@@ -116,30 +116,30 @@ collection, <code><a href="latent_network.html">latent_network()</a></code> for 
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2 3 4</span>
 <span class="r-in"><span><span class="fu">criteria</span><span class="op">(</span><span class="va">fits</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       44 2       1        0 -744.2474 1488.495 1659.708 1659.708 1661.094</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       44 2       1        0 -744.2474 1488.495 1659.707 1659.707 1661.094</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2       48 3       3        0 -613.2929 1226.586 1412.530 1412.530 1419.122</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3       53 4       6        0 -581.3028 1162.606 1367.194 1367.194 1383.829</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   niter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    14</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    15</span>
 <span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="model_selection.html">best_model</a></span><span class="op">(</span><span class="va">fits</span>, <span class="st">"ICL"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">n_clusters</span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 4</span>
 <span class="r-in"><span><span class="fu">clustering</span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 3 3 1 1 2 4 4 2 1 1 4 1 2 2 1 2 2 1 4 3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1 1 3 3 2 4 4 2 3 3 4 3 2 2 3 2 2 3 4 1</span>
 <span class="r-in"><span><span class="fu">cluster_sizes</span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 7 6 3 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3 6 7 4</span>
 <span class="r-in"><span><span class="fu">n_edges</span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">memberships</span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         Cluster_1    Cluster_2    Cluster_3    Cluster_4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 2.220446e-16 2.220446e-16 1.000000e+00 9.219829e-10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 2.220446e-16 2.220446e-16 1.000000e+00 2.220446e-16</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 1.000000e+00 2.220446e-16 2.220446e-16 2.220446e-16</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 1.000000e+00 2.220446e-16 2.220446e-16 2.220446e-16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 1.000000e+00 2.220446e-16 2.220446e-16 9.227152e-10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 1.000000e+00 2.220446e-16 2.220446e-16 2.220446e-16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 2.220446e-16 2.220446e-16 1.000000e+00 2.220446e-16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 2.220446e-16 2.220446e-16 1.000000e+00 2.220446e-16</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 2.220446e-16 1.000000e+00 2.220446e-16 2.220446e-16</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] 2.220446e-16 2.220446e-16 2.244115e-11 1.000000e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] 2.244178e-11 2.220446e-16 2.220446e-16 1.000000e+00</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

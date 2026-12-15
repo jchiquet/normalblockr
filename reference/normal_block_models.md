@@ -82,8 +82,8 @@ isNB(model)
 n_clusters(model)
 #> [1] 3
 criteria(model)
-#>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#> 1       48 3       3        0 -603.1541 1206.308 1392.253 1392.253 1398.844
+#>   nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC
+#> 1       48 3       3        0 -607.715  1215.43 1401.374 1401.374 1407.966
 #>   niter
-#> 1    12
+#> 1    11
 ```

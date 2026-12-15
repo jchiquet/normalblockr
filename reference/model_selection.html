@@ -147,9 +147,10 @@ graphical models. <em>Advances in Neural Information Processing Systems</em>, 23
 <span class="r-in"><span><span class="co">## a sparsity path</span></span></span>
 <span class="r-in"><span><span class="va">path</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">3</span>, sparsity <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>                     control <span class="op">=</span> <span class="fu"><a href="NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span>, n_sparsity_penalties <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>diagonal normal-block-var model with 3 unknown clusters: (V)EM stopped at the niter cap (500) without reaching the convergence threshold (last relative increment = 1.64e-07, threshold = 1.0e-07). Consider raising `niter` in NB_control(), especially with many clusters -- see plot_loglik() to check.</span>
 <span class="r-in"><span><span class="fu">stability_selection</span><span class="op">(</span><span class="va">path</span>, n_subsamples <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="accessors.html">n_edges</a></span><span class="op">(</span><span class="fu">best_model</span><span class="op">(</span><span class="va">path</span>, <span class="st">"StARS"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

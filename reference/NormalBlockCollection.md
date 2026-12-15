@@ -64,15 +64,15 @@ optimizes every model (or sub-collection) in the collection
 
 #### Usage
 
-    NormalBlockCollection$optimize(
-      control = list(niter = 500, threshold = 1e-04, verbose = TRUE)
-    )
+    NormalBlockCollection$optimize(control = self$control)
 
 #### Arguments
 
 - `control`:
 
-  optimization parameters (niter and threshold). When
+  a list built with
+  [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md);
+  by default the one the collection was built with. When
   `control$clustering_init` is `"best_of_inits"`, each leaf model is fit
   via its own `best_of_inits()` instead of a plain
   [`optimize()`](https://rdrr.io/r/stats/optimize.html).
