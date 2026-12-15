@@ -213,11 +213,11 @@ NormalBlockVarBase <- R6::R6Class(
     ## by all n * p cells.
     family_penalty_groups = function() {
       noise <- if (private$res_covariance == "diagonal") {
-        penalty_group("noise", self$p, self$n)
+        penalty_group("noise", self$p, private$n_per_variable())
       } else {
-        penalty_group("noise", 1, self$n * self$p)
+        penalty_group("noise", 1, private$n_cells())
       }
-      rbind(penalty_group("B", self$p * self$d, self$n),
+      rbind(penalty_group("B", self$p * self$d, private$n_per_variable()),
             penalty_group("Omega", self$q + self$n_edges, self$n),
             noise)
     },

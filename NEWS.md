@@ -28,6 +28,12 @@
 ## Changes
 
 * `heldout_loglik()` takes new responses as a matrix, with `X`.
+* Rows of Y without any observed value are dropped, with a warning.
+* With missing values, the penalties of the criteria count the observed
+  entries of Y only.
+* The folds of `normal_block_cv()` and the subsamples of
+  `stability_selection()` share one stratification, which changes their
+  draws for a given seed.
 
 * The (V)EM stops on the increment of the objective relative to the
   objective (`NB_control(convergence = )`), with `threshold = 1e-8` by

@@ -336,28 +336,47 @@ design_categories <- function(X) {
   match(rows, unique(rows))
 }
 
+## The strata of the observations, shared by the folds of normal_block_cv()
+## and the subsamples of stability selection: the groups of rows sharing a
+## row of the design when it is categorical (at most n / 2 distinct rows),
+## so that every category is kept; a single stratum otherwise.
+design_strata <- function(X) {
+  design <- design_categories(X)
+  if (max(design) <= nrow(X) / 2) unname(split(seq_len(nrow(X)), design))
+  else list(seq_len(nrow(X)))
+}
+
+## x in a random order (sample(x) would draw from 1:x for a single number)
+shuffle <- function(x) x[sample.int(length(x))]
+
+## fold labels 1..K, balanced within each stratum
+stratified_folds <- function(strata, n, K) {
+  folds <- integer(n)
+  for (g in strata) folds[g] <- shuffle(rep_len(sample.int(K), length(g)))
+  folds
+}
+
+## about `size` rows, drawn in proportion within each stratum
+stratified_subsample <- function(strata, n, size) {
+  sort(unlist(lapply(strata, function(g)
+    g[sample.int(length(g), max(1, round(size * length(g) / n)))])))
+}
+
 ## A subsample of `size` observations for stability selection. It is
 ## stratified on the categories of the design when the design is
 ## categorical, so that every category stays, and redrawn while it leaves a
 ## variable constant or the covariates rank deficient, either of which makes
 ## the fit singular.
 draw_subsample <- function(data, size, max_draws = 100) {
-  n <- data$n
-  design <- design_categories(data$X)
-  stratified <- max(design) <= n / 2
+  strata <- design_strata(data$X)
   usable <- function(rows) {
     Y <- data$Y_original[rows, , drop = FALSE]
     all(apply(Y, 2, function(y) length(unique(y[!is.na(y)])) >= 2)) &&
       qr(data$X[rows, , drop = FALSE])$rank == ncol(data$X)
   }
   for (draw in seq_len(max_draws)) {
-    rows <- if (stratified) {
-      unlist(lapply(split(seq_len(n), design), function(g)
-        g[sample.int(length(g), max(1, round(size * length(g) / n)))]))
-    } else {
-      sample.int(n, size)
-    }
-    if (usable(rows)) return(sort(rows))
+    rows <- stratified_subsample(strata, data$n, size)
+    if (usable(rows)) return(rows)
   }
   stop("Stability selection could not draw a subsample of ", size, " observations in which ",
        "every variable varies and the covariates keep full rank. Give `subsamples` yourself.",

@@ -498,10 +498,18 @@ NormalBlockBase <- R6::R6Class(
     ## variables) when the model has them.
     penalty_groups = function() {
       rbind(private$family_penalty_groups(),
-            if (private$zi) penalty_group("kappa", self$p * self$d0, self$n),
+            if (private$zi) penalty_group("kappa", self$p * self$d0, private$n_per_variable()),
             if (!private$known_clusters) penalty_group("alpha", self$q - 1, self$p))
     },
     family_penalty_groups = function() penalty_group(character(0), integer(0), numeric(0)),
+    ## The observations informing a group of parameters count the observed
+    ## entries of Y only, a zero of a zero-inflated model being an observed
+    ## value: per variable, the geometric mean of their numbers, so that a
+    ## group of nu parameters per variable costs nu * sum_j log(n_j); for the
+    ## parameters shared by every cell, the number of observed cells. Without
+    ## missing values, n and n * p.
+    n_per_variable = function() exp(mean(log(self$data$n_observed))),
+    n_cells = function() sum(self$data$n_observed),
     ## Dimension of the network the EBIC is computed on. Overridden by the
     ## mean-block family, whose network relates the p variables.
     network_dim = function() self$q,
@@ -747,7 +755,11 @@ NormalBlockBase <- R6::R6Class(
     #' and Robin (2008) for SBMs and Keribin et al. (2015) for latent block
     #' models, the cluster proportions are charged `log(p)` (the variables are
     #' the units being clustered), parameters shared by every cell of a block
-    #' `log(n * p)`, and the remaining ones `log(n)`.
+    #' `log(n * p)`, and the remaining ones `log(n)`. With missing values only
+    #' the observed entries count: the number of observed cells instead of
+    #' `n * p`, and for the parameters of each variable the geometric mean of
+    #' the numbers of observed entries of the variables instead of `n`. A zero
+    #' of a zero-inflated model is an observed entry.
     penalty_terms = function() private$penalty_groups(),
     #' @field nb_param number of free parameters in the model, `sum(penalty_terms$nu)`
     nb_param = function() as.integer(sum(private$penalty_groups()$nu)),

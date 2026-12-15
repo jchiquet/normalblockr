@@ -59,7 +59,11 @@ group costs \code{nu * log(N)} in the BIC. As in the ICL of Daudin, Picard
 and Robin (2008) for SBMs and Keribin et al. (2015) for latent block
 models, the cluster proportions are charged \code{log(p)} (the variables are
 the units being clustered), parameters shared by every cell of a block
-\code{log(n * p)}, and the remaining ones \code{log(n)}.}
+\code{log(n * p)}, and the remaining ones \code{log(n)}. With missing values only
+the observed entries count: the number of observed cells instead of
+\code{n * p}, and for the parameters of each variable the geometric mean of
+the numbers of observed entries of the variables instead of \code{n}. A zero
+of a zero-inflated model is an observed entry.}
 
     \item{\code{nb_param}}{number of free parameters in the model, \code{sum(penalty_terms$nu)}}
 

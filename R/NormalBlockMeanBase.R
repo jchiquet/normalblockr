@@ -172,9 +172,9 @@ NormalBlockMeanBase <- R6::R6Class(
     family_penalty_groups = function() {
       cov <- switch(private$res_covariance,
                     "full"      = penalty_group("Omega", self$p + self$n_edges, self$n),
-                    "diagonal"  = penalty_group("noise", self$p, self$n),
-                    "spherical" = penalty_group("noise", 1, self$n * self$p))
-      rbind(penalty_group("B", self$q * self$d, self$n * self$p), cov)
+                    "diagonal"  = penalty_group("noise", self$p, private$n_per_variable()),
+                    "spherical" = penalty_group("noise", 1, private$n_cells()))
+      rbind(penalty_group("B", self$q * self$d, private$n_cells()), cov)
     },
     ## the network relates the p variables (full Sigma only)
     network_dim = function() self$p,

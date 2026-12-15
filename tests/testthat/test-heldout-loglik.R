@@ -54,7 +54,7 @@ test_that("per-observation values add up, and invalid inputs are refused", {
 test_that("normal_block_cv() finds the true q on well-separated variance-block data", {
   d <- NormalBlockData$new(ex$Y, ex$X)
   set.seed(2)
-  cv <- normal_block_cv(d, blocks = 1:5, folds = 3)
+  cv <- normal_block_cv(d, blocks = 1:5, folds = 3, control = NB_control(verbose = FALSE, niter = 2000))
   expect_s3_class(cv, "normal_block_cv")
   expect_equal(cv$q, 1:5)
   ## the log-likelihood plateaus beyond q = 3; the one-SE rule stops there
