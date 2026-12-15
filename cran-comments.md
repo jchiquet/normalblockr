@@ -1,10 +1,6 @@
 ## Submission
 
-normalblockr 1.1.0 is a minor release. It follows the review of the Journal
-of Statistical Software submission describing the package, whose replication
-code requires this version.
-
-Main changes since 1.0.0 (see NEWS.md):
+normalblockr 1.1.0 is a minor release. Main changes since 1.0.0 (see NEWS.md):
 
 * accessors and functions (`n_clusters()`, `clustering()`, `best_model()`,
   `pick_model()`, ...) to explore fitted objects, and new methods
