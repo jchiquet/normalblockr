@@ -19,7 +19,7 @@ testdata <- generate_normal_block_data(
 
 saveRDS(testdata, file = "tests/testthat/testdata/testdata_normal_zi.RDS")
 
-## Zero-inflated mean-block fixture (test-ZINormalBlockMeanUnknownClusters.R).
+## Zero-inflated mean-block fixture (test-ZINormalBlockMean.R).
 ## Frozen because generate_normal_block_mean_data() draws its noise with
 ## MASS::mvrnorm(), whose eigen() decomposition depends on the BLAS/LAPACK:
 ## the same seed gives different data on different machines.

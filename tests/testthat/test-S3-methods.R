@@ -1,6 +1,7 @@
 ###############################################################################
 ## The S3 methods of the models (print, summary, plot, logLik, BIC), for both
-## families, and of the collections (print, summary, logLik, BIC).
+## families, and of the collections (print, summary, plot; logLik() and BIC()
+## of a collection are in test-accessors.R).
 testdata <- readRDS("testdata/testdata_normal.RDS")
 Y <- testdata$Y
 X <- testdata$X
@@ -17,16 +18,13 @@ data_small  <- NormalBlockData$new(ex_small$Y, ex_small$X)
 fast        <- NB_control(niter = 5, threshold = -1, verbose = FALSE)
 collection  <- normal_block(data_small, blocks = 2:4, control = fast)
 
-test_that("logLik.NormalBlockVarBase() returns a well-formed logLik object", {
+test_that("logLik() returns a well-formed logLik object, and BIC() the model's BIC", {
+  expect_equal(BIC(model), model$BIC)
   ll <- logLik(model)
   expect_s3_class(ll, "logLik")
   expect_equal(as.numeric(ll), model$loglik)
   expect_equal(attr(ll, "df"), model$nb_param)
   expect_equal(attr(ll, "nobs"), model$n)
-})
-
-test_that("BIC.NormalBlockVarBase() matches model$BIC", {
-  expect_equal(BIC(model), model$BIC)
 })
 
 test_that("print.NormalBlockVarBase() reports the model type and criteria", {
@@ -53,15 +51,6 @@ test_that("summary.NormalBlockVarBase() returns cluster sizes, edges and density
 test_that("plot.NormalBlockVarBase() returns the underlying ggplot object", {
   p <- plot(model)
   expect_s3_class(p, "ggplot")
-})
-
-test_that("logLik.NormalBlockCollection() and BIC.NormalBlockCollection() return one value per model", {
-  ll  <- logLik(collection)
-  bic <- BIC(collection)
-  expect_length(ll, length(collection$models))
-  expect_length(bic, length(collection$models))
-  expect_equal(ll, collection$criteria$loglik)
-  expect_equal(bic, collection$criteria$BIC)
 })
 
 test_that("collection$loglik raises an informative error instead of silently returning NULL", {

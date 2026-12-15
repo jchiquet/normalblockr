@@ -1,7 +1,7 @@
 ###############################################################################
 ## Mean-block models (NormalBlockMean{Known,Unknown}Clusters): every shape of
 ## Sigma, a penalized full Sigma, the recovery of an unknown clustering, and
-## fixed_tau. See test-cpp-normal-block-mean.R for the numerical accuracy of
+## fixed_tau (also for the zero-inflated class). See test-cpp-normal-block-mean.R for the numerical accuracy of
 ## the recursion.
 ## Frozen fixture (seeds are unreliable inside testthat)
 testdata <- readRDS("testdata/testdata_normal_mean_block.RDS")
@@ -38,11 +38,13 @@ test_that("a penalized full Sigma fits, with or without a known clustering", {
   expect_gt(aricode::ARI(unknown$clustering, get_clusters(C)), 0.8)
 })
 
-test_that("NB_control(fixed_tau = TRUE) leaves tau at its initial value", {
-  init <- NormalBlockMeanUnknownClusters$new(data, q, control = NB_control(verbose = FALSE)
-            )$.__enclos_env__$private$optim_initialize()
-  model <- NormalBlockMeanUnknownClusters$new(data, q,
-             control = NB_control(verbose = FALSE, clustering_init = get_clusters(init$tau)))
-  model$optimize(NB_control(verbose = FALSE, fixed_tau = TRUE))
-  expect_equal(model$var_par$tau, init$tau)
+test_that("NB_control(fixed_tau = TRUE) leaves tau at its initial value, zero-inflated or not", {
+  labels <- get_clusters(C)
+  for (zi in c(FALSE, TRUE)) {
+    model <- normal_block(data, q, model = "mean", zero_inflation = zi,
+                          control = NB_control(verbose = FALSE, fixed_tau = TRUE, clustering_init = labels))
+    expect_equal(unname(model$clustering), labels)
+    init <- clip_probabilities(as_indicator(labels))
+    expect_equal(model$var_par$tau, init / rowSums(init), ignore_attr = TRUE)
+  }
 })
