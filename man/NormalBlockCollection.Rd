@@ -56,15 +56,14 @@ holds and what varies across them}
   optimizes every model (or sub-collection) in the collection
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{NormalBlockCollection$optimize(
-  control = list(niter = 500, threshold = 1e-04, verbose = TRUE)
-)}
+    \preformatted{NormalBlockCollection$optimize(control = self$control)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{control}}{optimization parameters (niter and threshold). When
+      \item{\code{control}}{a list built with \code{\link[=NB_control]{NB_control()}}; by default the one the
+collection was built with. When
 \code{control$clustering_init} is \code{"best_of_inits"}, each leaf model is fit
 via its own \code{best_of_inits()} instead of a plain \code{optimize()}.}
     }

@@ -18,7 +18,9 @@ object of a zero-inflated class (\code{ZINormalBlock...}), with
 \code{zero_inflation = TRUE} is asked for. \code{\link[=fitted]{fitted()}} predicts the missing
 entries from the observed entries of their row. As for the zero-inflated
 models, a mean-block model then has a diagonal or spherical residual
-covariance, and no penalty.
+covariance, and no penalty. Rows of Y without any observed value are
+dropped, with a warning. The penalties of the criteria count the observed
+entries only (see the \code{penalty_terms} field of the models).
 }
 
 \section{Rescaling Y (\code{scale})}{
@@ -98,6 +100,9 @@ for the family default (see \code{for_family()})}
     \item{\code{Y_original}}{the matrix of responses as given, before any rescaling}
 
     \item{\code{has_missing}}{whether Y has missing values}
+
+    \item{\code{n_observed}}{the number of observed (non-missing) entries of each
+variable, zeros included}
   }
   \if{html}{\out{</div>}}
 }
@@ -108,6 +113,7 @@ for the family default (see \code{for_family()})}
     \item \href{#method-NormalBlockData-for_family}{\code{NormalBlockData$for_family()}}
     \item \href{#method-NormalBlockData-subset}{\code{NormalBlockData$subset()}}
     \item \href{#method-NormalBlockData-print}{\code{NormalBlockData$print()}}
+    \item \href{#method-NormalBlockData-is_masked}{\code{NormalBlockData$is_masked()}}
     \item \href{#method-NormalBlockData-ols_fit}{\code{NormalBlockData$ols_fit()}}
     \item \href{#method-NormalBlockData-gaussian_mask}{\code{NormalBlockData$gaussian_mask()}}
     \item \href{#method-NormalBlockData-masked_fit}{\code{NormalBlockData$masked_fit()}}
@@ -218,6 +224,29 @@ values in Y.
     \if{html}{\out{<div class="r">}}
     \preformatted{NormalBlockData$print()}
     \if{html}{\out{</div>}}
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-NormalBlockData-is_masked"></a>}}
+\if{latex}{\out{\hypertarget{method-NormalBlockData-is_masked}{}}}
+\subsection{\code{NormalBlockData$is_masked()}}{
+  Whether a model on these data is fitted with a mask on Y:
+zero-inflated, or with missing values.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{NormalBlockData$is_masked(zero_inflation = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{zero_inflation}}{whether the model is zero-inflated}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    \code{TRUE} or \code{FALSE}
   }
 }
 

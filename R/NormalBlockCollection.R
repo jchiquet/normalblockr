@@ -30,10 +30,11 @@ NormalBlockCollection <- R6::R6Class(
     control = NA,
 
     #' @description optimizes every model (or sub-collection) in the collection
-    #' @param control optimization parameters (niter and threshold). When
+    #' @param control a list built with [NB_control()]; by default the one the
+    #' collection was built with. When
     #' `control$clustering_init` is `"best_of_inits"`, each leaf model is fit
     #' via its own `best_of_inits()` instead of a plain `optimize()`.
-    optimize = function(control = list(niter = 500, threshold = 1e-4, verbose = TRUE)) {
+    optimize = function(control = self$control) {
       boi <- uses_best_of_inits(control)
       self$models <- lapply(self$models, function(model) {
         ## a line rewritten in place only makes sense in a console

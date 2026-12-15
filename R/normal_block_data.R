@@ -39,7 +39,8 @@
 #' @export
 normal_block_data <- function(Y, X = NULL, X0 = NULL, formula = NULL, scale = NULL,
                               zeros = NULL) {
-  Y <- check_numeric_matrix(Y, "Y", allow_na = TRUE)
+  ## Y itself is checked by NormalBlockData$new()
+  if (!(is.matrix(Y) || is.data.frame(Y))) stop_arg("Y", "a numeric matrix", Y)
   if (is.null(X)) X <- matrix(1, nrow(Y), 1, dimnames = list(rownames(Y), "(Intercept)"))
   NormalBlockData$new(Y, X, X0 = X0, formula = formula, scale = scale, zeros = zeros)
 }

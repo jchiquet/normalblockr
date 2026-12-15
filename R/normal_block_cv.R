@@ -57,19 +57,18 @@ normal_block_cv <- function(data, blocks, model = c("var", "mean"), zero_inflati
   if (length(folds) == 1) {
     folds <- check_count(folds, "folds", min = 2)
     if (folds > n) stop("`folds` cannot exceed the number of observations (", n, ").", call. = FALSE)
-    ## stratified on the distinct rows of X when the design is categorical,
-    ## so that every training set sees every category
-    design <- design_categories(data$X)
-    K <- folds
-    folds <- integer(n)
-    if (max(design) <= n / 2) {
-      for (g in unique(design)) folds[design == g] <- sample(rep_len(sample(K), sum(design == g)))
-    } else {
-      folds <- sample(rep_len(seq_len(K), n))
-    }
+    ## stratified on the categories of a categorical design, so that every
+    ## training set sees every category: a category seen once cannot be
+    strata <- design_strata(data$X)
+    if (length(strata) > 1 && any(lengths(strata) == 1))
+      stop("`normal_block_cv()` needs at least two observations of every category of ",
+           "the design: one category of `X` is observed once.", call. = FALSE)
+    folds <- stratified_folds(strata, n, folds)
   }
-  stopifnot("folds must give one label per observation" = length(folds) == n,
-            "at least two folds are needed" = length(unique(folds)) >= 2)
+  if (length(folds) != n || anyNA(folds))
+    stop("`folds` must be a number of folds, or one fold label per observation (", n,
+         "), without missing values.", call. = FALSE)
+  if (length(unique(folds)) < 2) stop("`folds` must define at least two folds.", call. = FALSE)
 
   ## the data of a fold, with the same scale request
   rows_data <- function(rows, k, what) {

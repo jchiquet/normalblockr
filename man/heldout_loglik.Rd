@@ -4,16 +4,20 @@
 \alias{heldout_loglik}
 \title{Held-Out Log-Likelihood of a Normal-Block Model}
 \usage{
-heldout_loglik(x, newdata, per_observation = FALSE, ...)
+heldout_loglik(x, newdata, per_observation = FALSE, X = NULL, ...)
 }
 \arguments{
 \item{x}{a model fitted by \code{\link[=normal_block]{normal_block()}}.}
 
-\item{newdata}{a \link{NormalBlockData} object with the same variables and
-covariates (and zero-inflation covariates) as the training data.}
+\item{newdata}{the new responses, a numeric matrix with the same
+variables as the training data and their covariates in \code{X}; or a
+\link{NormalBlockData} object holding both (and zero-inflation covariates).}
 
 \item{per_observation}{whether to return one value per observation
 rather than their sum.}
+
+\item{X}{the covariates of the new observations, when \code{newdata} is a
+matrix; \code{NULL} for an intercept only.}
 
 \item{...}{not used, only here for S3 compatibility}
 }

@@ -101,7 +101,9 @@ test_that("the functions explain which objects they apply to", {
   expect_error(stability_selection(model), "applies to a collection along a sparsity path")
   mean_model <- normal_block(data, blocks = 3, model = "mean", control = ctrl)
   expect_error(within_block_correlations(mean_model), "applies to a variance-block model")
-  expect_error(heldout_loglik(model, ex$Y), "`newdata` must be a NormalBlockData object")
+  expect_error(heldout_loglik(model, list(ex$Y)), "`newdata` must be a matrix of responses or a NormalBlockData")
+  ## new responses given as a matrix, with their covariates
+  expect_equal(heldout_loglik(model, ex$Y, X = ex$X), heldout_loglik(model, normal_block_data(ex$Y, ex$X)))
 })
 
 test_that("the printed objects point to the accessors, and NormalBlockData prints", {

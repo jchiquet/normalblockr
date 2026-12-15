@@ -267,7 +267,7 @@ get_model <- function(data,
   }
   ## the ZI classes see only some entries of Y: they also fit the models
   ## without zero-inflation on data with missing values
-  masked <- zero_inflation || data$has_missing
+  masked <- data$is_masked(zero_inflation)
   class_name <- paste0(if (masked) "ZI", "NormalBlock", family,
                        if (is.matrix(blocks)) "Known" else "Unknown", "Clusters")
   if (masked) get(class_name)$new(data, blocks, sparsity, control = control, zero_inflation = zero_inflation)

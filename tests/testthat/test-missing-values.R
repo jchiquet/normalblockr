@@ -101,3 +101,40 @@ test_that("zero-inflated models with missing values fit kappa on the observed en
                ignore_attr = TRUE)
   expect_equal(sum(fitted(model)[!miss & Yz == 0]), 0)
 })
+
+test_that("rows without any observed value are dropped, with a warning", {
+  set.seed(4)
+  ex <- generate_normal_block_var_data(n = 40, p = 8, d = 1, q = 2)
+  Y <- ex$Y; rownames(Y) <- paste0("obs", 1:40); Y[c(3, 7), ] <- NA; Y[10, 1] <- NA
+  expect_warning(d <- normal_block_data(Y, ex$X), "2 row\\(s\\) of Y have no observed value and are dropped: obs3, obs7")
+  expect_equal(d$n, 38)
+  expect_equal(nrow(d$X), 38)
+  expect_equal(sum(d$missing), 1)
+  expect_warning(fit <- normal_block(Y, X = ex$X, blocks = 2, control = NB_control(verbose = FALSE)), "dropped")
+  expect_equal(nobs(fit), 38)
+})
+
+test_that("the penalties of the criteria count the observed entries only", {
+  set.seed(5)
+  ex <- generate_normal_block_var_data(n = 50, p = 10, d = 1, q = 2, kappa = rep(0.2, 10))
+  Y <- ex$Y; Y[sample(length(Y), 60)] <- NA
+  n_obs <- colSums(!is.na(Y))
+  ctrl <- NB_control(verbose = FALSE)
+  for (zi in c(FALSE, TRUE)) for (fam in c("var", "mean")) {
+    fit <- normal_block(Y, X = ex$X, blocks = 2, model = fam, zero_inflation = zi, control = ctrl)
+    pen <- fit$penalty_terms
+    rownames(pen) <- pen$group
+    expect_equal(pen["noise", "N"], exp(mean(log(n_obs))))
+    if (fam == "var") expect_equal(pen["B", "N"], exp(mean(log(n_obs))))
+    else expect_equal(pen["B", "N"], sum(n_obs))
+    if (zi) expect_equal(pen["kappa", "N"], exp(mean(log(n_obs))))
+    expect_equal(pen["alpha", "N"], 10)
+    ## the penalty sums nu * log(N) over the groups
+    expect_equal(sum(pen$nu * log(pen$N)), fit$penalty)
+  }
+  ## without missing values: n and n * p, zero-inflated or not (zeros are observed)
+  fit <- normal_block(ex$Y, X = ex$X, blocks = 2, model = "mean", zero_inflation = TRUE, control = ctrl)
+  pen <- fit$penalty_terms; rownames(pen) <- pen$group
+  expect_equal(pen["noise", "N"], 50)
+  expect_equal(pen["B", "N"], 500)
+})

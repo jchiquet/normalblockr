@@ -66,6 +66,18 @@ into it, hence a test tolerance relative to the objective.
 (Fixed before the release: zero-inflated spherical models started from
 per-variable variances; they now start from the pooled masked estimate.)
 
+## Missing values and stratification (1.1.0 review, decided 2026-12-15)
+
+- Rows of Y without any observed value are dropped by `NormalBlockData$new()`,
+  with a warning (they counted in n).
+- The penalties count the observed entries only: the number of observed
+  cells for the parameters shared by every cell, and for the parameters of
+  each variable its number of observed entries (`penalty_terms` reports the
+  geometric mean). A zero of a zero-inflated model is an observed value, so
+  ZI models without missing values are unchanged.
+- One stratification (`design_strata()`) for the CV folds and the StARS
+  subsamples; the draws of a given seed changed (accepted).
+
 ## Model-selection criteria (1.0.0, #55, checked in #59)
 
 - **Per-group BIC penalties** `sum nu_g log N_g`, after Daudin, Picard &

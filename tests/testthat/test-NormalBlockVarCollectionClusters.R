@@ -145,3 +145,31 @@ test_that("refine() discards a candidate whose trial fit fails instead of aborti
   kept  <- model$.__enclos_env__$private$trial_fits(list(good, bad, good$clone()), 2)
   expect_length(kept, 2)
 })
+
+test_that("refine() fits its candidates with the collection's own control", {
+  set.seed(1)
+  ex <- generate_normal_block_var_data(n = 60, p = 12, d = 1, q = 3)
+  set.seed(1)
+  coll <- normal_block(ex$Y, X = ex$X, blocks = 2:5,
+                       control = NB_control(verbose = FALSE, niter = 50, threshold = 1e-9))
+  for (m in coll$models) {
+    p <- m$.__enclos_env__$private
+    expect_true(p$relative)
+    expect_equal(p$threshold, 1e-9)
+    expect_equal(p$niter_max, 50)
+  }
+})
+
+test_that("an unknown clustering into as many clusters as variables starts from singletons", {
+  set.seed(1)
+  ex <- generate_normal_block_var_data(n = 60, p = 8, d = 1, q = 2)
+  for (fam in c("var", "mean")) {
+    ## nearly as many clusters as variables converge slowly: a loose threshold
+    m <- normal_block(ex$Y, X = ex$X, blocks = 8, model = fam,
+                      control = NB_control(verbose = FALSE, threshold = 1e-4))
+    expect_equal(m$q, 8L)
+    coll <- normal_block(ex$Y, X = ex$X, blocks = 7:8, model = fam,
+                         control = NB_control(verbose = FALSE, threshold = 1e-4, clustering_init = "ward2"))
+    expect_equal(n_clusters(coll), c(7, 8))
+  }
+})

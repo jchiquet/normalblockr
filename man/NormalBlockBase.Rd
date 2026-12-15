@@ -59,7 +59,11 @@ group costs \code{nu * log(N)} in the BIC. As in the ICL of Daudin, Picard
 and Robin (2008) for SBMs and Keribin et al. (2015) for latent block
 models, the cluster proportions are charged \code{log(p)} (the variables are
 the units being clustered), parameters shared by every cell of a block
-\code{log(n * p)}, and the remaining ones \code{log(n)}.}
+\code{log(n * p)}, and the remaining ones \code{log(n)}. With missing values only
+the observed entries count: the number of observed cells instead of
+\code{n * p}, and for the parameters of each variable the geometric mean of
+the numbers of observed entries of the variables instead of \code{n}. A zero
+of a zero-inflated model is an observed entry.}
 
     \item{\code{nb_param}}{number of free parameters in the model, \code{sum(penalty_terms$nu)}}
 
@@ -206,16 +210,13 @@ rather than recomputing a fresh heuristic initialization. Set by
   calls optimization (EM or heuristic) and updates relevant fields
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{NormalBlockBase$optimize(
-  control = list(niter = 500, threshold = 1e-04, fixed_point_niter = 5),
-  warn = TRUE
-)}
+    \preformatted{NormalBlockBase$optimize(control = NB_control(verbose = FALSE), warn = TRUE)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{control}}{a list for controlling the optimization process}
+      \item{\code{control}}{a list built with \code{\link[=NB_control]{NB_control()}}}
       \item{\code{warn}}{whether to warn when the (V)EM stops at the \code{niter} cap
 without reaching \code{threshold} (see \code{private$warn_if_not_converged()}).
 Set to \code{FALSE} for deliberately-truncated trial fits (cheap candidate
@@ -246,7 +247,7 @@ as \code{candidates_split()}/\code{candidates_merge()}), and only the
   inits = private$default_inits,
   trial_niter = 10,
   max_training = 2,
-  control = list(niter = 500, threshold = 1e-04, fixed_point_niter = 5)
+  control = NB_control(verbose = FALSE)
 )}
     \if{html}{\out{</div>}}
   }

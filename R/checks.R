@@ -67,16 +67,6 @@ check_numeric_matrix <- function(x, arg = deparse(substitute(x)), allow_na = FAL
   x
 }
 
-# a NormalBlockData object
-check_data <- function(data, arg = "data") {
-  if (inherits(data, "NormalBlockData")) return(invisible(data))
-  if (is.matrix(data) || is.data.frame(data))
-    stop("`", arg, "` must be a NormalBlockData object, not ", describe_value(data),
-         ". Build it with normal_block_data(Y, X), X holding the covariates ",
-         "(omitted for an intercept only).", call. = FALSE)
-  stop_arg(arg, "a NormalBlockData object", data)
-}
-
 # a list built by NB_control()
 check_control <- function(control, arg = "control") {
   if (!(is.list(control) && all(names(formals(NB_control)) %in% names(control))))

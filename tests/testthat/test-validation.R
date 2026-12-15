@@ -18,9 +18,9 @@ test_that("NormalBlockData validates its inputs", {
 
 test_that("NormalBlockVarKnownClusters validates the clustering matrix C", {
   data <- NormalBlockData$new(ex$Y, ex$X)
-  expect_error(NormalBlockVarKnownClusters$new(data, C = as.data.frame(ex$parameters$C)), "must be a matrix")
-  C_empty <- ex$parameters$C
-  C_empty[, 2] <- 0
+  expect_error(NormalBlockVarKnownClusters$new(data, C = as.data.frame(ex$parameters$C)), "`C` must be a p x q indicator matrix")
+  expect_error(NormalBlockVarKnownClusters$new(data, C = ex$parameters$C[-1, ]), "`C` must have one row per variable")
+  C_empty <- cbind(ex$parameters$C, 0)
   expect_error(NormalBlockVarKnownClusters$new(data, C = C_empty), "empty clusters")
 })
 

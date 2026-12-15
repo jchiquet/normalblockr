@@ -42,7 +42,7 @@ NormalBlockBase <- R6::R6Class(
       private$approx <- control$heuristic
       private$zi <- zero_inflation
       ## the entries of Y the Gaussian part sees, when not all of them are
-      private$masked <- zero_inflation || data$has_missing
+      private$masked <- data$is_masked(zero_inflation)
       if (private$masked) private$mask <- data$gaussian_mask(zero_inflation)
 
       ## control$clustering_init is either the name of a clustering heuristic
@@ -139,7 +139,7 @@ NormalBlockBase <- R6::R6Class(
     },
 
     #' @description calls optimization (EM or heuristic) and updates relevant fields
-    #' @param control a list for controlling the optimization process
+    #' @param control a list built with [NB_control()]
     #' @param warn whether to warn when the (V)EM stops at the `niter` cap
     #' without reaching `threshold` (see `private$warn_if_not_converged()`).
     #' Set to `FALSE` for deliberately-truncated trial fits (cheap candidate
@@ -147,8 +147,7 @@ NormalBlockBase <- R6::R6Class(
     #' warm-start probe in [NormalBlockCollectionSparsity]) where stopping at
     #' the cap is expected and not a sign of trouble.
     #' @return optimizes the model and updates its parameters
-    optimize = function(control = list(niter = 500, threshold = 1e-4,
-                                       fixed_point_niter = 5), warn = TRUE) {
+    optimize = function(control = NB_control(verbose = FALSE), warn = TRUE) {
       control$threshold  <- convergence_threshold(control, penalized = isTRUE(self$sparsity > 0))
       private$niter_max  <- control$niter
       private$threshold  <- control$threshold
@@ -177,7 +176,7 @@ NormalBlockBase <- R6::R6Class(
     #' object; reassign the result (`model <- model$best_of_inits()`).
     best_of_inits = function(inits = private$default_inits,
                              trial_niter = 10, max_training = 2,
-                             control = list(niter = 500, threshold = 1e-4, fixed_point_niter = 5)) {
+                             control = NB_control(verbose = FALSE)) {
       stopifnot(
         "best_of_inits() only applies to an unknown clustering: a known one has no initialization to choose" =
           !private$known_clusters,
@@ -499,10 +498,18 @@ NormalBlockBase <- R6::R6Class(
     ## variables) when the model has them.
     penalty_groups = function() {
       rbind(private$family_penalty_groups(),
-            if (private$zi) penalty_group("kappa", self$p * self$d0, self$n),
+            if (private$zi) penalty_group("kappa", self$p * self$d0, private$n_per_variable()),
             if (!private$known_clusters) penalty_group("alpha", self$q - 1, self$p))
     },
     family_penalty_groups = function() penalty_group(character(0), integer(0), numeric(0)),
+    ## The observations informing a group of parameters count the observed
+    ## entries of Y only, a zero of a zero-inflated model being an observed
+    ## value: per variable, the geometric mean of their numbers, so that a
+    ## group of nu parameters per variable costs nu * sum_j log(n_j); for the
+    ## parameters shared by every cell, the number of observed cells. Without
+    ## missing values, n and n * p.
+    n_per_variable = function() exp(mean(log(self$data$n_observed))),
+    n_cells = function() sum(self$data$n_observed),
     ## Dimension of the network the EBIC is computed on. Overridden by the
     ## mean-block family, whose network relates the p variables.
     network_dim = function() self$q,
@@ -539,8 +546,9 @@ NormalBlockBase <- R6::R6Class(
     # keep their own, different, already-tested initialization path).
 
     ## Control list for the deliberately-truncated trial fits of
-    ## best_of_inits()/candidates_split()/candidates_merge(). fixed_point_niter
-    ## is only read by the mean-block family; the variance-block one ignores it.
+    ## best_of_inits()/candidates_split()/candidates_merge(): a few iterations
+    ## to rank the candidates, whatever the stopping rule of the final fits.
+    ## fixed_point_niter is only read by the mean-block family.
     trial_control = function(trial_niter) {
       list(niter = trial_niter, threshold = 1e-4, fixed_point_niter = 5)
     },
@@ -684,6 +692,8 @@ NormalBlockBase <- R6::R6Class(
     ),
 
     heuristic_clustering = function(R) {
+      ## as many clusters as variables: one variable per cluster
+      if (self$q >= ncol(R)) return(as_indicator(seq_len(ncol(R))))
       clustering <- private$clustering_methods[[private$clustering_approx]](R, self$q)
       if (length(unique(clustering)) < self$q) {
         ## ward2's hclust()/cutree() always yields exactly q groups (modulo
@@ -745,7 +755,11 @@ NormalBlockBase <- R6::R6Class(
     #' and Robin (2008) for SBMs and Keribin et al. (2015) for latent block
     #' models, the cluster proportions are charged `log(p)` (the variables are
     #' the units being clustered), parameters shared by every cell of a block
-    #' `log(n * p)`, and the remaining ones `log(n)`.
+    #' `log(n * p)`, and the remaining ones `log(n)`. With missing values only
+    #' the observed entries count: the number of observed cells instead of
+    #' `n * p`, and for the parameters of each variable the geometric mean of
+    #' the numbers of observed entries of the variables instead of `n`. A zero
+    #' of a zero-inflated model is an observed entry.
     penalty_terms = function() private$penalty_groups(),
     #' @field nb_param number of free parameters in the model, `sum(penalty_terms$nu)`
     nb_param = function() as.integer(sum(private$penalty_groups()$nu)),

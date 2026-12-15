@@ -10,12 +10,11 @@ as_indicator <- function(clustering) {
   Z
 }
 
-# Validates a known clustering: a p x q indicator matrix without empty column
+# Validates a known clustering: a p x q indicator matrix without empty
+# column (the matrix case of check_blocks(), for the constructors)
 check_known_clustering <- function(C, p) {
-  stopifnot("C must be a matrix" = is.matrix(C),
-            "C must have one row per variable (column of Y)" = nrow(C) == p,
-            "There cannot be empty clusters" = ncol(C) > 0 && min(colSums(C)) > 0)
-  invisible(C)
+  if (!is.matrix(C)) stop_arg("C", "a p x q indicator matrix", C)
+  check_blocks(C, p, "C")
 }
 
 # keeps variational probabilities (tau) away from the {0, 1} boundaries, NaN
@@ -217,16 +216,20 @@ spectral_clustering_path <- function(R, q_list) {
 # fallback in heuristic_clustering().
 clustering_path_for_collection <- function(R, q_list, method) {
   if (!is.character(method) || length(method) != 1) return(NULL)
-  path <- switch(method,
-                 "sbm"      = sbm_clustering_path(R, q_list),
-                 "ward2"    = ward2_clustering_path(R, q_list),
-                 "spectral" = spectral_clustering_path(R, q_list),
-                 "kmeans"   = kmeans_clustering_path(R, q_list),
+  ## as many clusters as variables: one variable per cluster, no heuristic
+  heur <- q_list[q_list < ncol(R)]
+  path <- if (length(heur) == 0) list() else switch(method,
+                 "sbm"      = sbm_clustering_path(R, heur),
+                 "ward2"    = ward2_clustering_path(R, heur),
+                 "spectral" = spectral_clustering_path(R, heur),
+                 "kmeans"   = kmeans_clustering_path(R, heur),
                  NULL)
   if (is.null(path)) return(NULL)
   lapply(stats::setNames(seq_along(q_list), q_list), function(i) {
-    cl <- path[[i]]
-    if (length(unique(cl)) == q_list[i]) cl else method
+    q <- q_list[i]
+    if (q >= ncol(R)) return(seq_len(ncol(R)))
+    cl <- path[[match(q, heur)]]
+    if (length(unique(cl)) == q) cl else method
   })
 }
 
@@ -242,7 +245,7 @@ clustering_path_for_family <- function(mydata, q_list, family = c("var", "mean")
   if (!is.character(method) || length(method) != 1) return(NULL)
   if (!method %in% c("sbm", "ward2", "spectral", "kmeans")) return(NULL)
 
-  masked <- zero_inflation || mydata$has_missing
+  masked <- mydata$is_masked(zero_inflation)
   R <- if (family == "var") {
     if (masked) mydata$masked_fit(zero_inflation)$R else mydata$ols_fit()$R
   } else {
@@ -333,28 +336,47 @@ design_categories <- function(X) {
   match(rows, unique(rows))
 }
 
+## The strata of the observations, shared by the folds of normal_block_cv()
+## and the subsamples of stability selection: the groups of rows sharing a
+## row of the design when it is categorical (at most n / 2 distinct rows),
+## so that every category is kept; a single stratum otherwise.
+design_strata <- function(X) {
+  design <- design_categories(X)
+  if (max(design) <= nrow(X) / 2) unname(split(seq_len(nrow(X)), design))
+  else list(seq_len(nrow(X)))
+}
+
+## x in a random order (sample(x) would draw from 1:x for a single number)
+shuffle <- function(x) x[sample.int(length(x))]
+
+## fold labels 1..K, balanced within each stratum
+stratified_folds <- function(strata, n, K) {
+  folds <- integer(n)
+  for (g in strata) folds[g] <- shuffle(rep_len(sample.int(K), length(g)))
+  folds
+}
+
+## about `size` rows, drawn in proportion within each stratum
+stratified_subsample <- function(strata, n, size) {
+  sort(unlist(lapply(strata, function(g)
+    g[sample.int(length(g), max(1, round(size * length(g) / n)))])))
+}
+
 ## A subsample of `size` observations for stability selection. It is
 ## stratified on the categories of the design when the design is
 ## categorical, so that every category stays, and redrawn while it leaves a
 ## variable constant or the covariates rank deficient, either of which makes
 ## the fit singular.
 draw_subsample <- function(data, size, max_draws = 100) {
-  n <- data$n
-  design <- design_categories(data$X)
-  stratified <- max(design) <= n / 2
+  strata <- design_strata(data$X)
   usable <- function(rows) {
     Y <- data$Y_original[rows, , drop = FALSE]
     all(apply(Y, 2, function(y) length(unique(y[!is.na(y)])) >= 2)) &&
       qr(data$X[rows, , drop = FALSE])$rank == ncol(data$X)
   }
   for (draw in seq_len(max_draws)) {
-    rows <- if (stratified) {
-      unlist(lapply(split(seq_len(n), design), function(g)
-        g[sample.int(length(g), max(1, round(size * length(g) / n)))]))
-    } else {
-      sample.int(n, size)
-    }
-    if (usable(rows)) return(sort(rows))
+    rows <- stratified_subsample(strata, data$n, size)
+    if (usable(rows)) return(rows)
   }
   stop("Stability selection could not draw a subsample of ", size, " observations in which ",
        "every variable varies and the covariates keep full rank. Give `subsamples` yourself.",

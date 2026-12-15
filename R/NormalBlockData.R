@@ -24,7 +24,9 @@
 #' `zero_inflation = TRUE` is asked for. [fitted()] predicts the missing
 #' entries from the observed entries of their row. As for the zero-inflated
 #' models, a mean-block model then has a diagonal or spherical residual
-#' covariance, and no penalty.
+#' covariance, and no penalty. Rows of Y without any observed value are
+#' dropped, with a warning. The penalties of the criteria count the observed
+#' entries only (see the `penalty_terms` field of the models).
 #' @section Rescaling Y (`scale`):
 #' Each column of Y can be divided by its own standard deviation before
 #' fitting. `scale = NULL` (the default) leaves the choice to the model
@@ -119,6 +121,17 @@ NormalBlockData <- R6::R6Class(
       stopifnot("Y and X must have the same number of rows" = (nrow(Y) == nrow(X)))
       stopifnot("scale must be NULL, TRUE or FALSE" =
                   is.null(scale) || (is.logical(scale) && length(scale) == 1 && !is.na(scale)))
+      ## rows without any observed value carry no information: dropped
+      empty <- which(rowSums(!is.na(Y)) == 0)
+      if (length(empty) > 0) {
+        warning(length(empty), " row(s) of Y have no observed value and are dropped",
+                if (!is.null(rownames(Y))) paste0(": ", paste(rownames(Y)[empty], collapse = ", ")),
+                ".", call. = FALSE)
+        Y <- Y[-empty, , drop = FALSE]
+        X <- X[-empty, , drop = FALSE]
+        if (!is.null(X0) && nrow(X0) == nrow(Y) + length(empty)) X0 <- X0[-empty, , drop = FALSE]
+        if (is.matrix(zeros) && nrow(zeros) == nrow(Y) + length(empty)) zeros <- zeros[-empty, , drop = FALSE]
+      }
       constant <- if (check_constant) which(apply(Y, 2, function(y) length(unique(y[!is.na(y)])) < 2))
                   else integer(0)
       if (length(constant) > 0) {
@@ -234,6 +247,12 @@ NormalBlockData <- R6::R6Class(
       invisible(self)
     },
 
+    #' @description Whether a model on these data is fitted with a mask on Y:
+    #' zero-inflated, or with missing values.
+    #' @param zero_inflation whether the model is zero-inflated
+    #' @return `TRUE` or `FALSE`
+    is_masked = function(zero_inflation = FALSE) isTRUE(zero_inflation) || self$has_missing,
+
     #' @description Ordinary-least-squares fit of Y on X, with its residuals
     #' and their covariance. Computed once and memoized.
     #' @return a list with `B` (d x p), `R` (n x p residuals) and `Sigma`
@@ -336,6 +355,9 @@ NormalBlockData <- R6::R6Class(
     #' @field Y_original the matrix of responses as given, before any rescaling
     Y_original = function() private$args$Y,
     #' @field has_missing whether Y has missing values
-    has_missing = function() any(self$missing == 1)
+    has_missing = function() any(self$missing == 1),
+    #' @field n_observed the number of observed (non-missing) entries of each
+    #' variable, zeros included
+    n_observed = function() colSums(1 - self$missing)
   )
 )
