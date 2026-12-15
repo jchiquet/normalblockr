@@ -4,7 +4,7 @@
 \alias{heldout_loglik}
 \title{Held-Out Log-Likelihood of a Normal-Block Model}
 \usage{
-heldout_loglik(x, newdata, per_observation = FALSE, ...)
+heldout_loglik(x, newdata, per_observation = FALSE, X = NULL, ...)
 }
 \arguments{
 \item{x}{a model fitted by \code{\link[=normal_block]{normal_block()}}.}
@@ -16,10 +16,10 @@ variables as the training data and their covariates in \code{X}; or a
 \item{per_observation}{whether to return one value per observation
 rather than their sum.}
 
-\item{...}{not used, only here for S3 compatibility}
-
 \item{X}{the covariates of the new observations, when \code{newdata} is a
 matrix; \code{NULL} for an intercept only.}
+
+\item{...}{not used, only here for S3 compatibility}
 }
 \value{
 the held-out log-likelihood, or a vector of \code{newdata$n} values.

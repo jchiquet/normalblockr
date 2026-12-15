@@ -400,9 +400,9 @@ within_block_correlations.NormalBlockVarBase <- function(x, ...) x$within_block_
 #' model <- normal_block(train, blocks = 3, control = NB_control(verbose = FALSE))
 #' heldout_loglik(model, test)
 #' @export
-heldout_loglik <- function(x, newdata, per_observation = FALSE, ...) UseMethod("heldout_loglik")
+heldout_loglik <- function(x, newdata, per_observation = FALSE, X = NULL, ...) UseMethod("heldout_loglik")
 #' @export
-heldout_loglik.default <- function(x, newdata, per_observation = FALSE, ...)
+heldout_loglik.default <- function(x, newdata, per_observation = FALSE, X = NULL, ...)
   stop_no_method("heldout_loglik", x, "a model fitted by normal_block()")
 #' @export
 heldout_loglik.NormalBlockBase <- function(x, newdata, per_observation = FALSE, X = NULL, ...) {
