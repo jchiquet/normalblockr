@@ -26,8 +26,9 @@ v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://cran.r-project
 > vignettes](https://jchiquet.github.io/normalblockr/articles/) for a
 > comprehensive introduction.
 
-Two model families are reached through the same
-`normal_block()`/`NormalBlockData` interface:
+Two model families are reached through the same function,
+`normal_block()`, which takes the matrix of responses and, optionally,
+of covariates:
 
 - **Normal-Block-Var** (`model = "var"`, the default): variables are
   clustered by their covariance,
@@ -88,7 +89,7 @@ set.seed(1)
 data(brca_rppa)
 Y    <- as.matrix(brca_rppa$expr)
 X    <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
-data <- NormalBlockData$new(Y, X)
+data <- normal_block_data(Y, X)
 ```
 
 ### Known clusters
@@ -194,8 +195,7 @@ stations, where seven in ten entries are exact zeros.
 data(onema)
 X_zi    <- model.matrix(~ 1 + temperature_med, data = onema$covariates)
 Y_zi    <- log(1 + onema$biomass)
-data_zi <- NormalBlockData$new(Y_zi, X_zi)
-m_zi    <- normal_block(data_zi, blocks = 2:8, zero_inflation = TRUE)
+m_zi    <- normal_block(Y_zi, X = X_zi, blocks = 2:8, zero_inflation = TRUE)
 ```
 
     Fitting a collection of zero-inflated diagonal normal-block-var models over q 

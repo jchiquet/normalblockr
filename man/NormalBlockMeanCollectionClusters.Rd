@@ -11,7 +11,7 @@ clustering heuristic is computed once for the whole collection.
 }
 \examples{
 ex <- generate_normal_block_mean_data(n = 50, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 models <- normal_block(data, blocks = 2:5, model = "mean")
 plot(models, criteria = c("BIC", "ICL"))
 best_model(models)

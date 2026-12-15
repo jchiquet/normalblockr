@@ -33,7 +33,7 @@ knitr::opts_chunk$set(
 
 > **normalblockr** fits Gaussian models with a latent clustering of the variables. The Normal-Block model[^1] is a Gaussian graphical model that clusters variables by how they *covary* and, building on the graphical lasso[^2], infers a network of statistical dependencies *between clusters* rather than between individual variables. A complementary family clusters variables by how they *respond* to covariates. The package fits both by (variational) EM, with tools for model selection, visualization and diagnostics. See [the vignettes](https://jchiquet.github.io/normalblockr/articles/) for a comprehensive introduction.
 
-Two model families are reached through the same `normal_block()`/`NormalBlockData` interface:
+Two model families are reached through the same function, `normal_block()`, which takes the matrix of responses and, optionally, of covariates:
 
 - **Normal-Block-Var** (`model = "var"`, the default): variables are clustered by their covariance, $Y_i = B^\top X_i + C W_i + \varepsilon_i$ with a latent $W_i \sim \mathcal N(0, \Omega^{-1})$ shared within a cluster; $\Omega$ is the network between clusters.
 - **Normal-Block-Mean** (`model = "mean"`): variables are clustered by their response to the covariates. All variables of a cluster share one regression profile, $\mu_i = C B^\top X_i$ with $B$ of size $d \times q$ instead of $d \times p$; the residual covariance is diagonal (the default), spherical, or full.
@@ -76,7 +76,7 @@ set.seed(1)
 data(brca_rppa)
 Y    <- as.matrix(brca_rppa$expr)
 X    <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
-data <- NormalBlockData$new(Y, X)
+data <- normal_block_data(Y, X)
 ```
 
 ### Known clusters
@@ -123,8 +123,7 @@ For data with an excess of exact zeros beyond what a plain Normal model would re
 data(onema)
 X_zi    <- model.matrix(~ 1 + temperature_med, data = onema$covariates)
 Y_zi    <- log(1 + onema$biomass)
-data_zi <- NormalBlockData$new(Y_zi, X_zi)
-m_zi    <- normal_block(data_zi, blocks = 2:8, zero_inflation = TRUE)
+m_zi    <- normal_block(Y_zi, X = X_zi, blocks = 2:8, zero_inflation = TRUE)
 best_model(m_zi, "ICL")
 ```
 

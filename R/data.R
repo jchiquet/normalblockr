@@ -47,7 +47,7 @@
 #' @examples
 #' expr <- brca_rppa$expr
 #' X <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
-#' nb_data <- NormalBlockData$new(expr, X)
+#' nb_data <- normal_block_data(expr, X)
 #' table(brca_rppa$gene_annotation$go_bp_term)
 "brca_rppa"
 
@@ -93,7 +93,7 @@
 #' @examples
 #' Y <- log(1 + onema$biomass)
 #' X <- model.matrix(~ 1, data = onema$covariates)
-#' nb_data <- NormalBlockData$new(Y, X)
+#' nb_data <- normal_block_data(Y, X)
 #' \donttest{
 #' ## zero-inflated fits; ward2 initializations suit abundance data
 #' out <- normal_block(nb_data, 2:6, zero_inflation = TRUE,
@@ -141,7 +141,7 @@
 #' used to derive `entropies`/`terms`).
 #' @examples
 #' Y <- log(1 + university$frequencies[, university$terms])
-#' nb_data <- NormalBlockData$new(Y, X = matrix(1, nrow(Y), 1))
+#' nb_data <- normal_block_data(Y, X = matrix(1, nrow(Y), 1))
 #' \donttest{
 #' out <- normal_block(nb_data, 2:6, control = NB_control(verbose = FALSE))
 #' best_model(out, "ICL")

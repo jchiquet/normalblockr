@@ -39,7 +39,7 @@
 #' @seealso [normal_block_collections]
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 #' isNB(model)
 #' n_clusters(model)
@@ -73,7 +73,7 @@ isNB <- function(object) inherits(object, "NormalBlockBase")
 #' cross-validation.
 #' @examples
 #' ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-#' data <- NormalBlockData$new(ex$Y, ex$X)
+#' data <- normal_block_data(ex$Y, ex$X)
 #' fits <- normal_block(data, blocks = 2:5, control = NB_control(verbose = FALSE))
 #' criteria(fits)
 #' pick_model(fits, q = 3)
