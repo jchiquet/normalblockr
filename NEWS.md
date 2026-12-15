@@ -2,13 +2,8 @@
 
 ## New features
 
-* `normal_block()`, `normal_block_cv()` and `normal_block_sequential()` take
-  the matrix of responses directly, with the covariates in a new `X`
-  argument (an intercept only by default): `normal_block(Y, X = X, blocks =
-  2:10)`. The new function `normal_block_data(Y, X = NULL, ...)` prepares
-  the data once for several analyses, which then share the computations
-  that do not depend on the number of clusters; it replaces
-  `NormalBlockData$new()` in the documentation, which still works.
+* The fitting functions take the responses directly, with a new `X`
+  argument; `normal_block_data()` prepares the data for several analyses.
 * Accessors for fitted objects: `n_clusters()`, `clustering()`,
   `memberships()`, `cluster_sizes()`, `n_edges()`, `criteria()`; and
   functions for the R6 methods meant for users: `best_model()`,
