@@ -122,3 +122,16 @@ test_that("with an unknown clustering, the held-out log-likelihood is that of th
     expect_equal(known$heldout_loglik(d), unknown$heldout_loglik(d))
   }
 })
+
+test_that("normal_block_cv() needs two observations per category, and valid folds", {
+  set.seed(1)
+  ex <- generate_normal_block_var_data(n = 60, p = 12, d = 1, q = 3)
+  g  <- factor(c(rep("a", 57), "b", "c", "d"))
+  expect_error(normal_block_cv(ex$Y, X = model.matrix(~ g), blocks = 2:3, folds = 3),
+               "two observations of every category")
+  expect_error(normal_block_cv(ex$Y, X = ex$X, blocks = 2:3, folds = c(NA, rep(1:3, 20)[-1])),
+               "without missing values")
+  g2 <- factor(c(rep("a", 54), rep(c("b", "c", "d"), each = 2)))
+  set.seed(1)
+  expect_s3_class(normal_block_cv(ex$Y, X = model.matrix(~ g2), blocks = 2:3, folds = 3), "normal_block_cv")
+})
