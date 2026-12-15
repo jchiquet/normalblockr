@@ -80,13 +80,13 @@ with fewer than two variables.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">ex</span>   <span class="op">&lt;-</span> <span class="fu"><a href="generate_normal_block_var_data.html">generate_normal_block_var_data</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">50</span>, p <span class="op">=</span> <span class="fl">20</span>, d <span class="op">=</span> <span class="fl">1</span>, q <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va"><a href="NormalBlockData.html">NormalBlockData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">3</span>, control <span class="op">=</span> <span class="fu"><a href="NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">within_block_correlations</span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   block size  mean_cor   min_cor prop_negative model_cor</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1    9 0.7907023 0.6558468             0 0.7117577</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2    8 0.8412372 0.7718702             0 0.7595548</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3    3 0.9165017 0.8978405             0 0.7682712</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1    8 0.8373893 0.7680969             0 0.7766317</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2    5 0.8832950 0.8267054             0 0.8372967</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3    7 0.8611557 0.7522365             0 0.8318704</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -59,16 +59,16 @@ the transformation used by Tan et al. (2015).
 
 ``` r
 Y <- log(1 + university$frequencies[, university$terms])
-nb_data <- NormalBlockData$new(Y, X = matrix(1, nrow(Y), 1))
+nb_data <- normal_block_data(Y, X = matrix(1, nrow(Y), 1))
 # \donttest{
 out <- normal_block(nb_data, 2:6, control = NB_control(verbose = FALSE))
 best_model(out, "ICL")
 #> A diagonal normal-block-var model with 6 unknown clusters.
 #> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>       226 6      15        0 -71159.72 142319.4 143717.7 143717.7 143771.4
+#>       226 6      15        0 -71111.98   142224 143622.2 143622.2 143675.9
 #>  niter
-#>     10
+#>     81
 #> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()

@@ -109,7 +109,7 @@ and a variance-block cluster.</p></li>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">ex</span>   <span class="op">&lt;-</span> <span class="fu"><a href="generate_normal_block_mean_data.html">generate_normal_block_mean_data</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">80</span>, p <span class="op">=</span> <span class="fl">20</span>, d <span class="op">=</span> <span class="fl">1</span>, q <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va"><a href="NormalBlockData.html">NormalBlockData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fit</span>  <span class="op">&lt;-</span> <span class="fu"><a href="normal_block_sequential.html">normal_block_sequential</a></span><span class="op">(</span><span class="va">data</span>, blocks_mean <span class="op">=</span> <span class="fl">3</span>, blocks_var <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">fit</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A sequential mean-then-variance normal-block fit</span>
@@ -118,7 +118,7 @@ and a variance-block cluster.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                         unknown clusters</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   variance-block stage: 2 clusters -- diagonal normal-block-var model with 2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                         unknown clusters</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ARI between the two partitions: 0.212 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ARI between the two partitions: -0.004 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   (near 0 means the two structures are unrelated, as is usual)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ===========================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> * Each stage: stage(x, "mean"), stage(x, "var")</span>
@@ -129,41 +129,41 @@ and a variance-block cluster.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A diagonal normal-block-mean model with 3 unknown clusters.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        25 3       0        0 -3598.931 7197.862 7313.627 7324.935 7313.627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        25 3       0        0 -2075.268 4150.536 4266.301 4268.803 4266.301</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  niter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> * Cluster sizes: 0, 5, 15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> * Cluster sizes: 7, 4, 9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> * Network: 0 edge(s), density = 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Variance-block stage, fitted on the residuals of the first one</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A diagonal normal-block-var model with 2 unknown clusters.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        44 2       1        0 -2188.703 4377.407 4568.829 4568.831 4570.216</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        44 2       1        0 -2067.906 4135.812 4327.235 4327.237 4328.621</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  niter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     18</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==========================================================================</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> * Cluster sizes: 12, 8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> * Cluster sizes: 11, 9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> * Network: 1 edge(s), density = 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ARI between the two partitions: 0.212 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ARI between the two partitions: -0.004 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          [,1]     [,2]     [,3]     [,4]     [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 4.732146 6.144918 6.031051 6.483936 4.558748</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 6.439058 9.326133 9.259541 9.043457 6.944582</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 5.781892 2.887602 2.429770 6.857645 1.674079</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 1.361932 3.746721 3.792814 2.366700 3.052507</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 4.393807 9.228920 9.359636 6.852269 7.168741</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] 6.122284 3.775394 3.341381 7.432873 2.355783</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              [,1]      [,2]       [,3]       [,4]         [,5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,]  0.249860367 0.5216253 0.06606148 0.04993111 0.0001535562</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.656561357 3.0981180 0.59150506 0.57588123 0.5316831427</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,]  0.509785195 2.3916310 0.46442618 0.44888344 0.4055787179</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] -0.007863854 1.5785520 0.56979058 0.55759731 0.5511868876</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] -1.186861054 1.9164764 1.56696089 1.56684639 1.6934839750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,]  0.439329078 2.1875213 0.44041623 0.42506133 0.3838255910</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           [,1]        [,2]       [,3]       [,4]        [,5]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.6566314  0.67018867 -0.5080338 -3.5280771 -1.91040444</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2,] 0.5834975 -1.04170007  2.9793979  1.1981778  0.23898460</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] 0.9114131  0.70000643  0.2215302  0.5693067  1.28356743</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] 0.6018396 -0.78584974  0.6720955  0.2862734  1.30899667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] 2.0377567 -0.91646382  1.5496824  1.2898926  1.23509059</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] 1.7006116  0.05468537  0.7293547 -1.3523581 -0.05795454</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             [,1]       [,2]         [,3]        [,4]        [,5]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,]  0.99426106 -0.9441742 -0.164335515 -0.27564969  1.18853636</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2,]  0.07635806  0.3039909 -0.987358395 -0.62273699 -0.09588864</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3,] -0.03677026  0.1529511  0.461335440 -0.01678776 -0.74036672</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4,] -0.19740367 -0.1673149 -0.001732243  0.20829625 -0.40959415</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5,] -1.88847530  0.9108520 -0.024931624  0.09214629  0.48629052</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6,] -0.13664738 -0.4694956  0.986638347 -0.48164106 -0.04877507</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/nobs.html" class="external-link">nobs</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 80</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></span>

@@ -19,7 +19,8 @@ normal_block_sequential(
   crit = c("ICL", "BIC"),
   zero_inflation = FALSE,
   control_mean = NB_control(verbose = FALSE),
-  control_var = NB_control(verbose = FALSE)
+  control_var = NB_control(verbose = FALSE),
+  X = NULL
 )
 ```
 
@@ -27,9 +28,12 @@ normal_block_sequential(
 
 - data:
 
-  a
+  the responses Y: a numeric n x p matrix (or a data frame of numeric
+  columns), with the covariates in `X`; or a
   [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
-  object
+  object, built by
+  [`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md),
+  holding both.
 
 - blocks_mean:
 
@@ -64,6 +68,14 @@ normal_block_sequential(
 
   control list for the variance-block stage
 
+- X:
+
+  the covariates (a numeric n x d matrix) when `data` is a matrix of
+  responses; `NULL` (the default) for an intercept only. Not used when
+  `data` is a
+  [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
+  object.
+
 ## Value
 
 an object of class `normal_block_sequential`, a list with the fitted
@@ -81,7 +93,7 @@ This is a heuristic two-stage estimator, not a joint model.
 
 ``` r
 ex   <- generate_normal_block_mean_data(n = 80, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 fit  <- normal_block_sequential(data, blocks_mean = 3, blocks_var = 2)
 fit
 #> A sequential mean-then-variance normal-block fit
@@ -90,7 +102,7 @@ fit
 #>                         unknown clusters
 #>   variance-block stage: 2 clusters -- diagonal normal-block-var model with 2
 #>                         unknown clusters
-#>   ARI between the two partitions: -0.04 
+#>   ARI between the two partitions: 0.008 
 #>   (near 0 means the two structures are unrelated, as is usual)
 #> ===========================================================================
 #> * Each stage: stage(x, "mean"), stage(x, "var")

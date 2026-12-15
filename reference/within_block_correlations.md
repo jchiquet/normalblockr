@@ -33,11 +33,11 @@ with fewer than two variables.
 
 ``` r
 ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 within_block_correlations(model)
 #>   block size  mean_cor   min_cor prop_negative model_cor
-#> 1     1    9 0.7907023 0.6558468             0 0.7117577
-#> 2     2    8 0.8412372 0.7718702             0 0.7595548
-#> 3     3    3 0.9165017 0.8978405             0 0.7682712
+#> 1     1    8 0.8373893 0.7680969             0 0.7766317
+#> 2     2    5 0.8832950 0.8267054             0 0.8372967
+#> 3     3    7 0.8611557 0.7522365             0 0.8318704
 ```

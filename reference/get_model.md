@@ -21,12 +21,14 @@ get_model(
 
 - data:
 
-  a
+  the responses Y: a numeric n x p matrix (or a data frame of numeric
+  columns), with the covariates in `X`; or a
   [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
-  object, holding the responses (Y, n x p), possibly with missing
-  values, and the covariates (X, n x d). Missing values are handled by
-  the zero-inflation mechanism, hence a zero-inflated class for the
-  model (see the section "Missing values" of
+  object, built by
+  [`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md),
+  holding both. Y may have missing values, handled by the zero-inflation
+  mechanism, hence a zero-inflated class for the model (see the section
+  "Missing values" of
   [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)).
 
 - blocks:

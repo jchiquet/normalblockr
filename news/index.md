@@ -4,6 +4,10 @@
 
 ### New features
 
+- The fitting functions take the responses directly, with a new `X`
+  argument;
+  [`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md)
+  prepares the data for several analyses.
 - Accessors for fitted objects:
   [`n_clusters()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),
   [`clustering()`](https://jchiquet.github.io/normalblockr/reference/accessors.md),

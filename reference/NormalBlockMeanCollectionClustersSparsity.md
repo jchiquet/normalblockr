@@ -50,7 +50,7 @@ The objects of this class are cloneable with this method.
 
 ``` r
 ex <- generate_normal_block_mean_data(n = 60, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 models <- normal_block(data, blocks = 2:4, sparsity = TRUE, model = "mean",
                        control = NB_control(n_sparsity_penalties = 4))
 #> Fitting a collection of full normal-block-mean models over q and sparsity penalties 
@@ -62,9 +62,9 @@ best_model(models, "BIC")
 #> A full normal-block-mean model with 3 unknown clusters.
 #> ==========================================================================
 #>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>        75 3      50     0.21 -1556.738 3113.476 3427.342 3428.273 3726.915
+#>        79 3      54    0.212 -1555.015  3110.03 3440.273 3441.061 3763.812
 #>  niter
-#>      7
+#>      6
 #> ==========================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()

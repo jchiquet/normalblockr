@@ -146,7 +146,7 @@ A named list of parameters to pass to
 
 ``` r
 ex_data <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex_data$Y, ex_data$X)
+data <- normal_block_data(ex_data$Y, ex_data$X)
 ## silent fits, without the split and merge search
 ctrl <- NB_control(verbose = FALSE, refine = FALSE)
 collection <- normal_block(data, blocks = 2:4, control = ctrl)

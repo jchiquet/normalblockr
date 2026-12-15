@@ -42,8 +42,8 @@ the held-out log-likelihood, or a vector of `newdata$n` values.
 
 ``` r
 ex    <- generate_normal_block_var_data(n = 80, p = 20, d = 1, q = 3)
-train <- NormalBlockData$new(ex$Y[1:60, ], ex$X[1:60, , drop = FALSE])
-test  <- NormalBlockData$new(ex$Y[61:80, ], ex$X[61:80, , drop = FALSE])
+train <- normal_block_data(ex$Y[1:60, ], ex$X[1:60, , drop = FALSE])
+test  <- normal_block_data(ex$Y[61:80, ], ex$X[61:80, , drop = FALSE])
 model <- normal_block(train, blocks = 3, control = NB_control(verbose = FALSE))
 heldout_loglik(model, test)
 #> [1] -674.3379

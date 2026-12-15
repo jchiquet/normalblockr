@@ -75,15 +75,15 @@ parameters, including the zero-inflation probabilities `kappa`) and
 
 ``` r
 ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 model <- normal_block(data, blocks = 3, control = NB_control(verbose = FALSE))
 isNB(model)
 #> [1] TRUE
 n_clusters(model)
 #> [1] 3
 criteria(model)
-#>   nb_param q n_edges sparsity   loglik deviance      BIC      ICL     EBIC
-#> 1       48 3       3        0 -592.485  1184.97 1370.915 1370.915 1377.506
+#>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
+#> 1       48 3       3        0 -603.1541 1206.308 1392.253 1392.253 1398.844
 #>   niter
-#> 1     9
+#> 1    12
 ```

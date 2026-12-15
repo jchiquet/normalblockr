@@ -66,7 +66,8 @@ compares models of different families, shapes of Sigma or scalings.</p>
 <span>  zero_inflation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  sparsity <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  folds <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>  control <span class="op">=</span> <span class="fu"><a href="NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  control <span class="op">=</span> <span class="fu"><a href="NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>  X <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -75,7 +76,9 @@ compares models of different families, shapes of Sigma or scalings.</p>
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>a <a href="NormalBlockData.html">NormalBlockData</a> object</p></dd>
+<dd><p>the responses Y: a numeric n x p matrix (or a data frame of
+numeric columns), with the covariates in <code>X</code>; or a <a href="NormalBlockData.html">NormalBlockData</a>
+object, built by <code><a href="normal_block_data.html">normal_block_data()</a></code>, holding both.</p></dd>
 
 
 <dt id="arg-blocks">blocks<a class="anchor" aria-label="anchor" href="#arg-blocks"></a></dt>
@@ -100,6 +103,12 @@ rows of the design X when it is categorical (e.g. a factor coded by
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
 <dd><p>a list of controls, see <code><a href="NB_control.html">NB_control()</a></code></p></dd>
 
+
+<dt id="arg-x">X<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>the covariates (a numeric n x d matrix) when <code>data</code> is a matrix
+of responses; <code>NULL</code> (the default) for an intercept only. Not used when
+<code>data</code> is a <a href="NormalBlockData.html">NormalBlockData</a> object.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -117,7 +126,7 @@ tends to over-select.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">ex</span>   <span class="op">&lt;-</span> <span class="fu"><a href="generate_normal_block_var_data.html">generate_normal_block_var_data</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">60</span>, p <span class="op">=</span> <span class="fl">15</span>, d <span class="op">=</span> <span class="fl">1</span>, q <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va"><a href="NormalBlockData.html">NormalBlockData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">ex</span><span class="op">$</span><span class="va">Y</span>, <span class="va">ex</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cv</span> <span class="op">&lt;-</span> <span class="fu">normal_block_cv</span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">4</span>, folds <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cv</span></span></span>
@@ -125,7 +134,7 @@ tends to over-select.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  q    loglik       se</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  2 -1779.414 45.86249</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  3 -1631.190 35.83964</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4 -1610.395 33.03521</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4 -1610.395 33.03559</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Best: q = 3 (one-standard-error rule; maximum at q = 4)</span>
 </code></pre></div>
     </div>

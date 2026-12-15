@@ -81,7 +81,7 @@ own mean expression level before looking for structure in what’s left.
 
 Y            <- as.matrix(brca_rppa$expr)
 X_subtype    <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
-data_subtype <- NormalBlockData$new(Y, X_subtype)
+data_subtype <- normal_block_data(Y, X_subtype)
 ```
 
 ## A known clustering of the proteins

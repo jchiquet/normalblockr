@@ -13,6 +13,8 @@ or select the number of clusters by cross-validation
   : Cross-Validated Log-Likelihood of Normal-Block Models
 - [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)
   : Control Parameters for Normal-Block Models
+- [`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md)
+  : Prepare the Data of a Normal-Block Model
 - [`NormalBlockData`](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
   : Data Container for Normal-Block Models
 

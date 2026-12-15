@@ -61,7 +61,7 @@ essentially no information for clustering anyway).
 ``` r
 Y <- log(1 + onema$biomass)
 X <- model.matrix(~ 1, data = onema$covariates)
-nb_data <- NormalBlockData$new(Y, X)
+nb_data <- normal_block_data(Y, X)
 # \donttest{
 ## zero-inflated fits; ward2 initializations suit abundance data
 out <- normal_block(nb_data, 2:6, zero_inflation = TRUE,

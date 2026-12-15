@@ -68,7 +68,7 @@ known, and the variational lower bound maximized when it is not.
 data(brca_rppa)
 Y <- as.matrix(brca_rppa$expr)
 X <- model.matrix(~ 0 + PAM50_SUBTYPE, data = brca_rppa$covariates)
-nb_data <- NormalBlockData$new(Y, X)
+nb_data <- normal_block_data(Y, X)
 dim(Y)
 #> [1] 346 163
 table(brca_rppa$covariates$PAM50_SUBTYPE)

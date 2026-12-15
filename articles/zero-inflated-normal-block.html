@@ -174,7 +174,7 @@ has its own logistic regression coefficients
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">b_{0,j}</annotation></semantics></math>
 on a zero-inflation design matrix
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
-(the <code>X0</code> argument of <code>NormalBlockData$new()</code>), so
+(the <code>X0</code> argument of <code><a href="../reference/normal_block_data.html">normal_block_data()</a></code>), so
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
 can in general vary across both samples and variables. By default, as in
 this vignette, <code>X0</code> is left unspecified and defaults to an
@@ -257,16 +257,16 @@ biomasses only.</p>
 <div class="section level2">
 <h2 id="preparing-the-data">Preparing the data<a class="anchor" aria-label="anchor" href="#preparing-the-data"></a>
 </h2>
-<p>As in the general vignette, observations and covariates are wrapped
-in a <code>NormalBlockData</code> object. We log-transform the (always
+<p>As in the general vignette, observations and covariates are prepared
+once with <code><a href="../reference/normal_block_data.html">normal_block_data()</a></code>. We log-transform the (always
 non-negative) biomass and correct for one covariate, the median water
 temperature at each station:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">1</span> <span class="op">+</span> <span class="va">temperature_med</span>, data <span class="op">=</span> <span class="va">onema</span><span class="op">$</span><span class="va">covariates</span><span class="op">)</span></span>
 <span><span class="va">Y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">onema</span><span class="op">$</span><span class="va">biomass</span><span class="op">)</span></span>
-<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va"><a href="../reference/NormalBlockData.html">NormalBlockData</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">Y</span>, <span class="va">X</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">Y</span>, <span class="va">X</span><span class="op">)</span></span></code></pre></div>
 <p>No separate zero-inflation design matrix is supplied here, so
-<code>NormalBlockData</code> defaults <code>X0</code> to an
+<code><a href="../reference/normal_block_data.html">normal_block_data()</a></code> defaults <code>X0</code> to an
 intercept-only column: each species gets its own zero-inflation
 probability
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\kappa_j</annotation></semantics></math>,

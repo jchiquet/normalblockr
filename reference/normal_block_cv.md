@@ -21,7 +21,8 @@ normal_block_cv(
   zero_inflation = FALSE,
   sparsity = 0,
   folds = 5,
-  control = NB_control(verbose = FALSE)
+  control = NB_control(verbose = FALSE),
+  X = NULL
 )
 ```
 
@@ -29,9 +30,12 @@ normal_block_cv(
 
 - data:
 
-  a
+  the responses Y: a numeric n x p matrix (or a data frame of numeric
+  columns), with the covariates in `X`; or a
   [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
-  object
+  object, built by
+  [`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md),
+  holding both.
 
 - blocks:
 
@@ -62,6 +66,14 @@ normal_block_cv(
   a list of controls, see
   [`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)
 
+- X:
+
+  the covariates (a numeric n x d matrix) when `data` is a matrix of
+  responses; `NULL` (the default) for an intercept only. Not used when
+  `data` is a
+  [NormalBlockData](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
+  object.
+
 ## Value
 
 an object of class `normal_block_cv`: a data frame with one row per
@@ -77,7 +89,7 @@ maximum; `best_max` is the maximum itself, which tends to over-select.
 
 ``` r
 ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 set.seed(1)
 cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
 cv
@@ -85,6 +97,6 @@ cv
 #>  q    loglik       se
 #>  2 -1779.414 45.86249
 #>  3 -1631.190 35.83964
-#>  4 -1610.395 33.03521
+#>  4 -1610.395 33.03559
 #> Best: q = 3 (one-standard-error rule; maximum at q = 4)
 ```

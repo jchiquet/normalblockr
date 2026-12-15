@@ -74,7 +74,7 @@ for the network itself.
 
 ``` r
 ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 fits <- normal_block(data, blocks = 2:4, control = NB_control(verbose = FALSE))
 n_clusters(fits)
 #> [1] 2 3 4

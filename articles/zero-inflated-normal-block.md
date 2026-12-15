@@ -78,16 +78,17 @@ noise.
 $`\kappa_{ij} = \mathrm{logit}^{-1}(x_{0,i}^\top b_{0,j})`$: each
 variable $`j`$ has its own logistic regression coefficients $`b_{0,j}`$
 on a zero-inflation design matrix $`X_0`$ (the `X0` argument of
-`NormalBlockData$new()`), so $`\kappa`$ can in general vary across both
-samples and variables. By default, as in this vignette, `X0` is left
-unspecified and defaults to an intercept-only column: $`x_{0,i}`$ is
-then the same constant for every station, so $`\kappa_{ij}`$ collapses
-to a single probability per species, $`\kappa_j`$. Since an
-intercept-only logistic regression’s fitted probability is just the
-response’s empirical mean, $`\kappa_j`$ turns out to be exactly that
-species’ empirical proportion of zeros. Supplying a non-trivial `X0`
-(e.g. some of the same environmental covariates used in `X`) would
-instead let a species’ propensity to be absent vary across stations.
+[`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md)),
+so $`\kappa`$ can in general vary across both samples and variables. By
+default, as in this vignette, `X0` is left unspecified and defaults to
+an intercept-only column: $`x_{0,i}`$ is then the same constant for
+every station, so $`\kappa_{ij}`$ collapses to a single probability per
+species, $`\kappa_j`$. Since an intercept-only logistic regression’s
+fitted probability is just the response’s empirical mean, $`\kappa_j`$
+turns out to be exactly that species’ empirical proportion of zeros.
+Supplying a non-trivial `X0` (e.g. some of the same environmental
+covariates used in `X`) would instead let a species’ propensity to be
+absent vary across stations.
 
 Unlike $`B`$, $`\Omega`$ and the clustering, which are refined together
 by the variational EM recursion below, $`\kappa`$ (equivalently,
@@ -155,22 +156,24 @@ Normal-Block model to focus on describing the positive biomasses only.
 
 ## Preparing the data
 
-As in the general vignette, observations and covariates are wrapped in a
-`NormalBlockData` object. We log-transform the (always non-negative)
-biomass and correct for one covariate, the median water temperature at
-each station:
+As in the general vignette, observations and covariates are prepared
+once with
+[`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md).
+We log-transform the (always non-negative) biomass and correct for one
+covariate, the median water temperature at each station:
 
 ``` r
 
 X <- model.matrix(~ 1 + temperature_med, data = onema$covariates)
 Y <- log(1 + onema$biomass)
-data <- NormalBlockData$new(Y, X)
+data <- normal_block_data(Y, X)
 ```
 
 No separate zero-inflation design matrix is supplied here, so
-`NormalBlockData` defaults `X0` to an intercept-only column: each
-species gets its own zero-inflation probability $`\kappa_j`$, estimated
-independently of the covariates (see
+[`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md)
+defaults `X0` to an intercept-only column: each species gets its own
+zero-inflation probability $`\kappa_j`$, estimated independently of the
+covariates (see
 [`?NormalBlockData`](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
 to instead let $`\kappa`$ depend on covariates through `X0`).
 

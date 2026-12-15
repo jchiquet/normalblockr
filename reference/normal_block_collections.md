@@ -45,7 +45,7 @@ to select the number of clusters by cross-validation.
 
 ``` r
 ex   <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
-data <- NormalBlockData$new(ex$Y, ex$X)
+data <- normal_block_data(ex$Y, ex$X)
 fits <- normal_block(data, blocks = 2:5, control = NB_control(verbose = FALSE))
 criteria(fits)
 #>   nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
