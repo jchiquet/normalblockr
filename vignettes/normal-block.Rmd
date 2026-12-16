@@ -192,7 +192,7 @@ When the number of clusters is unknown, `normal_block()` can be given a range of
 my_NB_unknown <- normal_block(data = my_data,
                               blocks = 2:8)
 ```
-Each model of the collection is first fitted from its own initial clustering (a $k$-means on the residuals, see `NB_control()`), then the whole collection is polished by `refine()`: for every $q$, it tries to split a cluster of the model with $q-1$ clusters and to merge two clusters of the model with $q+1$, and keeps a candidate when it lowers the deviance. Since the models are nested, a deviance that increases with $q$ signals a poor local optimum: `print()` reports such cases (`deviance_violations`).
+Each model of the collection is first fitted from its own initial clustering (a $k$-means on the residuals, see `NB_control()`), then the whole collection is polished by `refine()`: for every $q$, it tries to split a cluster of the model with $q-1$ clusters and to merge two clusters of the model with $q+1$, and keeps a candidate when it lowers the deviance. Since the models are nested, a deviance that increases with $q$ signals a poor local optimum, or, beyond the number of clusters the data support, the gap between the ELBO and the log-likelihood, which grows with $q$. `print()` reports such cases (`deviance_violations`).
 
 ```{r, simulation1-NB3-print}
 my_NB_unknown

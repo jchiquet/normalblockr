@@ -63,5 +63,32 @@ test_that("deviance_violations lists the q whose deviance exceeds the previous o
   co$models[[i3]] <- bad
   skip_if_not(bad$deviance > co$models[[which(co$q_list == 2)]]$deviance)
   expect_true(3 %in% co$deviance_violations)
-  expect_match(paste(capture.output(print(co)), collapse = "\n"), "deviance increases with q at q = 3")
+  printed <- paste(capture.output(print(co)), collapse = "\n")
+  expect_match(printed, "deviance increases with q at q = 3")
+  ## a variance-block collection is fitted on an ELBO, whose gap to the
+  ## log-likelihood grows with q: the warning names this cause as well
+  expect_true(co$models[[1]]$variational)
+  expect_match(printed, "variational approximation")
+})
+
+test_that("the objective is an ELBO for an unknown clustering, except for diagonal or spherical mean-block models", {
+  testdata <- readRDS("testdata/testdata_normal.RDS")
+  d <- NormalBlockData$new(testdata$Y, testdata$X)
+  ctrl <- NB_control(verbose = FALSE)
+  C <- model.matrix(~ 0 + factor(rep(1:2, length.out = ncol(testdata$Y))))
+  expect_true(NormalBlockVarUnknownClusters$new(d, 2, control = ctrl)$variational)
+  expect_false(NormalBlockVarKnownClusters$new(d, C, control = ctrl)$variational)
+  expect_false(NormalBlockMeanUnknownClusters$new(d, 2, control = ctrl)$variational)
+  expect_true(NormalBlockMeanUnknownClusters$new(d, 2, control = NB_control(verbose = FALSE, noise_covariance = "full"))$variational)
+  ## an exact objective: the warning keeps to local optima
+  co <- normal_block(d, blocks = 1:3, model = "mean", control = ctrl)
+  set.seed(2)
+  random <- sample(rep(1:3, length.out = ncol(testdata$Y)))
+  bad <- NormalBlockMeanUnknownClusters$new(d, 3, control = NB_control(verbose = FALSE, clustering_init = random))
+  bad$optimize(control = modifyList(ctrl, list(niter = 1, threshold = -1)), warn = FALSE)
+  co$models[[which(co$q_list == 3)]] <- bad
+  skip_if_not(3 %in% co$deviance_violations)
+  printed <- paste(capture.output(print(co)), collapse = "\n")
+  expect_match(printed, "poor local optimum")
+  expect_no_match(printed, "variational approximation")
 })

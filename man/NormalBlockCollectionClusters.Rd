@@ -25,7 +25,11 @@ family.
 
     \item{\code{deviance_violations}}{the values of q whose deviance is higher
 than at the previous q of the collection. The models being nested, each
-one signals a poor local optimum, which \code{refine()} can repair.}
+one signals a poor local optimum, which \code{refine()} can repair, or, when
+the objective is an ELBO, more clusters than the data support: the gap
+between the ELBO and the log-likelihood grows with q, and the fits whose
+clusters are all occupied can then be worse than a fit with an empty
+cluster.}
   }
   \if{html}{\out{</div>}}
 }

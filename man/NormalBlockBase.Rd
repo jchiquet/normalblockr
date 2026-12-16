@@ -36,6 +36,10 @@ mean-block (\link{NormalBlockMeanBase}) model families.
 
     \item{\code{zero_inflation}}{whether the model is zero-inflated}
 
+    \item{\code{variational}}{whether the objective is an ELBO rather than the
+log-likelihood: an unknown clustering, for a variance-block model or a
+mean-block model with a full covariance}
+
     \item{\code{q}}{number of blocks}
 
     \item{\code{n_edges}}{number of edges of the network (non null coefficient of the sparse precision matrix Omega)}
