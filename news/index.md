@@ -19,6 +19,14 @@
   standing for the zeros given through `zeros` changed the fit
   ([\#103](https://github.com/jchiquet/normalblockr/issues/103)).
 
+### Minor improvements
+
+- The warning of [`print()`](https://rdrr.io/r/base/print.html) on a
+  collection over q whose deviance increases with q now also names, for
+  the models fitted on an ELBO, more clusters than the data support: the
+  gap between the ELBO and the log-likelihood grows with q. A new
+  `variational` field tells these models.
+
 ### Documentation
 
 - The zero-inflated vignette is rewritten. It presents the zero-inflated

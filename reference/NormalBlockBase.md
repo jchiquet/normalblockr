@@ -42,6 +42,12 @@ model families.
 
   whether the model is zero-inflated
 
+- `variational`:
+
+  whether the objective is an ELBO rather than the log-likelihood: an
+  unknown clustering, for a variance-block model or a mean-block model
+  with a full covariance
+
 - `q`:
 
   number of blocks
