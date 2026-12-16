@@ -1,7 +1,7 @@
 Package: normalblockr
 Type: Package
 Title: Gaussian Models with Latent Clustering of Variables
-Version: 1.1.0
+Version: 1.1.0.9000
 Authors@R: c(
   person("Jeanne", "Tous", role = "aut", email = "jeanne.tous@inrae.fr"),
   person("Julien", "Chiquet", role = c("aut", "cre"), email = "julien.chiquet@inrae.fr",
@@ -59,4 +59,4 @@ Suggests:
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

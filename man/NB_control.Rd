@@ -65,8 +65,7 @@ unknown blocks: a heuristic name ("ward2", "kmeans", "sbm" or
 "spectral"), an actual clustering (a vector of labels or a p x q indicator
 matrix, or a list of either per q for a collection), or "best_of_inits" to
 try several heuristics per model and keep the best-ELBO fit (see
-\link{NormalBlockBase}'s \code{best_of_inits()}; not supported with \code{sparsity = TRUE}). Default \code{NULL}, i.e. "kmeans" for both model families; "ward2"
-can work better on zero-inflated abundance data.}
+\link{NormalBlockBase}'s \code{best_of_inits()}; not supported with \code{sparsity = TRUE}). Default \code{NULL}, i.e. "kmeans" for both model families.}
 
 \item{verbose}{whether to print the progress of the optimization.}
 
