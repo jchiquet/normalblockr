@@ -43,10 +43,9 @@ NormalBlockVarUnknownClusters <- R6::R6Class(
       if (anyNA(private$C)) # if no initial clustering provided
         private$C <- private$heuristic_clustering(reg_res$R)
       private$C <- clip_probabilities(private$C)
-      Sigmaq    <- private$heuristic_Sigmaq_from_Sigma(reg_res$Sigma)
-      Omega    <- private$get_Omega(Sigmaq)
-      dm1       <- private$dm1_from_residuals(reg_res$R)
-      list(B = reg_res$B, Omega = Omega, dm1 = dm1,
+      init      <- private$init_Sigmaq_dm1(reg_res$Sigma, dm1 = private$dm1_from_residuals(reg_res$R))
+      Omega    <- private$get_Omega(init$Sigmaq)
+      list(B = reg_res$B, Omega = Omega, dm1 = init$dm1,
            C = private$C, alpha = colMeans(private$C))
     },
 
