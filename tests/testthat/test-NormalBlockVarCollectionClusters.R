@@ -169,7 +169,7 @@ test_that("an unknown clustering into as many clusters as variables starts from 
                       control = NB_control(verbose = FALSE, threshold = 1e-4))
     expect_equal(m$q, 8L)
     coll <- normal_block(ex$Y, X = ex$X, blocks = 7:8, model = fam,
-                         control = NB_control(verbose = FALSE, threshold = 1e-4, clustering_init = "ward2"))
+                         control = NB_control(verbose = FALSE, threshold = 1e-4))
     expect_equal(n_clusters(coll), c(7, 8))
   }
 })

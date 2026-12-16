@@ -63,9 +63,7 @@ holds and what varies across them}
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{control}}{a list built with \code{\link[=NB_control]{NB_control()}}; by default the one the
-collection was built with. When
-\code{control$clustering_init} is \code{"best_of_inits"}, each leaf model is fit
-via its own \code{best_of_inits()} instead of a plain \code{optimize()}.}
+collection was built with.}
     }
     \if{html}{\out{</div>}}
   }

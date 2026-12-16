@@ -51,24 +51,3 @@ test_that("get_model() builds the model without fitting it", {
   expect_false(isNB(data))
 })
 
-test_that("best_of_inits applies to unknown clusterings only, and not to sparsity paths", {
-  boi <- NB_control(verbose = FALSE, clustering_init = "best_of_inits")
-  ## an unknown clustering: the best of the heuristics after short trial runs
-  set.seed(1)
-  best <- normal_block(data, blocks = 2, control = boi)
-  expect_s3_class(best, "NormalBlockVarUnknownClusters")
-  loglik_by_init <- sapply(c("kmeans", "ward2", "spectral"), function(init) {
-    set.seed(1)
-    normal_block(data, 2, control = NB_control(verbose = FALSE, clustering_init = init))$loglik
-  })
-  expect_gte(best$loglik, min(loglik_by_init) - 1e-6)
-  ## a known clustering is simply optimized
-  set.seed(1); known <- normal_block(data, blocks = C, control = boi)
-  set.seed(1); plain <- normal_block(data, blocks = C, control = NB_control(verbose = FALSE))
-  expect_s3_class(known, "NormalBlockVarKnownClusters")
-  expect_equal(known$loglik, plain$loglik)
-  expect_error(plain$best_of_inits(), "only applies to an unknown clustering")
-  expect_error(normal_block(data, blocks = 2, sparsity = TRUE, control = boi), "not supported together with sparsity")
-  heuristic <- get_model(data, 2, control = NB_control(verbose = FALSE, heuristic = TRUE))
-  expect_error(heuristic$best_of_inits(), "requires \\(V\\)EM inference")
-})

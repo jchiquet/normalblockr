@@ -158,45 +158,6 @@ NormalBlockBase <- R6::R6Class(
       invisible(self)
     },
 
-    #' @description Try several clustering-initialization heuristics and keep
-    #' the best-ELBO converged fit (see [NB_control()]'s `clustering_init`
-    #' for the heuristics and the rationale behind the default). Every
-    #' candidate is first screened with a short `trial_niter` run (same idea
-    #' as `candidates_split()`/`candidates_merge()`), and only the
-    #' `max_training` best-screened ones are fully retrained with `control`.
-    #' @param inits vector of clustering-heuristic names to try; defaults to
-    #' the model family's own preferred order (`private$default_inits`)
-    #' @param trial_niter number of (V)EM iterations used to cheaply screen
-    #' every candidate in `inits` before fully retraining the best few
-    #' @param max_training how many of the screened candidates (best `loglik`
-    #' after `trial_niter` iterations) get fully retrained with `control`
-    #' @param control `optimize()` control list (`niter`/`threshold`) used
-    #' for the final full retraining of the `max_training` best candidates
-    #' @return a new, already-optimized model. Does not mutate the current
-    #' object; reassign the result (`model <- model$best_of_inits()`).
-    best_of_inits = function(inits = private$default_inits,
-                             trial_niter = 10, max_training = 2,
-                             control = NB_control(verbose = FALSE)) {
-      stopifnot(
-        "best_of_inits() only applies to an unknown clustering: a known one has no initialization to choose" =
-          !private$known_clusters,
-        "best_of_inits() requires (V)EM inference (not the heuristic-only mode, see NB_control(heuristic = ))" =
-          !private$approx,
-        "best_of_inits() only applies when the initial clustering is inferred by a heuristic (see NB_control(clustering_init = ))" =
-          !is.na(private$clustering_approx)
-      )
-      candidates <- map(inits, function(init) {
-        cand <- self$clone()
-        cand$update(clustering_init = init)
-        cand$optimize(private$trial_control(trial_niter), warn = FALSE)
-        cand
-      })
-      ibest <- order(map_dbl(candidates, "loglik"), decreasing = TRUE)[1:min(max_training, length(candidates))]
-      best_candidates <- candidates[ibest]
-      map(best_candidates, function(cand) cand$optimize(control, warn = FALSE))
-      best_candidates[[which.max(map_dbl(best_candidates, "loglik"))]]
-    },
-
     #' @description Seed this model's starting parameters from another,
     #' already-optimized model of the same family and q, instead of a fresh
     #' heuristic clustering. Used by the sparsity paths to warm-start each
@@ -546,7 +507,7 @@ NormalBlockBase <- R6::R6Class(
     # keep their own, different, already-tested initialization path).
 
     ## Control list for the deliberately-truncated trial fits of
-    ## best_of_inits()/candidates_split()/candidates_merge(): a few iterations
+    ## candidates_split()/candidates_merge(): a few iterations
     ## to rank the candidates, whatever the stopping rule of the final fits.
     ## fixed_point_niter is only read by the mean-block family.
     trial_control = function(trial_niter) {
@@ -681,14 +642,10 @@ NormalBlockBase <- R6::R6Class(
     ## Registry of clustering heuristics turning the residuals R (n x p) into
     ## an initial clustering of the p variables into self$q groups, selected
     ## by NB_control(clustering_init = ...); kmeans is the default.
-    ## spectral clusters the eigenvectors of cov(R) (top q, each row rescaled
-    ## to unit L2 norm, the classic Ng-Jordan-Weiss normalization).
     ## Each one is the collection-level path (R/utils.R) for a single q.
     clustering_methods = list(
       kmeans   = function(R, q) kmeans_clustering_path(R, q)[[1]],
-      ward2    = function(R, q) ward2_clustering_path(R, q)[[1]],
-      sbm      = function(R, q) sbm_clustering_path(R, q)[[1]],
-      spectral = function(R, q) spectral_clustering_path(R, q)[[1]]
+      sbm      = function(R, q) sbm_clustering_path(R, q)[[1]]
     ),
 
     heuristic_clustering = function(R) {
@@ -696,10 +653,9 @@ NormalBlockBase <- R6::R6Class(
       if (self$q >= ncol(R)) return(as_indicator(seq_len(ncol(R))))
       clustering <- private$clustering_methods[[private$clustering_approx]](R, self$q)
       if (length(unique(clustering)) < self$q) {
-        ## ward2's hclust()/cutree() always yields exactly q groups (modulo
-        ## exact tied merge heights), making it a robust fallback whenever
-        ## the chosen heuristic collapses to fewer than q clusters.
-        clustering <- private$clustering_methods$ward2(R, self$q)
+        ## a Ward tree cut at q always yields q groups (modulo exact tied
+        ## merge heights): the fallback when a heuristic collapses
+        clustering <- stats::cutree(ward2_tree(R), self$q)
       }
       C <- as_indicator(clustering)
       if (min(colSums(C)) < 1) warning("Initialization failed to place elements in each cluster")

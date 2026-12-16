@@ -61,11 +61,12 @@ initial value (\code{clustering_init}) during the optimization; used to refit
 a sparsity path with its clustering held fixed (stability selection).}
 
 \item{clustering_init}{how to obtain the initial clustering of the q
-unknown blocks: a heuristic name ("ward2", "kmeans", "sbm" or
-"spectral"), an actual clustering (a vector of labels or a p x q indicator
-matrix, or a list of either per q for a collection), or "best_of_inits" to
-try several heuristics per model and keep the best-ELBO fit (see
-\link{NormalBlockBase}'s \code{best_of_inits()}; not supported with \code{sparsity = TRUE}). Default \code{NULL}, i.e. "kmeans" for both model families.}
+unknown blocks: a heuristic name, "kmeans" or "sbm" (a Gaussian stochastic
+block model of the covariance of the columns, slower), or an actual
+clustering (a vector of labels or a p x q indicator matrix, or a list of
+either per q for a collection). Default \code{NULL}, i.e. "kmeans" for both
+model families. The former heuristics "ward2", "spectral" and
+"best_of_inits" are replaced by "kmeans", with a warning.}
 
 \item{verbose}{whether to print the progress of the optimization.}
 

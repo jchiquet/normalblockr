@@ -7,7 +7,20 @@
   covariates, and `coef(type = "zero")` the coefficients of their logistic
   regressions.
 
+## Breaking changes
+
+* The initial clusterings `"ward2"`, `"spectral"` and `"best_of_inits"` of
+  `NB_control(clustering_init = )` are removed: `kmeans` followed by
+  `refine()`, the default, reaches the best fits or fits close to them in
+  both families, on simulated and real data. These values now fall back to
+  `"kmeans"` with a warning. `"sbm"` and a clustering given by the user remain.
+  The `best_of_inits()` method of the models is removed.
+
 ## Bug fixes
+
+* The `kmeans` initialization no longer stops when the variables take fewer
+  distinct values than the number of clusters, as all-zero residuals of
+  zero-inflated variables can; it falls back to a hierarchical clustering.
 
 * When Y is rescaled (the default of variance-block models), the standard
   deviations of a zero-inflated model now leave out the zeros, as its
@@ -28,9 +41,6 @@
   variant as a two-part model, fits the log-biomasses of `onema` with their
   zeros given apart, lets the probabilities of zero depend on temperature,
   and shows that the zeros coded as missing values give the same clustering.
-* The `ward2` initialization is no longer advised for zero-inflated
-  abundance data, since the default `kmeans` reaches better fits on `onema`
-  with the corrected rescaling.
 
 # normalblockr 1.1.0
 
