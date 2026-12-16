@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">normalblockr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,9 +63,9 @@
                         <h4 data-toc-skip class="author">Julien Chiquet
 &amp; Jeanne Tous</h4>
             
-            <h4 data-toc-skip class="date">2026-12-15</h4>
+            <h4 data-toc-skip class="date">2026-12-16</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/v1.1.0/vignettes/zero-inflated-normal-block.Rmd" class="external-link"><code>vignettes/zero-inflated-normal-block.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/master/vignettes/zero-inflated-normal-block.Rmd" class="external-link"><code>vignettes/zero-inflated-normal-block.Rmd</code></a></small>
       <div class="d-none name"><code>zero-inflated-normal-block.Rmd</code></div>
     </div>
 
@@ -74,24 +74,16 @@
 <div class="section level2">
 <h2 id="preliminaries">Preliminaries<a class="anchor" aria-label="anchor" href="#preliminaries"></a>
 </h2>
-<p>This vignette walks through a real-data analysis with the
-zero-inflated extension of the Normal-Block model, using the
+<p>This vignette walks through an analysis of positive data with zeros,
+using the zero-inflated variant of the Normal-Block model on the
 <code>onema</code> dataset shipped with the package (see
-<code><a href="../reference/onema.html">?onema</a></code>): fish biomass per species, summed per sampling
-station, together with environmental covariates. See the
+<code><a href="../reference/onema.html">?onema</a></code>). The data give the biomass of fish species, summed
+per sampling station, together with environmental covariates. The
 <code>normal-block</code> vignette
-(<code><a href="../articles/normal-block.html">vignette("normal-block")</a></code>) for a general introduction to
-the Normal-Block model on simulated data; this one focuses on what
-changes when the observations are zero-inflated.</p>
-<p>Many entries of <code>onema$biomass</code> are exactly zero: a
-species simply absent from a given station, not a small positive biomass
-rounded down. A plain (log-)Normal model cannot represent an excess of
-exact zeros beyond what its own variance would produce, which biases
-both the variable-level noise estimates and the inferred clustering. The
-next section spells out precisely how the zero-inflation extension
-addresses this; see <span class="citation">Tous and Chiquet
-(2026)</span> for the Normal-Block model itself and additional
-estimation details.</p>
+(<code><a href="../articles/normal-block.html">vignette("normal-block")</a></code>) introduces the Normal-Block
+model on simulated data; this one focuses on what changes with zeros,
+and on what the zero-inflated model does and does not say about
+them.</p>
 </div>
 <div class="section level2">
 <h2 id="mathematical-background">Mathematical background<a class="anchor" aria-label="anchor" href="#mathematical-background"></a>
@@ -112,98 +104,68 @@ species), possibly after correcting for covariates
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
 latent factors
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>i</mi></msub><mo>∈</mo><msup><mi>ℝ</mi><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">W_i \in \mathbb{R}^q</annotation></semantics></math>,
-one per cluster of variables:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">latent space:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>W</mi><mi>i</mi></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi mathvariant="normal">Ω</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">observation space:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>Y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>W</mi><mi>i</mi></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><msub><mi>W</mi><mi>i</mi></msub><mo>+</mo><msup><mi>B</mi><mi>⊤</mi></msup><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+one per cluster of variables,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">latent space:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>W</mi><mi>i</mi></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msup><mi mathvariant="normal">Ω</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">observation space:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>Y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>W</mi><mi>i</mi></msub><mo>∼</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><msub><mi>W</mi><mi>i</mi></msub><mo>+</mo><msup><mi>B</mi><mi>⊤</mi></msup><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
 \text{latent space:} \quad &amp; W_i \sim \mathcal{N}(0, \Omega^{-1}) \\
-\text{observation space:} \quad &amp; Y_i \mid W_i \sim \mathcal{N}(C W_i + B^\top X_i,\ D)
+\text{observation space:} \quad &amp; Y_i \mid W_i \sim \mathcal{N}(C W_i + B^\top X_i,\ D).
 \end{aligned}
 </annotation></semantics></math></p>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mrow><mi>p</mi><mo>×</mo><mi>q</mi></mrow></msup></mrow><annotation encoding="application/x-tex">C \in \{0,1\}^{p \times q}</annotation></semantics></math>
-assigns every variable to exactly one of the
+assigns every variable to one of the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
-clusters; it is either given (known clustering) or, as in this vignette,
-itself unknown and inferred jointly with everything else, in which case
-the model carries a variational posterior distribution over
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
-rather than a single point estimate.
+clusters. It is either given or, as in this vignette, inferred jointly
+with the other parameters.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
-is the residual (idiosyncratic) covariance of each variable, taken
-diagonal here. The key structural assumption is that two variables in
-the same cluster share the <em>same</em> latent factor: their covariance
-is driven entirely by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="normal">Ω</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathrm{Var}(W_k) = (\Omega^{-1})_{kk}</annotation></semantics></math>,
-a single value for the whole cluster, rather than by a separate pairwise
-term for every pair of variables.
+is the diagonal residual covariance of the variables. Two variables of
+the same cluster share the same latent factor, so that their covariance
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="normal">Ω</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>k</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(\Omega^{-1})_{kk}</annotation></semantics></math>,
+a single value for the whole cluster.
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>,
-the latent factors’ precision matrix, is what
-<code><a href="../reference/latent_network.html">plot_network()</a></code> displays: the inferred association network
-<em>between clusters</em>, not between individual species.</p>
+the precision matrix of the latent factors, is the network <em>between
+clusters</em> that <code><a href="../reference/latent_network.html">plot_network()</a></code> displays <span class="citation">(Tous and Chiquet 2026)</span>.</p>
 </div>
 <div class="section level3">
-<h3 id="zero-inflation-extension">Zero-inflation extension<a class="anchor" aria-label="anchor" href="#zero-inflation-extension"></a>
+<h3 id="zero-inflation-a-two-part-model">Zero-inflation, a two-part model<a class="anchor" aria-label="anchor" href="#zero-inflation-a-two-part-model"></a>
 </h3>
-<p>The zero-inflation extension adds an excess-of-zero layer on top of
-this model. Each observation
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">Y_{ij}</annotation></semantics></math>
-is, independently of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>i</mi></msub><annotation encoding="application/x-tex">W_i</annotation></semantics></math>,
-either a structural zero or a draw from the Normal-Block model
-above:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">excess-of-zero layer:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∼</mo><mi>ℬ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">observation space:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>Y</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>Z</mi><mi>i</mi></msub><mo>,</mo><msub><mi>W</mi><mi>i</mi></msub><mo>=</mo><msub><mi>Z</mi><mi>i</mi></msub><mo>⊙</mo><mn>𝟎</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>Z</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>⊙</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>C</mi><msub><mi>W</mi><mi>i</mi></msub><mo>+</mo><mi>𝒩</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>B</mi><mi>⊤</mi></msup><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<p>The zero-inflated variant adds a layer of zeros, independent of the
+latent factors:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">zero layer:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∼</mo><mi>ℬ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">observation space:</mtext><mspace width="1.0em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>∣</mo><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>W</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> if </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">and </mtext><mspace width="0.333em"></mspace></mrow><mi>𝒩</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>C</mi><msub><mi>W</mi><mi>i</mi></msub><mo>+</mo><msup><mi>B</mi><mi>⊤</mi></msup><msub><mi>X</mi><mi>i</mi></msub><msub><mo stretchy="false" form="postfix">)</mo><mi>j</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>D</mi><mrow><mi>j</mi><mi>j</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mspace width="0.222em"></mspace><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> otherwise</mtext></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
-\text{excess-of-zero layer:} \quad &amp; Z_{ij} \sim \mathcal{B}(\kappa_{ij}) \\
-\text{observation space:} \quad &amp; Y_i \mid Z_i, W_i = Z_i \odot \mathbf{0} + (1 - Z_i) \odot \big(C W_i + \mathcal{N}(B^\top X_i, D)\big)
+\text{zero layer:} \quad &amp; Z_{ij} \sim \mathcal{B}(\kappa_{ij}) \\
+\text{observation space:} \quad &amp; Y_{ij} \mid Z_{ij}, W_i = 0 \ \text{ if } Z_{ij} = 1, \quad \text{and } \mathcal{N}\big((C W_i + B^\top X_i)_j,\ D_{jj}\big) \ \text{ otherwise}.
 \end{aligned}
 </annotation></semantics></math></p>
-<p>so that
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℙ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathbb P(Y_{ij} = 0) \geq \kappa_{ij}</annotation></semantics></math>:
-an excess of zeros beyond what the Normal-Block layer alone would
-produce, attributed to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{ij} = 1</annotation></semantics></math>
-(a structural zero) rather than to the (log-)Normal noise.</p>
+<p>A Gaussian distribution never produces an exact zero, so that every
+observed zero comes from the zero layer, and every non-zero entry from
+the Gaussian part. The likelihood then splits into two independent
+parts:</p>
+<ul>
+<li>the probabilities of zero,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow><mi>⊤</mi></msubsup><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathrm{logit}(\kappa_{ij}) = x_{0,i}^\top b_{0,j}</annotation></semantics></math>,
+one logistic regression per variable on a design
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
+(the <code>X0</code> argument of <code><a href="../reference/normal_block_data.html">normal_block_data()</a></code>, an
+intercept by default), estimated once before the (V)EM algorithm;</li>
+<li>the Normal-Block model, fitted on the non-zero entries only, as if
+the zeros were missing values.</li>
+</ul>
+<p>The zero-inflated variant is thus a two-part model, as the hurdle
+models of count data. Its Gaussian part describes the values <em>where
+they are not zero</em>, and the zeros carry no information on the
+clusters or on the network.</p>
 </div>
 <div class="section level3">
-<h3 id="the-zero-inflation-probabilities-kappa">The zero-inflation probabilities
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math><a class="anchor" aria-label="anchor" href="#the-zero-inflation-probabilities-kappa"></a>
+<h3 id="log-normal-data-with-zeros">Log-normal data with zeros<a class="anchor" aria-label="anchor" href="#log-normal-data-with-zeros"></a>
 </h3>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msup><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><msubsup><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow><mi>⊤</mi></msubsup><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\kappa_{ij} = \mathrm{logit}^{-1}(x_{0,i}^\top b_{0,j})</annotation></semantics></math>:
-each variable
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
-has its own logistic regression coefficients
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mn>0</mn><mo>,</mo><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">b_{0,j}</annotation></semantics></math>
-on a zero-inflation design matrix
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
-(the <code>X0</code> argument of <code><a href="../reference/normal_block_data.html">normal_block_data()</a></code>), so
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
-can in general vary across both samples and variables. By default, as in
-this vignette, <code>X0</code> is left unspecified and defaults to an
-intercept-only column:
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">x_{0,i}</annotation></semantics></math>
-is then the same constant for every station, so
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\kappa_{ij}</annotation></semantics></math>
-collapses to a single probability per species,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\kappa_j</annotation></semantics></math>.
-Since an intercept-only logistic regression’s fitted probability is just
-the response’s empirical mean,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\kappa_j</annotation></semantics></math>
-turns out to be exactly that species’ empirical proportion of zeros.
-Supplying a non-trivial <code>X0</code> (e.g. some of the same
-environmental covariates used in <code>X</code>) would instead let a
-species’ propensity to be absent vary across stations.</p>
-<p>Unlike
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>
-and the clustering, which are refined together by the variational EM
-recursion below,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
-(equivalently,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>0</mn></msub><annotation encoding="application/x-tex">b_0</annotation></semantics></math>)
-is estimated <em>once, upfront</em>, via
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
-independent logistic regressions: it does not change across (V)EM
-iterations, and so never appears in the optimization trace or
-convergence plots.</p>
+<p>Abundance data are positive, and often modelled as log-normal. The
+model is then fitted on the logarithms of the positive values, which
+leaves the zeros, which have no logarithm, to the zero layer. Their
+positions are given to <code><a href="../reference/normal_block_data.html">normal_block_data()</a></code> through its
+argument <code>zeros</code>. Reading them off the log-transformed matrix
+would not work, since an abundance equal to one has a logarithm equal to
+zero.</p>
 <div class="section level4">
 <h4 id="requirements">Requirements<a class="anchor" aria-label="anchor" href="#requirements"></a>
 </h4>
@@ -220,181 +182,195 @@ convergence plots.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 399  46</span></span></code></pre></div>
 <p><code>onema$biomass</code> is a station-by-species matrix of total
-biomass (grams); <code>onema$covariates</code> has one row per station,
-in the same order, with 14 environmental variables. Zero-inflation is
-the rule here, not the exception:</p>
+biomass (grams), and <code>onema$covariates</code> has one row per
+station, in the same order, with 14 environmental variables. Most
+entries are zeros:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="co"># overall</span></span>
 <span><span class="co">#&gt; [1] 0.7019723</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="co"># per-species range</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="co"># per species</span></span>
 <span><span class="co">#&gt; [1] 0.2155388 0.9749373</span></span></code></pre></div>
-<p>Seven in ten entries are exact zeros, and even the most ubiquitous
-species is absent from over a fifth of the stations. A histogram of the
-(log-transformed) data makes the case for zero-inflation visually: a
-large spike exactly at zero, separate from an otherwise unimodal,
-roughly bell-shaped distribution of the strictly positive biomasses.</p>
+<p>A zero means that the species was never caught at the station. The
+species may be absent from it, or present but too rare to be caught. The
+positive biomasses, on the log scale, have a unimodal, roughly
+bell-shaped distribution:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">Y_log</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">onema</span><span class="op">$</span><span class="va">biomass</span><span class="op">)</span></span>
-<span><span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="va">Y_log</span>, breaks <span class="op">=</span> <span class="fl">50</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">ymax</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">h</span><span class="op">$</span><span class="va">counts</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="fl">1.15</span> <span class="co"># the zero bar (h$counts[1]) dwarfs every other one</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">h</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">ymax</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">""</span>, xlab <span class="op">=</span> <span class="st">"log(1 + biomass)"</span>,</span>
-<span>     col <span class="op">=</span> <span class="st">"grey80"</span>, border <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/arrows.html" class="external-link">arrows</a></span><span class="op">(</span>x0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="va">h</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">/</span> <span class="fl">2</span>, y0 <span class="op">=</span> <span class="va">ymax</span> <span class="op">*</span> <span class="fl">0.93</span>, y1 <span class="op">=</span> <span class="va">ymax</span>,</span>
-<span>       length <span class="op">=</span> <span class="fl">0.08</span>, angle <span class="op">=</span> <span class="fl">25</span>, col <span class="op">=</span> <span class="st">"grey30"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="va">h</span><span class="op">$</span><span class="va">breaks</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, y <span class="op">=</span> <span class="va">ymax</span> <span class="op">*</span> <span class="fl">0.86</span>,</span>
-<span>     labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">Y_log</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span><span class="op">)</span>, <span class="st">"% zeros, bar cut off"</span><span class="op">)</span>,</span>
-<span>     pos <span class="op">=</span> <span class="fl">4</span>, col <span class="op">=</span> <span class="st">"grey30"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">positive</span> <span class="op">&lt;-</span> <span class="va">onema</span><span class="op">$</span><span class="va">biomass</span><span class="op">[</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">positive</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="fl">50</span>, main <span class="op">=</span> <span class="st">""</span>, xlab <span class="op">=</span> <span class="st">"log(biomass), where positive"</span>,</span>
+<span>     col <span class="op">=</span> <span class="st">"grey80"</span>, border <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="zero-inflated-normal-block_files/figure-html/histogram-Y-1.png" class="r-plt" alt="" width="576"></p>
-<p>A plain Normal model would have to stretch its variance to
-accommodate the zero spike as part of the same single Gaussian shape,
-degrading the fit of the (more informative) positive part. The
-zero-inflation layer instead lets the spike be absorbed by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\kappa_j</annotation></semantics></math>,
-freeing the Normal-Block model to focus on describing the positive
-biomasses only.</p>
 </div>
 <div class="section level2">
 <h2 id="preparing-the-data">Preparing the data<a class="anchor" aria-label="anchor" href="#preparing-the-data"></a>
 </h2>
-<p>As in the general vignette, observations and covariates are prepared
-once with <code><a href="../reference/normal_block_data.html">normal_block_data()</a></code>. We log-transform the (always
-non-negative) biomass and correct for one covariate, the median water
-temperature at each station:</p>
+<p>The model is fitted on the log-biomasses of the species where they
+were caught, and the zeros are given apart. One covariate, the median
+water temperature at each station, is used both in the Gaussian part and
+in the probabilities of zero, since the presence of a species depends on
+its habitat as much as its biomass does:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/model.matrix.html" class="external-link">model.matrix</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">1</span> <span class="op">+</span> <span class="va">temperature_med</span>, data <span class="op">=</span> <span class="va">onema</span><span class="op">$</span><span class="va">covariates</span><span class="op">)</span></span>
-<span><span class="va">Y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="va">onema</span><span class="op">$</span><span class="va">biomass</span><span class="op">)</span></span>
-<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">Y</span>, <span class="va">X</span><span class="op">)</span></span></code></pre></div>
-<p>No separate zero-inflation design matrix is supplied here, so
-<code><a href="../reference/normal_block_data.html">normal_block_data()</a></code> defaults <code>X0</code> to an
-intercept-only column: each species gets its own zero-inflation
-probability
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\kappa_j</annotation></semantics></math>,
-estimated independently of the covariates (see
-<code><a href="../reference/NormalBlockData.html">?NormalBlockData</a></code> to instead let
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math>
-depend on covariates through <code>X0</code>).</p>
+<span><span class="va">Y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span><span class="op">)</span></span>
+<span><span class="va">Y</span><span class="op">[</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span>  <span class="co"># any value: the zeros are given by `zeros`</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">Y</span>, <span class="va">X</span>, X0 <span class="op">=</span> <span class="va">X</span>, zeros <span class="op">=</span> <span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">data</span></span>
+<span><span class="co">#&gt; Data for a normal-block model</span></span>
+<span><span class="co">#&gt; ===========================================================================</span></span>
+<span><span class="co">#&gt;   n = 399 observations, p = 46 variables, d = 2 covariates</span></span>
+<span><span class="co">#&gt;   covariates: (Intercept), temperature_med</span></span>
+<span><span class="co">#&gt;   Y rescaled: model family default (variance-block: yes, mean-block: no) </span></span>
+<span><span class="co">#&gt;   zeros in Y: 70.2%</span></span></code></pre></div>
+<p>The variables are rescaled by default for this family (see
+<code><a href="../reference/NormalBlockData.html">?NormalBlockData</a></code>). For a zero-inflated model, the standard
+deviations are those of the non-zero entries, which the Gaussian part
+sees.</p>
 </div>
 <div class="section level2">
 <h2 id="fitting-a-zero-inflated-normal-block-model">Fitting a zero-inflated Normal-Block model<a class="anchor" aria-label="anchor" href="#fitting-a-zero-inflated-normal-block-model"></a>
 </h2>
-<p>Everything else works exactly as in the non-zero-inflated case (see
-the general vignette): the only difference is
-<code>zero_inflation = TRUE</code>. The number of clusters is rarely
-known in advance for this kind of data, so we let
-<code>normal_block</code> explore a range and return a collection of
-fitted models, one per number of clusters. Two settings depart from the
-defaults. The initial clustering uses <code>ward2</code> rather than
-<code>kmeans</code>: on zero-inflated abundance data such as these, it
-reaches better fits (see <code><a href="../reference/NB_control.html">?NB_control</a></code>). And
-<code><a href="../reference/model_selection.html">refine()</a></code>, normally run on every collection, is turned off
-to show what it changes in the next section:</p>
+<p>The only difference with the other models is
+<code>zero_inflation = TRUE</code>. The number of clusters is unknown,
+so we let <code><a href="../reference/normal_block.html">normal_block()</a></code> explore a range of values and
+return a collection of fitted models, one per number of clusters. The
+split and merge procedure, run by default on every collection, is turned
+off to show what it changes in the next section:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">8</span>, zero_inflation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>                    control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>clustering_init <span class="op">=</span> <span class="st">"ward2"</span>, refine <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Fitting a collection of zero-inflated diagonal normal-block-var models over q </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; DONE</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">10</span>, zero_inflation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                    control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>refine <span class="op">=</span> <span class="cn">FALSE</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BIC"</span>, <span class="st">"EBIC"</span>, <span class="st">"deviance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BIC"</span>, <span class="st">"ICL"</span>, <span class="st">"deviance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="zero-inflated-normal-block_files/figure-html/plot-zi-1.png" class="r-plt" alt="" width="700"></p>
 <div class="section level3">
 <h3 id="refining-the-collection">Refining the collection<a class="anchor" aria-label="anchor" href="#refining-the-collection"></a>
 </h3>
-<p>Each model in the collection above is initialized independently (a
-heuristic clustering on the zero-inflation-aware residuals, see
-<code><a href="../reference/NB_control.html">?NB_control</a></code>‘s <code>clustering_init</code>), which can
-occasionally settle into a milder local optimum than a neighboring
-number of clusters’ solution would. <code><a href="../reference/model_selection.html">refine()</a></code> tries a short
-split/merge trial from each model’s already-fitted neighbors and keeps
-it only if it strictly improves. See <code><a href="../reference/model_selection.html">?refine</a></code> for the full
-rationale. <code><a href="../reference/normal_block.html">normal_block()</a></code> runs it by default; since we
-turned it off above, we call it explicitly:</p>
+<p>Each model of the collection above starts from its own heuristic
+clustering and may end in a poor local optimum. <code><a href="../reference/model_selection.html">refine()</a></code>
+tries split and merge moves from the neighbouring models and keeps a
+move only if it improves the fit (see <code><a href="../reference/model_selection.html">?refine</a></code>):</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/model_selection.html">refine</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   refine: q = 3 -- deviance 27235.92 -&gt; 27195.13 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 4 -- no improvement found ( split )</span></span>
-<span><span class="co">#&gt;   refine: q = 5 -- no improvement found ( split )</span></span>
-<span><span class="co">#&gt;   refine: q = 6 -- no improvement found ( split )</span></span>
-<span><span class="co">#&gt;   refine: q = 7 -- deviance 27042.68 -&gt; 27038.71 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 8 -- deviance 27042.68 -&gt; 27038.71 (improved via split )</span></span>
-<span><span class="co">#&gt;   refine: q = 7 -- deviance 27038.71 -&gt; 27034 (improved via merge )</span></span>
-<span><span class="co">#&gt;   refine: q = 6 -- deviance 27038.71 -&gt; 27034 (improved via merge )</span></span>
-<span><span class="co">#&gt;   refine: q = 5 -- deviance 27038.71 -&gt; 27034 (improved via merge )</span></span>
-<span><span class="co">#&gt;   refine: q = 4 -- deviance 27034 -&gt; 27034 (improved via merge )</span></span>
-<span><span class="co">#&gt;   refine: q = 3 -- deviance 27195.13 -&gt; 27096.46 (improved via merge )</span></span>
-<span><span class="co">#&gt;   refine: q = 2 -- deviance 27370.53 -&gt; 27261.14 (improved via merge )</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BIC"</span>, <span class="st">"EBIC"</span>, <span class="st">"deviance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BIC"</span>, <span class="st">"ICL"</span>, <span class="st">"deviance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="zero-inflated-normal-block_files/figure-html/refine-zi-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level3">
 <h3 id="selecting-a-model-and-inspecting-the-clustering">Selecting a model and inspecting the clustering<a class="anchor" aria-label="anchor" href="#selecting-a-model-and-inspecting-the-clustering"></a>
 </h3>
-<p>As with non-zero-inflated collections, a specific model is retrieved
-with <code><a href="../reference/model_selection.html">pick_model()</a></code> (by number of clusters) or
-<code><a href="../reference/model_selection.html">best_model()</a></code> (by criterion):</p>
+<p>A model is selected with <code><a href="../reference/model_selection.html">best_model()</a></code>, here by the ICL,
+and its clusters are given by <code><a href="../reference/accessors.html">clustering()</a></code>:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">myModel</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"EBIC"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">myModel</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">out</span>, <span class="st">"ICL"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 4</span></span></code></pre></div>
-<p><code>elements_per_cluster</code> lists, for each inferred block, the
-species it groups together:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">myModel</span><span class="op">$</span><span class="va">elements_per_cluster</span></span>
+<span><span class="co">#&gt; [1] 6</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">Y</span><span class="op">)</span>, <span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $`1`</span></span>
-<span><span class="co">#&gt; [1] "TAC" "TRF" "ANG" "GRE" "OBR"</span></span>
+<span><span class="co">#&gt;  [1] "GAR" "CCO" "TAN" "BRO" "CAS" "PER" "ABL" "ROT" "BRB" "BRE" "BOU" "SAN"</span></span>
+<span><span class="co">#&gt; [13] "CHE" "PES" "PCH" "SIL" "ABH" "TOX" "BBG" "GAM"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $`2`</span></span>
-<span><span class="co">#&gt;  [1] "GAR" "CCO" "TAN" "BRO" "CAS" "LOR" "PER" "ABL" "ROT" "BRB" "BRE" "BOU"</span></span>
-<span><span class="co">#&gt; [13] "SAN" "PES" "PCH" "PSR" "SIL" "ABH" "IDE" "TOX" "BBG" "GAM" "GOX"</span></span>
+<span><span class="co">#&gt; [1] "TRF"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $`3`</span></span>
-<span><span class="co">#&gt; [1] "GOU" "VAN" "CHE" "BAF" "HOT" "SPI" "VAR"</span></span>
+<span><span class="co">#&gt; [1] "GOU" "VAN" "BAF" "HOT" "VAR" "GOX" "GOO"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $`4`</span></span>
-<span><span class="co">#&gt;  [1] "EPI" "LOF" "CHA" "LPP" "VAI" "EPT" "LOT" "BLN" "PHX" "GOO" "BAM"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "CHA" "LPP" "LOT" "BAM"</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`5`</span></span>
+<span><span class="co">#&gt; [1] "EPI" "TAC" "ANG" "LOR" "GRE" "PSR" "OBR" "SPI" "IDE"</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`6`</span></span>
+<span><span class="co">#&gt; [1] "LOF" "VAI" "EPT" "BLN" "PHX"</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="inspecting-the-zero-inflation-probabilities">Inspecting the zero-inflation probabilities<a class="anchor" aria-label="anchor" href="#inspecting-the-zero-inflation-probabilities"></a>
+<h3 id="the-probabilities-of-zero">The probabilities of zero<a class="anchor" aria-label="anchor" href="#the-probabilities-of-zero"></a>
 </h3>
-<p>The fitted zero-inflation probabilities are available through
-<code>model_par$kappa</code>: an
+<p>The parameters of the zero layer are fields of the fitted model:
+<code>model_par$B0</code> holds the coefficients of the logistic
+regressions, one column per species, and <code>model_par$kappa</code>
+the
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">n \times p</annotation></semantics></math>
-matrix in general (one
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\kappa_{ij}</annotation></semantics></math>
-per station/species pair), but here, with the intercept-only
-<code>X0</code> used above, every row is identical – one probability per
-species,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\kappa_j</annotation></semantics></math>:</p>
+matrix of the probabilities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\kappa_{ij}</annotation></semantics></math>.
+The effect of temperature on the probability that a species is not
+caught varies from one species to another:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">b0_temperature</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">$</span><span class="va">model_par</span><span class="op">$</span><span class="va">B0</span><span class="op">[</span><span class="fl">2</span>, <span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">Y</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">b0_temperature</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">Y</span><span class="op">)</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">Y</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;   GAM   ANG   ABL   CHA   OBR   TRF </span></span>
+<span><span class="co">#&gt; -1.71 -1.15 -1.10  0.08  0.19  1.01</span></span></code></pre></div>
+<p>A negative coefficient means a species more often caught in warmer
+rivers, a positive one a species more often caught in colder rivers:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">kappa_hat</span> <span class="op">&lt;-</span> <span class="va">myModel</span><span class="op">$</span><span class="va">model_par</span><span class="op">$</span><span class="va">kappa</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">kappa_hat</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.2155388 0.9749373</span></span></code></pre></div>
-<p>As explained above, this
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mi>j</mi></msub><annotation encoding="application/x-tex">\kappa_j</annotation></semantics></math>
-is exactly that species’ empirical proportion of zeros:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">kappa_hat</span>, <span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colMeans</a></span><span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span>, check.attributes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<p>A species’ zero-inflation probability is not a nuisance parameter to
-discard: it is a direct estimate of how often that species is
-structurally absent from a station, as opposed to merely caught in small
-quantity. The most and least zero-inflated species here illustrate the
-range:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">kappa_hat</span>, <span class="fl">2</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span> <span class="co"># almost always structurally absent</span></span>
-<span><span class="co">#&gt; [1] 0.97 0.97 0.97 0.96 0.94</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">kappa_hat</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>                    <span class="co"># almost always present in some quantity</span></span>
-<span><span class="co">#&gt; [1] 0.22 0.23 0.24 0.26 0.32</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">kappa_hat</span> <span class="op">&lt;-</span> <span class="va">myModel</span><span class="op">$</span><span class="va">model_par</span><span class="op">$</span><span class="va">kappa</span></span>
+<span><span class="va">temperature</span> <span class="op">&lt;-</span> <span class="va">onema</span><span class="op">$</span><span class="va">covariates</span><span class="op">$</span><span class="va">temperature_med</span></span>
+<span><span class="va">extremes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="va">b0_temperature</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">Y</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">o</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">temperature</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/matplot.html" class="external-link">matplot</a></span><span class="op">(</span><span class="va">temperature</span><span class="op">[</span><span class="va">o</span><span class="op">]</span>, <span class="va">kappa_hat</span><span class="op">[</span><span class="va">o</span>, <span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">extremes</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">Y</span><span class="op">)</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"l"</span>, lty <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>        lwd <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tomato"</span>, <span class="st">"steelblue"</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>        xlab <span class="op">=</span> <span class="st">"median water temperature"</span>, ylab <span class="op">=</span> <span class="st">"probability of zero"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"right"</span>, legend <span class="op">=</span> <span class="va">extremes</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tomato"</span>, <span class="st">"steelblue"</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="zero-inflated-normal-block_files/figure-html/kappa-zi-1.png" class="r-plt" alt="" width="576"></p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="the-zeros-as-missing-values">The zeros as missing values<a class="anchor" aria-label="anchor" href="#the-zeros-as-missing-values"></a>
+</h2>
+<p>Since the zeros are left out of the Gaussian part, coding them as
+missing values gives the same Normal-Block model, without the zero
+layer:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">Y_na</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span><span class="op">)</span></span>
+<span><span class="va">Y_na</span><span class="op">[</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">out_na</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="fu"><a href="../reference/normal_block_data.html">normal_block_data</a></span><span class="op">(</span><span class="va">Y_na</span>, <span class="va">X</span><span class="op">)</span>, blocks <span class="op">=</span> <span class="fl">2</span><span class="op">:</span><span class="fl">10</span>,</span>
+<span>                       control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>refine <span class="op">=</span> <span class="cn">FALSE</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/model_selection.html">refine</a></span><span class="op">(</span><span class="va">out_na</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span>zero_inflated <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span>,</span>
+<span>      missing <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">out_na</span>, <span class="st">"ICL"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;              missing</span></span>
+<span><span class="co">#&gt; zero_inflated  1  2  3  4  5  6</span></span>
+<span><span class="co">#&gt;             1 20  0  0  0  0  0</span></span>
+<span><span class="co">#&gt;             2  0  1  0  0  0  0</span></span>
+<span><span class="co">#&gt;             3  0  0  7  0  0  0</span></span>
+<span><span class="co">#&gt;             4  0  0  0  4  0  0</span></span>
+<span><span class="co">#&gt;             5  0  0  0  0  9  0</span></span>
+<span><span class="co">#&gt;             6  0  0  0  0  0  5</span></span></code></pre></div>
+<p>The two readings differ in what they assume. With missing values, the
+biomass of a species exists at every station and is missing at random.
+With the zero-inflated model, it only exists where the species is
+present. For species that are truly absent from some stations, the
+second reading is the natural one. For species present but not caught,
+whether a biomass is observed depends on the biomass itself, the smaller
+ones being missed more often; neither reading accounts for it, which
+would call for a model of the detection.</p>
+</div>
+<div class="section level2">
+<h2 id="what-the-model-leaves-out">What the model leaves out<a class="anchor" aria-label="anchor" href="#what-the-model-leaves-out"></a>
+</h2>
+<p>The zero layer is independent of the latent factors, so that the
+clusters are inferred from the co-variation of the biomasses where the
+species are present, and not from their co-occurrence. Yet the species
+of a cluster also tend to be caught at the same stations:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">presence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">*</span> <span class="op">(</span><span class="va">onema</span><span class="op">$</span><span class="va">biomass</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">same</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/outer.html" class="external-link">outer</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span>, <span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span>, <span class="st">"=="</span><span class="op">)</span></span>
+<span><span class="va">up</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">presence</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>same_cluster <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">presence</span><span class="op">[</span><span class="va">up</span> <span class="op">&amp;</span> <span class="va">same</span><span class="op">]</span><span class="op">)</span>, different_clusters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">presence</span><span class="op">[</span><span class="va">up</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">same</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;       same_cluster different_clusters </span></span>
+<span><span class="co">#&gt;          0.2940840          0.1043249</span></span></code></pre></div>
+<p>The patterns of presence and absence thus carry part of the
+structure, which the model does not use. A model whose probabilities of
+zero depend on the latent factors would let them inform the clustering
+and the network.</p>
 </div>
 <div class="section level2">
 <h2 id="sparsifying-the-association-network">Sparsifying the association network<a class="anchor" aria-label="anchor" href="#sparsifying-the-association-network"></a>
 </h2>
 <p>Once a model is chosen, its network between clusters can be
-sparsified as in the non-zero-inflated case <span class="citation">(see
-Tous and Chiquet 2026)</span>. Treating the selected clustering as
-known, <code>sparsity = TRUE</code> explores a path of
+sparsified <span class="citation">(see Tous and Chiquet 2026)</span>.
+Treating the selected clustering as known, <code>sparsity = TRUE</code>
+explores a path of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>
 penalties on the network:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
@@ -403,16 +379,15 @@ penalties on the network:</p>
 <span>                       control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">out_sp</span>, criteria <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"BIC"</span>, <span class="st">"EBIC"</span>, <span class="st">"deviance"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="zero-inflated-normal-block_files/figure-html/sparsify-zi-1.png" class="r-plt" alt="" width="700"></p>
-<p>With only 6 possible edges, each edge costs little in BIC and EBIC,
-which pick one of the weakest penalties, at the end of the path.
-Stability selection (StARS) is more informative here: it refits the path
-on subsamples of the stations, the clustering being held fixed, and
-keeps the smallest penalty whose network is stable enough.</p>
+<p>Stability selection (StARS) refits the path on subsamples of the
+stations, the clustering being held fixed, and keeps the smallest
+penalty whose network is stable enough:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">sparse_zi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">out_sp</span>, <span class="st">"StARS"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"StARS keeps "</span>, <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">sparse_zi</span><span class="op">)</span>, <span class="st">" edges out of "</span>, <span class="fu"><a href="https://rdrr.io/r/base/Special.html" class="external-link">choose</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"."</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "StARS keeps 3 edges out of 6."</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>edges <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">n_edges</a></span><span class="op">(</span><span class="va">sparse_zi</span><span class="op">)</span>, possible <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Special.html" class="external-link">choose</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    edges possible </span></span>
+<span><span class="co">#&gt;        1       15</span></span></code></pre></div>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/latent_network.html">plot_network</a></span><span class="op">(</span><span class="va">sparse_zi</span>, node.labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="../reference/accessors.html">n_clusters</a></span><span class="op">(</span><span class="va">sparse_zi</span><span class="op">)</span><span class="op">)</span>, layout <span class="op">=</span> <span class="fu">igraph</span><span class="fu">::</span><span class="va"><a href="https://r.igraph.org/reference/layout_with_fr.html" class="external-link">layout_with_fr</a></span><span class="op">)</span></span></code></pre></div>
 <p><img src="zero-inflated-normal-block_files/figure-html/network-zi-1.png" class="r-plt" alt="" width="480"></p>

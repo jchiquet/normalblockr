@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">normalblockr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,11 +37,23 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/jchiquet/normalblockr/blob/v1.1.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/jchiquet/normalblockr/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.0" id="normalblockr-110">normalblockr 1.1.0<a class="anchor" aria-label="anchor" href="#normalblockr-110"></a></h2>
+<h2 class="pkg-version" data-toc-text="development version" id="normalblockr-development-version">normalblockr (development version)<a class="anchor" aria-label="anchor" href="#normalblockr-development-version"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>When Y is rescaled (the default of variance-block models), the standard deviations of a zero-inflated model now leave out the zeros, as its Gaussian part does. They included them, so that the scale of a variable mostly reflected its proportion of zeros, and the values standing for the zeros given through <code>zeros</code> changed the fit (<a href="https://github.com/jchiquet/normalblockr/issues/103" class="external-link">#103</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<ul><li>The zero-inflated vignette is rewritten. It presents the zero-inflated variant as a two-part model, fits the log-biomasses of <code>onema</code> with their zeros given apart, lets the probabilities of zero depend on temperature, and shows that the zeros coded as missing values give the same clustering.</li>
+<li>The <code>ward2</code> initialization is no longer advised for zero-inflated abundance data, since the default <code>kmeans</code> reaches better fits on <code>onema</code> with the corrected rescaling.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.0" id="normalblockr-110">normalblockr 1.1.0<a class="anchor" aria-label="anchor" href="#normalblockr-110"></a></h2><p class="text-muted">CRAN release: 2026-12-15</p>
 <div class="section level3">
 <h3 id="new-features-1-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0"></a></h3>
 <ul><li>The fitting functions take the responses directly, with a new <code>X</code> argument; <code><a href="../reference/normal_block_data.html">normal_block_data()</a></code> prepares the data for several analyses.</li>

@@ -89,8 +89,7 @@ NB_control(
   heuristics per model and keep the best-ELBO fit (see
   [NormalBlockBase](https://jchiquet.github.io/normalblockr/reference/NormalBlockBase.md)'s
   `best_of_inits()`; not supported with `sparsity = TRUE`). Default
-  `NULL`, i.e. "kmeans" for both model families; "ward2" can work better
-  on zero-inflated abundance data.
+  `NULL`, i.e. "kmeans" for both model families.
 
 - verbose:
 

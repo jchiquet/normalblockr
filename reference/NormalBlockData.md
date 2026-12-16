@@ -27,7 +27,9 @@ fitting. `scale = NULL` (the default) leaves the choice to the model
 family, resolved when a model is fitted: rescaled for variance-block
 models, raw for mean-block ones; `TRUE` or `FALSE` forces it for both.
 Columns are never centered: the model's own intercept already absorbs
-each variable's mean.
+each variable's mean. The standard deviations are those of the entries
+the Gaussian part of the model sees: the observed entries, without the
+zeros for a zero-inflated model.
 
 The two families need opposite defaults. A variance-block model loads
 every variable of a block on the same latent signal with the same
@@ -123,6 +125,11 @@ within a block).
 
   where are the missing values in Y
 
+- `zero_inflation`:
+
+  whether the standard deviations of a rescaled Y leave the zeros out,
+  as the Gaussian part of a zero-inflated model does
+
 ## Active bindings
 
 - `Y_original`:
@@ -179,7 +186,8 @@ Create a new `NormalBlockData` object.
       formula = NULL,
       scale = NULL,
       zeros = NULL,
-      check_constant = TRUE
+      check_constant = TRUE,
+      zero_inflation = FALSE
     )
 
 #### Arguments
@@ -221,25 +229,38 @@ Create a new `NormalBlockData` object.
   cluster on. `FALSE` for data only used to evaluate a fitted model (see
   [`heldout_loglik()`](https://jchiquet.github.io/normalblockr/reference/heldout_loglik.md)).
 
+- `zero_inflation`:
+
+  whether the data are rescaled for a zero-inflated model, whose
+  Gaussian part leaves the zeros out: the standard deviations of `scale`
+  then leave them out as well. Set by `for_family()`, not meant to be
+  set by the end user.
+
 ------------------------------------------------------------------------
 
 ### `NormalBlockData$for_family()`
 
-The data a model of the given family is fitted on. When `scale` was
-given explicitly, the object itself. Otherwise (`scale = NULL`) the
-family decides: the object itself, unscaled, for the mean-block family;
-a rescaled copy for the variance-block family, built once and shared by
+The data a model of the given family is fitted on. With `scale = NULL`,
+the family decides: unscaled for the mean-block family, rescaled for the
+variance-block family. Rescaled data are divided by the standard
+deviations of the entries the Gaussian part of the model sees, which
+leave the zeros out for a zero-inflated model. The object itself when it
+already fits these needs, otherwise a copy, built once and shared by
 every model fitted on it.
 
 #### Usage
 
-    NormalBlockData$for_family(model = c("var", "mean"))
+    NormalBlockData$for_family(model = c("var", "mean"), zero_inflation = FALSE)
 
 #### Arguments
 
 - `model`:
 
   the model family, `"var"` or `"mean"`
+
+- `zero_inflation`:
+
+  whether the model is zero-inflated
 
 #### Returns
 

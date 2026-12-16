@@ -2,25 +2,16 @@
 
 ## Preliminaries
 
-This vignette walks through a real-data analysis with the zero-inflated
-extension of the Normal-Block model, using the `onema` dataset shipped
-with the package (see
-[`?onema`](https://jchiquet.github.io/normalblockr/reference/onema.md)):
-fish biomass per species, summed per sampling station, together with
-environmental covariates. See the `normal-block` vignette
+This vignette walks through an analysis of positive data with zeros,
+using the zero-inflated variant of the Normal-Block model on the `onema`
+dataset shipped with the package (see
+[`?onema`](https://jchiquet.github.io/normalblockr/reference/onema.md)).
+The data give the biomass of fish species, summed per sampling station,
+together with environmental covariates. The `normal-block` vignette
 ([`vignette("normal-block")`](https://jchiquet.github.io/normalblockr/articles/normal-block.md))
-for a general introduction to the Normal-Block model on simulated data;
-this one focuses on what changes when the observations are
-zero-inflated.
-
-Many entries of `onema$biomass` are exactly zero: a species simply
-absent from a given station, not a small positive biomass rounded down.
-A plain (log-)Normal model cannot represent an excess of exact zeros
-beyond what its own variance would produce, which biases both the
-variable-level noise estimates and the inferred clustering. The next
-section spells out precisely how the zero-inflation extension addresses
-this; see Tous and Chiquet (2026) for the Normal-Block model itself and
-additional estimation details.
+introduces the Normal-Block model on simulated data; this one focuses on
+what changes with zeros, and on what the zero-inflated model does and
+does not say about them.
 
 ## Mathematical background
 
@@ -31,70 +22,65 @@ of observations $`Y \in \mathbb{R}^{n \times p}`$ (here, $`n`$ stations
 and $`p`$ species), possibly after correcting for covariates
 $`X \in \mathbb{R}^{n \times d}`$ (here, water temperature).
 Conditionally on $`q`$ latent factors $`W_i \in \mathbb{R}^q`$, one per
-cluster of variables:
+cluster of variables,
 
 ``` math
 \begin{aligned}
 \text{latent space:} \quad & W_i \sim \mathcal{N}(0, \Omega^{-1}) \\
-\text{observation space:} \quad & Y_i \mid W_i \sim \mathcal{N}(C W_i + B^\top X_i,\ D)
+\text{observation space:} \quad & Y_i \mid W_i \sim \mathcal{N}(C W_i + B^\top X_i,\ D).
 \end{aligned}
 ```
 
-$`C \in \{0,1\}^{p \times q}`$ assigns every variable to exactly one of
-the $`q`$ clusters; it is either given (known clustering) or, as in this
-vignette, itself unknown and inferred jointly with everything else, in
-which case the model carries a variational posterior distribution over
-$`C`$ rather than a single point estimate. $`D`$ is the residual
-(idiosyncratic) covariance of each variable, taken diagonal here. The
-key structural assumption is that two variables in the same cluster
-share the *same* latent factor: their covariance is driven entirely by
-$`\mathrm{Var}(W_k) = (\Omega^{-1})_{kk}`$, a single value for the whole
-cluster, rather than by a separate pairwise term for every pair of
-variables. $`\Omega`$, the latent factors’ precision matrix, is what
+$`C \in \{0,1\}^{p \times q}`$ assigns every variable to one of the
+$`q`$ clusters. It is either given or, as in this vignette, inferred
+jointly with the other parameters. $`D`$ is the diagonal residual
+covariance of the variables. Two variables of the same cluster share the
+same latent factor, so that their covariance is $`(\Omega^{-1})_{kk}`$,
+a single value for the whole cluster. $`\Omega`$, the precision matrix
+of the latent factors, is the network *between clusters* that
 [`plot_network()`](https://jchiquet.github.io/normalblockr/reference/latent_network.md)
-displays: the inferred association network *between clusters*, not
-between individual species.
+displays (Tous and Chiquet 2026).
 
-### Zero-inflation extension
+### Zero-inflation, a two-part model
 
-The zero-inflation extension adds an excess-of-zero layer on top of this
-model. Each observation $`Y_{ij}`$ is, independently of $`W_i`$, either
-a structural zero or a draw from the Normal-Block model above:
+The zero-inflated variant adds a layer of zeros, independent of the
+latent factors:
 
 ``` math
 \begin{aligned}
-\text{excess-of-zero layer:} \quad & Z_{ij} \sim \mathcal{B}(\kappa_{ij}) \\
-\text{observation space:} \quad & Y_i \mid Z_i, W_i = Z_i \odot \mathbf{0} + (1 - Z_i) \odot \big(C W_i + \mathcal{N}(B^\top X_i, D)\big)
+\text{zero layer:} \quad & Z_{ij} \sim \mathcal{B}(\kappa_{ij}) \\
+\text{observation space:} \quad & Y_{ij} \mid Z_{ij}, W_i = 0 \ \text{ if } Z_{ij} = 1, \quad \text{and } \mathcal{N}\big((C W_i + B^\top X_i)_j,\ D_{jj}\big) \ \text{ otherwise}.
 \end{aligned}
 ```
 
-so that $`\mathbb P(Y_{ij} = 0) \geq \kappa_{ij}`$: an excess of zeros
-beyond what the Normal-Block layer alone would produce, attributed to
-$`Z_{ij} = 1`$ (a structural zero) rather than to the (log-)Normal
-noise.
+A Gaussian distribution never produces an exact zero, so that every
+observed zero comes from the zero layer, and every non-zero entry from
+the Gaussian part. The likelihood then splits into two independent
+parts:
 
-### The zero-inflation probabilities $`\kappa`$
+- the probabilities of zero,
+  $`\mathrm{logit}(\kappa_{ij}) = x_{0,i}^\top b_{0,j}`$, one logistic
+  regression per variable on a design $`X_0`$ (the `X0` argument of
+  [`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md),
+  an intercept by default), estimated once before the (V)EM algorithm;
+- the Normal-Block model, fitted on the non-zero entries only, as if the
+  zeros were missing values.
 
-$`\kappa_{ij} = \mathrm{logit}^{-1}(x_{0,i}^\top b_{0,j})`$: each
-variable $`j`$ has its own logistic regression coefficients $`b_{0,j}`$
-on a zero-inflation design matrix $`X_0`$ (the `X0` argument of
-[`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md)),
-so $`\kappa`$ can in general vary across both samples and variables. By
-default, as in this vignette, `X0` is left unspecified and defaults to
-an intercept-only column: $`x_{0,i}`$ is then the same constant for
-every station, so $`\kappa_{ij}`$ collapses to a single probability per
-species, $`\kappa_j`$. Since an intercept-only logistic regression’s
-fitted probability is just the response’s empirical mean, $`\kappa_j`$
-turns out to be exactly that species’ empirical proportion of zeros.
-Supplying a non-trivial `X0` (e.g. some of the same environmental
-covariates used in `X`) would instead let a species’ propensity to be
-absent vary across stations.
+The zero-inflated variant is thus a two-part model, as the hurdle models
+of count data. Its Gaussian part describes the values *where they are
+not zero*, and the zeros carry no information on the clusters or on the
+network.
 
-Unlike $`B`$, $`\Omega`$ and the clustering, which are refined together
-by the variational EM recursion below, $`\kappa`$ (equivalently,
-$`b_0`$) is estimated *once, upfront*, via $`p`$ independent logistic
-regressions: it does not change across (V)EM iterations, and so never
-appears in the optimization trace or convergence plots.
+### Log-normal data with zeros
+
+Abundance data are positive, and often modelled as log-normal. The model
+is then fitted on the logarithms of the positive values, which leaves
+the zeros, which have no logarithm, to the zero layer. Their positions
+are given to
+[`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md)
+through its argument `zeros`. Reading them off the log-transformed
+matrix would not work, since an abundance equal to one has a logarithm
+equal to zero.
 
 #### Requirements
 
@@ -112,217 +98,231 @@ dim(onema$biomass)
 #> [1] 399  46
 ```
 
-`onema$biomass` is a station-by-species matrix of total biomass (grams);
-`onema$covariates` has one row per station, in the same order, with 14
-environmental variables. Zero-inflation is the rule here, not the
-exception:
+`onema$biomass` is a station-by-species matrix of total biomass (grams),
+and `onema$covariates` has one row per station, in the same order, with
+14 environmental variables. Most entries are zeros:
 
 ``` r
 
 mean(onema$biomass == 0) # overall
 #> [1] 0.7019723
-range(colMeans(onema$biomass == 0)) # per-species range
+range(colMeans(onema$biomass == 0)) # per species
 #> [1] 0.2155388 0.9749373
 ```
 
-Seven in ten entries are exact zeros, and even the most ubiquitous
-species is absent from over a fifth of the stations. A histogram of the
-(log-transformed) data makes the case for zero-inflation visually: a
-large spike exactly at zero, separate from an otherwise unimodal,
-roughly bell-shaped distribution of the strictly positive biomasses.
+A zero means that the species was never caught at the station. The
+species may be absent from it, or present but too rare to be caught. The
+positive biomasses, on the log scale, have a unimodal, roughly
+bell-shaped distribution:
 
 ``` r
 
-Y_log <- log(1 + onema$biomass)
-h <- hist(Y_log, breaks = 50, plot = FALSE)
-ymax <- max(h$counts[-1]) * 1.15 # the zero bar (h$counts[1]) dwarfs every other one
-
-plot(h, ylim = c(0, ymax), main = "", xlab = "log(1 + biomass)",
+positive <- onema$biomass[onema$biomass > 0]
+hist(log(positive), breaks = 50, main = "", xlab = "log(biomass), where positive",
      col = "grey80", border = "white")
-arrows(x0 = diff(h$breaks)[1] / 2, y0 = ymax * 0.93, y1 = ymax,
-       length = 0.08, angle = 25, col = "grey30", lwd = 2)
-text(x = diff(h$breaks)[1], y = ymax * 0.86,
-     labels = paste0(round(mean(Y_log == 0) * 100), "% zeros, bar cut off"),
-     pos = 4, col = "grey30")
 ```
 
 ![](zero-inflated-normal-block_files/figure-html/histogram-Y-1.png)
 
-A plain Normal model would have to stretch its variance to accommodate
-the zero spike as part of the same single Gaussian shape, degrading the
-fit of the (more informative) positive part. The zero-inflation layer
-instead lets the spike be absorbed by $`\kappa_j`$, freeing the
-Normal-Block model to focus on describing the positive biomasses only.
-
 ## Preparing the data
 
-As in the general vignette, observations and covariates are prepared
-once with
-[`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md).
-We log-transform the (always non-negative) biomass and correct for one
-covariate, the median water temperature at each station:
+The model is fitted on the log-biomasses of the species where they were
+caught, and the zeros are given apart. One covariate, the median water
+temperature at each station, is used both in the Gaussian part and in
+the probabilities of zero, since the presence of a species depends on
+its habitat as much as its biomass does:
 
 ``` r
 
 X <- model.matrix(~ 1 + temperature_med, data = onema$covariates)
-Y <- log(1 + onema$biomass)
-data <- normal_block_data(Y, X)
+Y <- log(onema$biomass)
+Y[onema$biomass == 0] <- 0  # any value: the zeros are given by `zeros`
+data <- normal_block_data(Y, X, X0 = X, zeros = onema$biomass == 0)
+data
+#> Data for a normal-block model
+#> ===========================================================================
+#>   n = 399 observations, p = 46 variables, d = 2 covariates
+#>   covariates: (Intercept), temperature_med
+#>   Y rescaled: model family default (variance-block: yes, mean-block: no) 
+#>   zeros in Y: 70.2%
 ```
 
-No separate zero-inflation design matrix is supplied here, so
-[`normal_block_data()`](https://jchiquet.github.io/normalblockr/reference/normal_block_data.md)
-defaults `X0` to an intercept-only column: each species gets its own
-zero-inflation probability $`\kappa_j`$, estimated independently of the
-covariates (see
-[`?NormalBlockData`](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)
-to instead let $`\kappa`$ depend on covariates through `X0`).
+The variables are rescaled by default for this family (see
+[`?NormalBlockData`](https://jchiquet.github.io/normalblockr/reference/NormalBlockData.md)).
+For a zero-inflated model, the standard deviations are those of the
+non-zero entries, which the Gaussian part sees.
 
 ## Fitting a zero-inflated Normal-Block model
 
-Everything else works exactly as in the non-zero-inflated case (see the
-general vignette): the only difference is `zero_inflation = TRUE`. The
-number of clusters is rarely known in advance for this kind of data, so
-we let `normal_block` explore a range and return a collection of fitted
-models, one per number of clusters. Two settings depart from the
-defaults. The initial clustering uses `ward2` rather than `kmeans`: on
-zero-inflated abundance data such as these, it reaches better fits (see
-[`?NB_control`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)).
-And
-[`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
-normally run on every collection, is turned off to show what it changes
-in the next section:
+The only difference with the other models is `zero_inflation = TRUE`.
+The number of clusters is unknown, so we let
+[`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
+explore a range of values and return a collection of fitted models, one
+per number of clusters. The split and merge procedure, run by default on
+every collection, is turned off to show what it changes in the next
+section:
 
 ``` r
 
-out <- normal_block(data, blocks = 2:8, zero_inflation = TRUE,
-                    control = NB_control(clustering_init = "ward2", refine = FALSE))
-#> Fitting a collection of zero-inflated diagonal normal-block-var models over q 
-#> 
-#> DONE
+set.seed(1)
+out <- normal_block(data, blocks = 2:10, zero_inflation = TRUE,
+                    control = NB_control(refine = FALSE, verbose = FALSE))
 ```
 
 ``` r
 
-plot(out, criteria = c("BIC", "EBIC", "deviance"))
+plot(out, criteria = c("BIC", "ICL", "deviance"))
 ```
 
 ![](zero-inflated-normal-block_files/figure-html/plot-zi-1.png)
 
 ### Refining the collection
 
-Each model in the collection above is initialized independently (a
-heuristic clustering on the zero-inflation-aware residuals, see
-[`?NB_control`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)‘s
-`clustering_init`), which can occasionally settle into a milder local
-optimum than a neighboring number of clusters’ solution would.
+Each model of the collection above starts from its own heuristic
+clustering and may end in a poor local optimum.
 [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-tries a short split/merge trial from each model’s already-fitted
-neighbors and keeps it only if it strictly improves. See
-[`?refine`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-for the full rationale.
-[`normal_block()`](https://jchiquet.github.io/normalblockr/reference/normal_block.md)
-runs it by default; since we turned it off above, we call it explicitly:
+tries split and merge moves from the neighbouring models and keeps a
+move only if it improves the fit (see
+[`?refine`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)):
 
 ``` r
 
 refine(out)
-#>   refine: q = 3 -- deviance 27235.92 -> 27195.13 (improved via split )
-#>   refine: q = 4 -- no improvement found ( split )
-#>   refine: q = 5 -- no improvement found ( split )
-#>   refine: q = 6 -- no improvement found ( split )
-#>   refine: q = 7 -- deviance 27042.68 -> 27038.71 (improved via split )
-#>   refine: q = 8 -- deviance 27042.68 -> 27038.71 (improved via split )
-#>   refine: q = 7 -- deviance 27038.71 -> 27034 (improved via merge )
-#>   refine: q = 6 -- deviance 27038.71 -> 27034 (improved via merge )
-#>   refine: q = 5 -- deviance 27038.71 -> 27034 (improved via merge )
-#>   refine: q = 4 -- deviance 27034 -> 27034 (improved via merge )
-#>   refine: q = 3 -- deviance 27195.13 -> 27096.46 (improved via merge )
-#>   refine: q = 2 -- deviance 27370.53 -> 27261.14 (improved via merge )
-plot(out, criteria = c("BIC", "EBIC", "deviance"))
+plot(out, criteria = c("BIC", "ICL", "deviance"))
 ```
 
 ![](zero-inflated-normal-block_files/figure-html/refine-zi-1.png)
 
 ### Selecting a model and inspecting the clustering
 
-As with non-zero-inflated collections, a specific model is retrieved
-with
-[`pick_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-(by number of clusters) or
-[`best_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-(by criterion):
+A model is selected with
+[`best_model()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
+here by the ICL, and its clusters are given by
+[`clustering()`](https://jchiquet.github.io/normalblockr/reference/accessors.md):
 
 ``` r
 
-myModel <- best_model(out, "EBIC")
+myModel <- best_model(out, "ICL")
 n_clusters(myModel)
-#> [1] 4
-```
-
-`elements_per_cluster` lists, for each inferred block, the species it
-groups together:
-
-``` r
-
-myModel$elements_per_cluster
+#> [1] 6
+split(colnames(Y), clustering(myModel))
 #> $`1`
-#> [1] "TAC" "TRF" "ANG" "GRE" "OBR"
+#>  [1] "GAR" "CCO" "TAN" "BRO" "CAS" "PER" "ABL" "ROT" "BRB" "BRE" "BOU" "SAN"
+#> [13] "CHE" "PES" "PCH" "SIL" "ABH" "TOX" "BBG" "GAM"
 #> 
 #> $`2`
-#>  [1] "GAR" "CCO" "TAN" "BRO" "CAS" "LOR" "PER" "ABL" "ROT" "BRB" "BRE" "BOU"
-#> [13] "SAN" "PES" "PCH" "PSR" "SIL" "ABH" "IDE" "TOX" "BBG" "GAM" "GOX"
+#> [1] "TRF"
 #> 
 #> $`3`
-#> [1] "GOU" "VAN" "CHE" "BAF" "HOT" "SPI" "VAR"
+#> [1] "GOU" "VAN" "BAF" "HOT" "VAR" "GOX" "GOO"
 #> 
 #> $`4`
-#>  [1] "EPI" "LOF" "CHA" "LPP" "VAI" "EPT" "LOT" "BLN" "PHX" "GOO" "BAM"
+#> [1] "CHA" "LPP" "LOT" "BAM"
+#> 
+#> $`5`
+#> [1] "EPI" "TAC" "ANG" "LOR" "GRE" "PSR" "OBR" "SPI" "IDE"
+#> 
+#> $`6`
+#> [1] "LOF" "VAI" "EPT" "BLN" "PHX"
 ```
 
-### Inspecting the zero-inflation probabilities
+### The probabilities of zero
 
-The fitted zero-inflation probabilities are available through
-`model_par$kappa`: an $`n \times p`$ matrix in general (one
-$`\kappa_{ij}`$ per station/species pair), but here, with the
-intercept-only `X0` used above, every row is identical – one probability
-per species, $`\kappa_j`$:
+The parameters of the zero layer are fields of the fitted model:
+`model_par$B0` holds the coefficients of the logistic regressions, one
+column per species, and `model_par$kappa` the $`n \times p`$ matrix of
+the probabilities $`\kappa_{ij}`$. The effect of temperature on the
+probability that a species is not caught varies from one species to
+another:
 
 ``` r
 
-kappa_hat <- myModel$model_par$kappa[1, ]
-range(kappa_hat)
-#> [1] 0.2155388 0.9749373
+b0_temperature <- setNames(myModel$model_par$B0[2, ], colnames(Y))
+round(sort(b0_temperature), 2)[c(1:3, (ncol(Y) - 2):ncol(Y))]
+#>   GAM   ANG   ABL   CHA   OBR   TRF 
+#> -1.71 -1.15 -1.10  0.08  0.19  1.01
 ```
 
-As explained above, this $`\kappa_j`$ is exactly that species’ empirical
-proportion of zeros:
+A negative coefficient means a species more often caught in warmer
+rivers, a positive one a species more often caught in colder rivers:
 
 ``` r
 
-all.equal(kappa_hat, colMeans(onema$biomass == 0), check.attributes = FALSE)
-#> [1] TRUE
+kappa_hat <- myModel$model_par$kappa
+temperature <- onema$covariates$temperature_med
+extremes <- names(sort(b0_temperature))[c(1, ncol(Y))]
+o <- order(temperature)
+matplot(temperature[o], kappa_hat[o, match(extremes, colnames(Y))], type = "l", lty = 1,
+        lwd = 2, col = c("tomato", "steelblue"), ylim = c(0, 1),
+        xlab = "median water temperature", ylab = "probability of zero")
+legend("right", legend = extremes, col = c("tomato", "steelblue"), lwd = 2, bty = "n")
 ```
 
-A species’ zero-inflation probability is not a nuisance parameter to
-discard: it is a direct estimate of how often that species is
-structurally absent from a station, as opposed to merely caught in small
-quantity. The most and least zero-inflated species here illustrate the
-range:
+![](zero-inflated-normal-block_files/figure-html/kappa-zi-1.png)
+
+## The zeros as missing values
+
+Since the zeros are left out of the Gaussian part, coding them as
+missing values gives the same Normal-Block model, without the zero
+layer:
 
 ``` r
 
-sort(round(kappa_hat, 2), decreasing = TRUE)[1:5] # almost always structurally absent
-#> [1] 0.97 0.97 0.97 0.96 0.94
-sort(round(kappa_hat, 2))[1:5]                    # almost always present in some quantity
-#> [1] 0.22 0.23 0.24 0.26 0.32
+Y_na <- log(onema$biomass)
+Y_na[onema$biomass == 0] <- NA
+set.seed(1)
+out_na <- normal_block(normal_block_data(Y_na, X), blocks = 2:10,
+                       control = NB_control(refine = FALSE, verbose = FALSE))
+refine(out_na)
+table(zero_inflated = clustering(myModel),
+      missing = clustering(best_model(out_na, "ICL")))
+#>              missing
+#> zero_inflated  1  2  3  4  5  6
+#>             1 20  0  0  0  0  0
+#>             2  0  1  0  0  0  0
+#>             3  0  0  7  0  0  0
+#>             4  0  0  0  4  0  0
+#>             5  0  0  0  0  9  0
+#>             6  0  0  0  0  0  5
 ```
+
+The two readings differ in what they assume. With missing values, the
+biomass of a species exists at every station and is missing at random.
+With the zero-inflated model, it only exists where the species is
+present. For species that are truly absent from some stations, the
+second reading is the natural one. For species present but not caught,
+whether a biomass is observed depends on the biomass itself, the smaller
+ones being missed more often; neither reading accounts for it, which
+would call for a model of the detection.
+
+## What the model leaves out
+
+The zero layer is independent of the latent factors, so that the
+clusters are inferred from the co-variation of the biomasses where the
+species are present, and not from their co-occurrence. Yet the species
+of a cluster also tend to be caught at the same stations:
+
+``` r
+
+presence <- cor(1 * (onema$biomass > 0))
+same <- outer(clustering(myModel), clustering(myModel), "==")
+up <- upper.tri(presence)
+c(same_cluster = mean(presence[up & same]), different_clusters = mean(presence[up & !same]))
+#>       same_cluster different_clusters 
+#>          0.2940840          0.1043249
+```
+
+The patterns of presence and absence thus carry part of the structure,
+which the model does not use. A model whose probabilities of zero depend
+on the latent factors would let them inform the clustering and the
+network.
 
 ## Sparsifying the association network
 
 Once a model is chosen, its network between clusters can be sparsified
-as in the non-zero-inflated case (see Tous and Chiquet 2026). Treating
-the selected clustering as known, `sparsity = TRUE` explores a path of
-$`\ell_1`$ penalties on the network:
+(see Tous and Chiquet 2026). Treating the selected clustering as known,
+`sparsity = TRUE` explores a path of $`\ell_1`$ penalties on the
+network:
 
 ``` r
 
@@ -334,18 +334,17 @@ plot(out_sp, criteria = c("BIC", "EBIC", "deviance"))
 
 ![](zero-inflated-normal-block_files/figure-html/sparsify-zi-1.png)
 
-With only 6 possible edges, each edge costs little in BIC and EBIC,
-which pick one of the weakest penalties, at the end of the path.
-Stability selection (StARS) is more informative here: it refits the path
-on subsamples of the stations, the clustering being held fixed, and
-keeps the smallest penalty whose network is stable enough.
+Stability selection (StARS) refits the path on subsamples of the
+stations, the clustering being held fixed, and keeps the smallest
+penalty whose network is stable enough:
 
 ``` r
 
 set.seed(1)
 sparse_zi <- best_model(out_sp, "StARS")
-paste0("StARS keeps ", n_edges(sparse_zi), " edges out of ", choose(n_clusters(myModel), 2), ".")
-#> [1] "StARS keeps 3 edges out of 6."
+c(edges = n_edges(sparse_zi), possible = choose(n_clusters(myModel), 2))
+#>    edges possible 
+#>        1       15
 ```
 
 ``` r

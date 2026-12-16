@@ -9,7 +9,7 @@ normal-block model."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">normalblockr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,7 +39,7 @@ normal-block model."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Data Container for Normal-Block Models</h1>
-      <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/v1.1.0/R/NormalBlockData.R" class="external-link"><code>R/NormalBlockData.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jchiquet/normalblockr/blob/master/R/NormalBlockData.R" class="external-link"><code>R/NormalBlockData.R</code></a></small>
       <div class="d-none name"><code>NormalBlockData.Rd</code></div>
     </div>
 
@@ -75,7 +75,9 @@ fitting. <code>scale = NULL</code> (the default) leaves the choice to the model
 family, resolved when a model is fitted: rescaled for variance-block
 models, raw for mean-block ones; <code>TRUE</code> or <code>FALSE</code> forces it for both.
 Columns are never centered: the model's own intercept already absorbs each
-variable's mean.</p>
+variable's mean. The standard deviations are those of the entries the
+Gaussian part of the model sees: the observed entries, without the zeros
+for a zero-inflated model.</p>
 <p>The two families need opposite defaults. A variance-block model loads every
 variable of a block on the same latent signal with the same weight, while on
 real data the variables of a block may carry that signal with different
@@ -164,6 +166,11 @@ for the family default (see <code>for_family()</code>)</p></dd>
 <dd><p>where are the missing values in Y</p></dd>
 
 
+    <dt><code>zero_inflation</code></dt>
+<dd><p>whether the standard deviations of a rescaled Y
+leave the zeros out, as the Gaussian part of a zero-inflated model does</p></dd>
+
+
 </dl><p></p></div>
     </div>
     <div class="section level2">
@@ -210,7 +217,8 @@ variable, zeros included</p></dd>
 <span>  formula <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  scale <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  zeros <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  check_constant <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  check_constant <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  zero_inflation <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
@@ -243,6 +251,12 @@ default <code>Y == 0</code>.</p></dd>
 carry no information to cluster on. <code>FALSE</code> for data only used to
 evaluate a fitted model (see <code><a href="heldout_loglik.html">heldout_loglik()</a></code>).</p></dd>
 
+      <dt><code>zero_inflation</code></dt>
+<dd><p>whether the data are rescaled for a zero-inflated
+model, whose Gaussian part leaves the zeros out: the standard deviations
+of <code>scale</code> then leave them out as well. Set by <code>for_family()</code>, not
+meant to be set by the end user.</p></dd>
+
 
 </dl><p></p></div>
 </div>
@@ -251,16 +265,22 @@ evaluate a fitted model (see <code><a href="heldout_loglik.html">heldout_loglik(
 
 <p></p><hr><a id="method-NormalBlockData-for_family"></a><div class="section">
 <h3 id="normalblockdata-for-family-"><code>NormalBlockData$for_family()</code><a class="anchor" aria-label="anchor" href="#normalblockdata-for-family-"></a></h3>
-<p>The data a model of the given family is fitted on. When
-<code>scale</code> was given explicitly, the object itself. Otherwise (<code>scale = NULL</code>) the family decides: the object itself, unscaled, for the
-mean-block family; a rescaled copy for the variance-block family,
-built once and shared by every model fitted on it.</p><div class="section">
+<p>The data a model of the given family is fitted on. With
+<code>scale = NULL</code>, the family decides: unscaled for the mean-block family,
+rescaled for the variance-block family. Rescaled data are divided by the
+standard deviations of the entries the Gaussian part of the model sees,
+which leave the zeros out for a zero-inflated model. The object itself
+when it already fits these needs, otherwise a copy, built once and
+shared by every model fitted on it.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">for_family</span><span class="op">(</span>model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"var"</span>, <span class="st">"mean"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
+<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockData</span><span class="op">$</span><span class="fu">for_family</span><span class="op">(</span>model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"var"</span>, <span class="st">"mean"</span><span class="op">)</span>, zero_inflation <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>model</code></dt>
 <dd><p>the model family, <code>"var"</code> or <code>"mean"</code></p></dd>
+
+      <dt><code>zero_inflation</code></dt>
+<dd><p>whether the model is zero-inflated</p></dd>
 
 
 </dl><p></p></div>

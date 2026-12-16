@@ -59,21 +59,21 @@ essentially no information for clustering anyway).
 ## Examples
 
 ``` r
-Y <- log(1 + onema$biomass)
+## log-biomass where the species is present; the zeros are given apart
+Y <- log(onema$biomass)
+Y[onema$biomass == 0] <- 0
 X <- model.matrix(~ 1, data = onema$covariates)
-nb_data <- normal_block_data(Y, X)
+nb_data <- normal_block_data(Y, X, zeros = onema$biomass == 0)
 # \donttest{
-## zero-inflated fits; ward2 initializations suit abundance data
+## zero-inflated fits
 out <- normal_block(nb_data, 2:6, zero_inflation = TRUE,
-                    control = NB_control(clustering_init = "ward2", verbose = FALSE))
+                    control = NB_control(verbose = FALSE))
 best_model(out, "ICL")
 #> A zero-inflated diagonal normal-block-var model with 5 unknown clusters.
-#> ==========================================================================
-#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL     EBIC
-#>       157 5      10        0 -13631.76 27263.52 28195.15 28209.76 28227.33
-#>  niter
-#>    135
-#> ==========================================================================
+#> =============================================================================
+#>  nb_param q n_edges sparsity    loglik deviance      BIC      ICL  EBIC niter
+#>       157 5      10        0 -16006.59 32013.19 32944.82 32948.41 32977    15
+#> =============================================================================
 #> * Accessors: n_clusters(), clustering(), memberships(), cluster_sizes(),
 #>     n_edges(), criteria(), latent_network(), plot_network()
 #> * Methods: summary(), plot(), coef(), sigma(), fitted(), residuals(),

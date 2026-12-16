@@ -580,7 +580,7 @@ The clustering inference may also be harder.
 
 aricode::ARI(clustering(my_NB_zi),
              apply(my_nb_data_zi$parameters$C, 1, which.max))
-#> [1] 0.5816134
+#> [1] 0.7599746
 ```
 
 ### With missing values
