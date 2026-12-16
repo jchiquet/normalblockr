@@ -154,6 +154,72 @@ criteria.NormalBlockCollection <- function(x, ...) {
   crit
 }
 
+## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+## The layer of zeros ----
+
+#' Probabilities of Zero of a Zero-Inflated Model
+#'
+#' The probabilities \eqn{\kappa_{ij}} that the entries of Y are zeros, in a
+#' zero-inflated model. They are estimated before the (V)EM algorithm, by one
+#' logistic regression per variable on the zero-inflation design `X0` of
+#' [normal_block_data()], and do not depend on the latent variables: the
+#' Gaussian part of the model is fitted on the non-zero entries, as if the
+#' zeros were missing. With an intercept only (the default `X0`), the
+#' probability of zero of a variable is its proportion of zeros. The
+#' coefficients of the regressions are given by `coef(x, type = "zero")`.
+#'
+#' @param x a zero-inflated model, or a collection of zero-inflated models,
+#' fitted by [normal_block()].
+#' @param X0 an optional zero-inflation design matrix with the columns of the
+#' one used to fit the model, for the probabilities at new observations.
+#' @param ... not used, only here for S3 compatibility
+#' @return an n x p matrix of probabilities, named after the rows and the
+#' columns of Y (the rows of `X0` when given). The models of a collection
+#' share it, being fitted on the same data.
+#' @seealso [coef()][model_methods] with `type = "zero"`, and
+#' `vignette("zero-inflated-normal-block")`.
+#' @examples
+#' ex <- generate_normal_block_var_data(n = 50, p = 20, d = 1, q = 3)
+#' Y <- ex$Y
+#' Y[sample(length(Y), 200)] <- 0
+#' model <- normal_block(Y, blocks = 3, zero_inflation = TRUE,
+#'                       control = NB_control(verbose = FALSE))
+#' zero_probabilities(model)[1:3, 1:5]
+#' coef(model, type = "zero")[, 1:5]
+#' @export
+zero_probabilities <- function(x, ...) UseMethod("zero_probabilities")
+#' @export
+zero_probabilities.default <- function(x, ...)
+  stop_no_method("zero_probabilities", x, "a zero-inflated model or collection fitted by normal_block()")
+#' @rdname zero_probabilities
+#' @export
+zero_probabilities.NormalBlockBase <- function(x, X0 = NULL, ...) {
+  check_zero_inflated(x, "zero_probabilities")
+  kappa <- x$model_par$kappa
+  rows <- rownames(x$data$Y)
+  if (!is.null(X0)) {
+    X0 <- check_numeric_matrix(X0, "X0")
+    B0 <- x$model_par$B0
+    if (ncol(X0) != nrow(B0))
+      stop("`X0` must have the ", nrow(B0), " column(s) of the zero-inflation design ",
+           "the model was fitted with.", call. = FALSE)
+    ## without any zero in the data, the probabilities are 0 by construction
+    kappa <- if (all(kappa == 0)) matrix(0, nrow(X0), x$p) else stats::plogis(X0 %*% B0)
+    rows <- rownames(X0)
+  }
+  with_dimnames(kappa, rows, colnames(x$data$Y))
+}
+#' @rdname zero_probabilities
+#' @export
+zero_probabilities.NormalBlockCollection <- function(x, X0 = NULL, ...)
+  zero_probabilities(leaf_models(x)[[1]], X0 = X0)
+
+# error for a model that is not zero-inflated
+check_zero_inflated <- function(x, fun) {
+  if (!isTRUE(x$zero_inflation))
+    stop("`", fun, "()` applies to zero-inflated models (`zero_inflation = TRUE`).", call. = FALSE)
+}
+
 ## nobs() methods, documented with the other methods of each class
 #' @importFrom stats nobs
 #' @rdname model_methods

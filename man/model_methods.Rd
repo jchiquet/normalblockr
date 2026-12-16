@@ -16,7 +16,7 @@
 \alias{nobs.NormalBlockBase}
 \title{Methods for a Normal-Block Model}
 \usage{
-\method{coef}{NormalBlockBase}(object, ...)
+\method{coef}{NormalBlockBase}(object, type = c("mean", "zero"), ...)
 
 \method{sigma}{NormalBlockBase}(object, ...)
 
@@ -44,6 +44,10 @@
 \item{object, x}{a model fitted by \code{\link[=normal_block]{normal_block()}}; for
 \code{print.summary.NormalBlockBase()}, the output of \code{summary()}.}
 
+\item{type}{for \code{coef()}, \code{"mean"} (the default) for the regression
+coefficients B, or \code{"zero"} for those of the probabilities of zero of a
+zero-inflated model.}
+
 \item{...}{not used, only here for S3 compatibility}
 
 \item{new_X}{a matrix of covariates for new observations, with the columns
@@ -51,7 +55,8 @@ of the design matrix X.}
 }
 \value{
 \itemize{
-\item \code{coef()}: a d x p (variance-block) or d x q (mean-block) matrix.
+\item \code{coef()}: a d x p (variance-block) or d x q (mean-block) matrix; with
+\code{type = "zero"}, a d0 x p matrix.
 \item \code{sigma()}: a q x q (variance-block) or p x p (mean-block) matrix.
 \item \code{fitted()}, \code{residuals()}, \code{predict()}: a matrix with p columns.
 \item \code{logLik()}: an object of class \code{"logLik"}.
@@ -68,7 +73,10 @@ The usual methods of \pkg{stats} and base R for a model fitted by
 \itemize{
 \item \code{coef()}: the regression coefficients B, one column per variable for the
 variance-block models (on the original scale of Y), one column per
-cluster for the mean-block models.
+cluster for the mean-block models. With \code{type = "zero"}, for a
+zero-inflated model, the coefficients of the logistic regressions of the
+zeros on the zero-inflation design X0, one column per variable (see
+\code{\link[=zero_probabilities]{zero_probabilities()}}).
 \item \code{sigma()}: the covariance \code{Omega^-1}, between the latent block signals
 for the variance-block models (on the scale of the fit), between the
 variables for the mean-block models.

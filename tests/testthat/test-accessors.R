@@ -93,6 +93,34 @@ test_that("a cross-validation has a summary and its selected q", {
   expect_output(print(s), "one-standard-error rule")
 })
 
+test_that("the layer of zeros of a zero-inflated model has its accessors", {
+  set.seed(3)
+  Yz <- ex$Y
+  Yz[sample(length(Yz), 150)] <- 0
+  X0 <- cbind(1, rnorm(60))
+  dz <- NormalBlockData$new(Yz, ex$X, X0 = X0)
+  model <- normal_block(dz, blocks = 3, zero_inflation = TRUE, control = ctrl)
+  kappa <- zero_probabilities(model)
+  expect_equal(unname(kappa), unname(model$model_par$kappa))
+  expect_equal(dim(kappa), c(60, 12))
+  expect_equal(unname(coef(model, type = "zero")), unname(model$model_par$B0))
+  expect_equal(dim(coef(model, type = "zero")), c(2, 12))
+  ## at new observations, the same regressions
+  expect_equal(zero_probabilities(model, X0 = X0[1:5, ]), kappa[1:5, ], ignore_attr = TRUE)
+  expect_error(zero_probabilities(model, X0 = X0[, 1, drop = FALSE]), "2 column")
+  ## shared by the models of a collection
+  fits <- normal_block(dz, blocks = 2:3, zero_inflation = TRUE, control = ctrl)
+  expect_equal(zero_probabilities(fits), kappa)
+  ## an intercept only gives the proportions of zeros
+  m1 <- normal_block(Yz, blocks = 3, zero_inflation = TRUE, control = ctrl)
+  expect_equal(zero_probabilities(m1)[1, ], colMeans(Yz == 0), ignore_attr = TRUE)
+  ## only for zero-inflated models
+  plain <- normal_block(data, blocks = 3, control = ctrl)
+  expect_error(zero_probabilities(plain), "applies to zero-inflated models")
+  expect_error(coef(plain, type = "zero"), "applies to zero-inflated models")
+  expect_error(zero_probabilities(ex$Y), "`zero_probabilities\\(\\)` applies to")
+})
+
 test_that("the functions explain which objects they apply to", {
   model <- normal_block(data, blocks = 3, control = ctrl)
   expect_error(n_clusters(ex$Y), "`n_clusters\\(\\)` applies to")
