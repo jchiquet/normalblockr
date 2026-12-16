@@ -138,8 +138,11 @@ normal_block <- function(data,
 #' has many parameters and needs n > p; use it when the residual associations
 #' between variables are of interest.
 #' @param heuristic whether to use the heuristic approach (moment-based, no (V)EM
-#' recursion) instead of the full (V)EM. Default is FALSE. In heuristic mode, no
-#' likelihood/ELBO is computed, so `entropy`, `loglik`, `BIC`, `ICL` and `EBIC`
+#' recursion) instead of the full (V)EM. Default is FALSE. For variance-block
+#' models, the covariance between two clusters is then the mean covariance
+#' between their variables, their variances left out, and the variance
+#' specific to a variable is what remains of its residual variance. In
+#' heuristic mode, no likelihood/ELBO is computed, so `entropy`, `loglik`, `BIC`, `ICL` and `EBIC`
 #' are all `NA` on the resulting model.
 #' @param refine for collections over a range of cluster counts (both
 #' families): whether `optimize()` automatically calls `refine()` afterwards.

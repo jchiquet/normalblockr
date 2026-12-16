@@ -71,8 +71,11 @@ model families. The former heuristics "ward2", "spectral" and
 \item{verbose}{whether to print the progress of the optimization.}
 
 \item{heuristic}{whether to use the heuristic approach (moment-based, no (V)EM
-recursion) instead of the full (V)EM. Default is FALSE. In heuristic mode, no
-likelihood/ELBO is computed, so \code{entropy}, \code{loglik}, \code{BIC}, \code{ICL} and \code{EBIC}
+recursion) instead of the full (V)EM. Default is FALSE. For variance-block
+models, the covariance between two clusters is then the mean covariance
+between their variables, their variances left out, and the variance
+specific to a variable is what remains of its residual variance. In
+heuristic mode, no likelihood/ELBO is computed, so \code{entropy}, \code{loglik}, \code{BIC}, \code{ICL} and \code{EBIC}
 are all \code{NA} on the resulting model.}
 
 \item{noise_covariance}{shape of the residual covariance. Variance-block

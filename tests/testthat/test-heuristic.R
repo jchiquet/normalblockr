@@ -52,3 +52,29 @@ test_that("a heuristic q-collection is fitted without refine(), which refuses it
   expect_error(coll$refine(), "heuristic")
   expect_error(coll$get_best_model("BIC"), "heuristic")
 })
+
+test_that("the variance-block heuristic estimates d and Sigma_q by moments", {
+  td  <- readRDS("testdata/testdata_normal.RDS")
+  dat <- normal_block_data(td$Y, td$X, scale = FALSE)
+  C   <- td$parameters$C
+  S   <- cov(dat$ols_fit()$R)
+  ## the covariance of two clusters: the mean covariance of their variables,
+  ## the variances left out
+  off <- S; diag(off) <- 0
+  sizes <- colSums(C)
+  expected <- crossprod(C, off %*% C) / (tcrossprod(sizes) - diag(sizes))
+  ## d_j: what remains of the variance of variable j, floored at a small share
+  d <- pmax(diag(S) - as.vector(C %*% diag(expected)), 0.05 * diag(S))
+  for (noise in c("diagonal", "spherical")) {
+    m <- normal_block(dat, C, control = NB_control(verbose = FALSE, heuristic = TRUE,
+                                                   noise_covariance = noise))
+    expect_equal(unname(sigma(m)), unname(expected), tolerance = 1e-8)
+    expect_equal(1 / m$model_par$dm1,
+                 if (noise == "diagonal") d else rep(mean(d), length(d)), tolerance = 1e-8)
+  }
+  ## far closer to the true variances than the whole residual variances
+  m <- normal_block(dat, C, control = NB_control(verbose = FALSE, heuristic = TRUE))
+  D <- td$parameters$D
+  expect_lt(median(abs(1 / m$model_par$dm1 - D) / D), 0.5)
+  expect_lt(median(abs(1 / m$model_par$dm1 - D) / D), median(abs(diag(S) - D) / D) / 2)
+})

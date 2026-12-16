@@ -256,6 +256,49 @@ NormalBlockVarBase <- R6::R6Class(
              "spherical" = rep(1 / mean(ddiag), self$p))
     },
 
+    ## Sigma_q and dm1 from a residual covariance S, whose diagonal s_diag
+    ## may come from another fit (masked models), given the current
+    ## clustering. To start the (V)EM: block means of S and the full residual
+    ## variances, an overestimate of d that the first iterations correct. As
+    ## the estimates of the heuristic mode: moments, the covariance between
+    ## two clusters being the mean covariance between their variables, the
+    ## variances left out, and d_j what remains of the variance of variable j.
+    init_Sigmaq_dm1 = function(S, s_diag = diag(S), dm1 = NULL, R_masked = NULL) {
+      if (!isTRUE(private$approx))
+        return(list(Sigmaq = private$heuristic_Sigmaq_from_Sigma(S),
+                    dm1 = if (is.null(dm1)) private$dm1_from_residual_variances(s_diag) else dm1))
+      ## masked models: covariances over the entries seen in both variables
+      if (!is.null(R_masked))
+        S <- crossprod(R_masked) / pmax(crossprod(private$mask), 1)
+      C <- private$C
+      sizes <- colSums(C)
+      pairs <- tcrossprod(sizes) - crossprod(C)
+      Sigma_q <- (crossprod(C, S %*% C) - crossprod(C * s_diag, C)) / pairs
+      ## clusters too small to hold a pair of variables: half their variance
+      few <- diag(pairs) < 1
+      if (any(few))
+        diag(Sigma_q)[few] <- 0.5 * (crossprod(C, s_diag) / pmax(sizes, 1))[few]
+      if (anyNA(Sigma_q) || any(!is.finite(Sigma_q))) {
+        ok <- is.finite(diag(Sigma_q))
+        diag(Sigma_q)[!ok] <- mean(diag(Sigma_q)[ok])
+        Sigma_q[!is.finite(Sigma_q)] <- 0
+      }
+      ## a cluster whose variables do not co-vary positively keeps a small
+      ## share of their variance
+      v_k <- as.vector(crossprod(C, s_diag) / pmax(sizes, 1))
+      diag(Sigma_q) <- pmax(diag(Sigma_q), 0.05 * v_k)
+      Sigma_q <- ensure_pd(Sigma_q, floor = 0.01 * min(v_k[sizes > 0]))
+      d <- pmax(s_diag - as.vector(C %*% diag(Sigma_q)), 0.05 * s_diag)
+      list(Sigmaq = Sigma_q, dm1 = private$dm1_from_residual_variances(d))
+    },
+
+    dm1_from_residual_variances = function(v) {
+      v <- pmax(v, .Machine$double.eps)
+      switch(private$res_covariance,
+             "diagonal"  = 1 / as.vector(v),
+             "spherical" = rep(1 / mean(v), self$p))
+    },
+
     ## Masked counterpart for the models that see only some entries of Y
     ## (zero-inflation, missing values): the per-variable inverse variances of
     ## the masked least-squares fit, pooled over these entries when the noise

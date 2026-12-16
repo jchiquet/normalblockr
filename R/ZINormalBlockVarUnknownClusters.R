@@ -48,9 +48,10 @@ ZINormalBlockVarUnknownClusters <- R6::R6Class(
       if (anyNA(private$C))
         private$C <- private$heuristic_clustering(zi_diag$R)
       private$C <- clip_probabilities(private$C)
-      Sigmaq <- private$heuristic_Sigmaq_from_Sigma(cov(zi_diag$R))
-      Omega <- private$get_Omega(Sigmaq)
-      list(B = zi_diag$B, dm1 = private$zi_dm1(), Omega = Omega,
+      init   <- private$init_Sigmaq_dm1(cov(zi_diag$R), s_diag = 1 / zi_diag$dm1,
+                                        dm1 = private$zi_dm1(), R_masked = zi_diag$R)
+      Omega <- private$get_Omega(init$Sigmaq)
+      list(B = zi_diag$B, dm1 = init$dm1, Omega = Omega,
            alpha = colMeans(private$C), C = private$C)
     },
 
