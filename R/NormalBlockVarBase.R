@@ -284,7 +284,11 @@ NormalBlockVarBase <- R6::R6Class(
         diag(Sigma_q)[!ok] <- mean(diag(Sigma_q)[ok])
         Sigma_q[!is.finite(Sigma_q)] <- 0
       }
-      Sigma_q <- ensure_pd(Sigma_q, floor = 0.01 * mean(diag(Sigma_q)))
+      ## a cluster whose variables do not co-vary positively keeps a small
+      ## share of their variance
+      v_k <- as.vector(crossprod(C, s_diag) / pmax(sizes, 1))
+      diag(Sigma_q) <- pmax(diag(Sigma_q), 0.05 * v_k)
+      Sigma_q <- ensure_pd(Sigma_q, floor = 0.01 * min(v_k[sizes > 0]))
       d <- pmax(s_diag - as.vector(C %*% diag(Sigma_q)), 0.05 * s_diag)
       list(Sigmaq = Sigma_q, dm1 = private$dm1_from_residual_variances(d))
     },
