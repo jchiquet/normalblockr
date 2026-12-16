@@ -9,7 +9,7 @@ of either family (see
 
 ``` r
 # S3 method for class 'NormalBlockBase'
-coef(object, ...)
+coef(object, type = c("mean", "zero"), ...)
 
 # S3 method for class 'NormalBlockBase'
 sigma(object, ...)
@@ -54,6 +54,12 @@ nobs(object, ...)
   for `print.summary.NormalBlockBase()`, the output of
   [`summary()`](https://rdrr.io/r/base/summary.html).
 
+- type:
+
+  for [`coef()`](https://rdrr.io/r/stats/coef.html), `"mean"` (the
+  default) for the regression coefficients B, or `"zero"` for those of
+  the probabilities of zero of a zero-inflated model.
+
 - ...:
 
   not used, only here for S3 compatibility
@@ -66,7 +72,8 @@ nobs(object, ...)
 ## Value
 
 - [`coef()`](https://rdrr.io/r/stats/coef.html): a d x p
-  (variance-block) or d x q (mean-block) matrix.
+  (variance-block) or d x q (mean-block) matrix; with `type = "zero"`, a
+  d0 x p matrix.
 
 - [`sigma()`](https://rdrr.io/r/stats/sigma.html): a q x q
   (variance-block) or p x p (mean-block) matrix.
@@ -95,7 +102,10 @@ nobs(object, ...)
 - [`coef()`](https://rdrr.io/r/stats/coef.html): the regression
   coefficients B, one column per variable for the variance-block models
   (on the original scale of Y), one column per cluster for the
-  mean-block models.
+  mean-block models. With `type = "zero"`, for a zero-inflated model,
+  the coefficients of the logistic regressions of the zeros on the
+  zero-inflation design X0, one column per variable (see
+  [`zero_probabilities()`](https://jchiquet.github.io/normalblockr/reference/zero_probabilities.md)).
 
 - [`sigma()`](https://rdrr.io/r/stats/sigma.html): the covariance
   `Omega^-1`, between the latent block signals for the variance-block

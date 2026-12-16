@@ -228,16 +228,16 @@ split(colnames(Y), clustering(myModel))
 
 ### The probabilities of zero
 
-The parameters of the zero layer are fields of the fitted model:
-`model_par$B0` holds the coefficients of the logistic regressions, one
-column per species, and `model_par$kappa` the $`n \times p`$ matrix of
-the probabilities $`\kappa_{ij}`$. The effect of temperature on the
-probability that a species is not caught varies from one species to
-another:
+The coefficients of the logistic regressions of the zeros, one column
+per species, are given by `coef(type = "zero")`, and the $`n \times p`$
+matrix of the probabilities $`\kappa_{ij}`$ by
+[`zero_probabilities()`](https://jchiquet.github.io/normalblockr/reference/zero_probabilities.md).
+The effect of temperature on the probability that a species is not
+caught varies from one species to another:
 
 ``` r
 
-b0_temperature <- setNames(myModel$model_par$B0[2, ], colnames(Y))
+b0_temperature <- coef(myModel, type = "zero")["temperature_med", ]
 round(sort(b0_temperature), 2)[c(1:3, (ncol(Y) - 2):ncol(Y))]
 #>   GAM   ANG   ABL   CHA   OBR   TRF 
 #> -1.71 -1.15 -1.10  0.08  0.19  1.01
@@ -248,11 +248,11 @@ rivers, a positive one a species more often caught in colder rivers:
 
 ``` r
 
-kappa_hat <- myModel$model_par$kappa
+kappa_hat <- zero_probabilities(myModel)
 temperature <- onema$covariates$temperature_med
 extremes <- names(sort(b0_temperature))[c(1, ncol(Y))]
 o <- order(temperature)
-matplot(temperature[o], kappa_hat[o, match(extremes, colnames(Y))], type = "l", lty = 1,
+matplot(temperature[o], kappa_hat[o, extremes], type = "l", lty = 1,
         lwd = 2, col = c("tomato", "steelblue"), ylim = c(0, 1),
         xlab = "median water temperature", ylab = "probability of zero")
 legend("right", legend = extremes, col = c("tomato", "steelblue"), lwd = 2, bty = "n")
