@@ -58,7 +58,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-development-version">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-development-version"></a></h3>
-<ul><li>The warning of <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> on a collection over q whose deviance increases with q now also names, for the models fitted on an ELBO, more clusters than the data support: the gap between the ELBO and the log-likelihood grows with q. A new <code>variational</code> field tells these models.</li>
+<ul><li><p>The heuristic mode of variance-block models (<code>NB_control(heuristic = TRUE)</code>) estimates the variance specific to each variable and the covariance between clusters by moments. The covariance between two clusters is the mean covariance between their variables, their variances left out, and the specific variance of a variable is what remains of its residual variance. It took the whole residual variance, which also contains the variance of the cluster. The starting values of the (V)EM are unchanged.</p></li>
+<li><p>The warning of <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> on a collection over q whose deviance increases with q now also names, for the models fitted on an ELBO, more clusters than the data support: the gap between the ELBO and the log-likelihood grows with q. A new <code>variational</code> field tells these models.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>

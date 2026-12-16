@@ -97,9 +97,13 @@ NB_control(
 - heuristic:
 
   whether to use the heuristic approach (moment-based, no (V)EM
-  recursion) instead of the full (V)EM. Default is FALSE. In heuristic
-  mode, no likelihood/ELBO is computed, so `entropy`, `loglik`, `BIC`,
-  `ICL` and `EBIC` are all `NA` on the resulting model.
+  recursion) instead of the full (V)EM. Default is FALSE. For
+  variance-block models, the covariance between two clusters is then the
+  mean covariance between their variables, their variances left out, and
+  the variance specific to a variable is what remains of its residual
+  variance. In heuristic mode, no likelihood/ELBO is computed, so
+  `entropy`, `loglik`, `BIC`, `ICL` and `EBIC` are all `NA` on the
+  resulting model.
 
 - noise_covariance:
 

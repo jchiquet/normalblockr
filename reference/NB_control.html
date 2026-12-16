@@ -141,8 +141,11 @@ model families. The former heuristics "ward2", "spectral" and
 
 <dt id="arg-heuristic">heuristic<a class="anchor" aria-label="anchor" href="#arg-heuristic"></a></dt>
 <dd><p>whether to use the heuristic approach (moment-based, no (V)EM
-recursion) instead of the full (V)EM. Default is FALSE. In heuristic mode, no
-likelihood/ELBO is computed, so <code>entropy</code>, <code>loglik</code>, <code>BIC</code>, <code>ICL</code> and <code>EBIC</code>
+recursion) instead of the full (V)EM. Default is FALSE. For variance-block
+models, the covariance between two clusters is then the mean covariance
+between their variables, their variances left out, and the variance
+specific to a variable is what remains of its residual variance. In
+heuristic mode, no likelihood/ELBO is computed, so <code>entropy</code>, <code>loglik</code>, <code>BIC</code>, <code>ICL</code> and <code>EBIC</code>
 are all <code>NA</code> on the resulting model.</p></dd>
 
 
