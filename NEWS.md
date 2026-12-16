@@ -17,6 +17,14 @@
 
 ## Minor improvements
 
+* The heuristic mode of variance-block models (`NB_control(heuristic = TRUE)`)
+  estimates the variance specific to each variable and the covariance
+  between clusters by moments. The covariance between two clusters is the
+  mean covariance between their variables, their variances left out, and
+  the specific variance of a variable is what remains of its residual
+  variance. It took the whole residual variance, which also contains the
+  variance of the cluster. The starting values of the (V)EM are unchanged.
+
 * The warning of `print()` on a collection over q whose deviance increases
   with q now also names, for the models fitted on an ELBO, more clusters
   than the data support: the gap between the ELBO and the log-likelihood

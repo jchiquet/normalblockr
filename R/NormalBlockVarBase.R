@@ -258,14 +258,15 @@ NormalBlockVarBase <- R6::R6Class(
              "spherical" = rep(1 / mean(ddiag), self$p))
     },
 
-    ## Initial Sigma_q and dm1 from a residual covariance S, whose diagonal
-    ## s_diag may come from another fit (masked models), given the current
-    ## clustering. Default: block means of S and the full residual variances.
-    ## "moments": the covariance between two clusters is the mean covariance
-    ## between their variables, the variances left out, and d_j is what
-    ## remains of the variance of variable j.
+    ## Sigma_q and dm1 from a residual covariance S, whose diagonal s_diag
+    ## may come from another fit (masked models), given the current
+    ## clustering. To start the (V)EM: block means of S and the full residual
+    ## variances, an overestimate of d that the first iterations correct. As
+    ## the estimates of the heuristic mode: moments, the covariance between
+    ## two clusters being the mean covariance between their variables, the
+    ## variances left out, and d_j what remains of the variance of variable j.
     init_Sigmaq_dm1 = function(S, s_diag = diag(S), dm1 = NULL, R_masked = NULL) {
-      if (!identical(getOption("normalblockr.init"), "moments"))
+      if (!isTRUE(private$approx))
         return(list(Sigmaq = private$heuristic_Sigmaq_from_Sigma(S),
                     dm1 = if (is.null(dm1)) private$dm1_from_residual_variances(s_diag) else dm1))
       ## masked models: covariances over the entries seen in both variables
