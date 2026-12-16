@@ -74,6 +74,37 @@ test_that("models fitted on default data use their family's scale, whatever the 
   expect_identical(co$models[[1]]$data, co$models[[2]]$data)
 })
 
+test_that("a zero-inflated model is rescaled without its zeros, as its Gaussian part sees Y (#103)", {
+  set.seed(2)
+  L <- matrix(rnorm(n * p), n, p) + 2
+  absent <- matrix(rbinom(n * p, 1, 0.3), n, p)
+  Yz <- L; Yz[absent == 1] <- 0
+  Yna <- L; Yna[absent == 1] <- NA
+  sd_seen <- apply(Yna, 2, sd, na.rm = TRUE)
+  dz <- NormalBlockData$new(Yz, X, zeros = absent)
+  expect_equal(dz$for_family("var", TRUE)$Y_scale, sd_seen)
+  expect_equal(dz$for_family("var", FALSE)$Y_scale, apply(Yz, 2, sd))
+  expect_identical(dz$for_family("var", TRUE), dz$for_family("var", TRUE))   # built once
+  ## the same scale as with the zeros coded as missing values
+  expect_equal(NormalBlockData$new(Yna, X)$for_family("var")$Y_scale, sd_seen)
+  ## the values standing for the zeros do not matter
+  Yz2 <- Yz; Yz2[absent == 1] <- 10
+  expect_equal(NormalBlockData$new(Yz2, X, zeros = absent)$for_family("var", TRUE)$Y_scale, sd_seen)
+  ## an explicit scale = TRUE gets a copy for the zero-inflated models
+  dt <- NormalBlockData$new(Yz, X, scale = TRUE, zeros = absent)
+  expect_equal(dt$Y_scale, apply(Yz, 2, sd))
+  expect_equal(dt$for_family("mean", TRUE)$Y_scale, sd_seen)
+  expect_true(dt$for_family("var", TRUE)$subset(1:20)$zero_inflation)
+  ## whatever the entry point
+  C <- model.matrix(~ 0 + factor(rep(1:2, each = 3)))
+  ctrl <- NB_control(verbose = FALSE)
+  expect_equal(normal_block(dz, blocks = C, zero_inflation = TRUE, control = ctrl)$data$Y_scale, sd_seen)
+  expect_equal(ZINormalBlockVarKnownClusters$new(dz, C)$data$Y_scale, sd_seen)
+  ## without zeros, a zero-inflated model shares the copy of the others
+  d <- NormalBlockData$new(Y, X)
+  expect_identical(d$for_family("var", TRUE), d$for_family("var"))
+})
+
 test_that("subset() keeps X0, the zeros mask, the formula and the scale request; Y_original is Y as given", {
   Xf <- cbind(X1 = rnorm(n), X2 = rnorm(n))
   X0 <- cbind(Z1 = 1, Z2 = rnorm(n))

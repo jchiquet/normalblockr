@@ -30,7 +30,9 @@ fitting. \code{scale = NULL} (the default) leaves the choice to the model
 family, resolved when a model is fitted: rescaled for variance-block
 models, raw for mean-block ones; \code{TRUE} or \code{FALSE} forces it for both.
 Columns are never centered: the model's own intercept already absorbs each
-variable's mean.
+variable's mean. The standard deviations are those of the entries the
+Gaussian part of the model sees: the observed entries, without the zeros
+for a zero-inflated model.
 
 The two families need opposite defaults. A variance-block model loads every
 variable of a block on the same latent signal with the same weight, while on
@@ -91,6 +93,9 @@ for the family default (see \code{for_family()})}
     \item{\code{zeros_bar}}{where are the observed non-zeros in Y}
 
     \item{\code{missing}}{where are the missing values in Y}
+
+    \item{\code{zero_inflation}}{whether the standard deviations of a rescaled Y
+leave the zeros out, as the Gaussian part of a zero-inflated model does}
   }
   \if{html}{\out{</div>}}
 }
@@ -136,7 +141,8 @@ variable, zeros included}
   formula = NULL,
   scale = NULL,
   zeros = NULL,
-  check_constant = TRUE
+  check_constant = TRUE,
+  zero_inflation = FALSE
 )}
     \if{html}{\out{</div>}}
   }
@@ -158,6 +164,10 @@ default \code{Y == 0}.}
       \item{\code{check_constant}}{whether to refuse constant columns of Y, which
 carry no information to cluster on. \code{FALSE} for data only used to
 evaluate a fitted model (see \code{heldout_loglik()}).}
+      \item{\code{zero_inflation}}{whether the data are rescaled for a zero-inflated
+model, whose Gaussian part leaves the zeros out: the standard deviations
+of \code{scale} then leave them out as well. Set by \code{for_family()}, not
+meant to be set by the end user.}
     }
     \if{html}{\out{</div>}}
   }
@@ -167,19 +177,23 @@ evaluate a fitted model (see \code{heldout_loglik()}).}
 \if{html}{\out{<a id="method-NormalBlockData-for_family"></a>}}
 \if{latex}{\out{\hypertarget{method-NormalBlockData-for_family}{}}}
 \subsection{\code{NormalBlockData$for_family()}}{
-  The data a model of the given family is fitted on. When
-\code{scale} was given explicitly, the object itself. Otherwise (\code{scale = NULL}) the family decides: the object itself, unscaled, for the
-mean-block family; a rescaled copy for the variance-block family,
-built once and shared by every model fitted on it.
+  The data a model of the given family is fitted on. With
+\code{scale = NULL}, the family decides: unscaled for the mean-block family,
+rescaled for the variance-block family. Rescaled data are divided by the
+standard deviations of the entries the Gaussian part of the model sees,
+which leave the zeros out for a zero-inflated model. The object itself
+when it already fits these needs, otherwise a copy, built once and
+shared by every model fitted on it.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{NormalBlockData$for_family(model = c("var", "mean"))}
+    \preformatted{NormalBlockData$for_family(model = c("var", "mean"), zero_inflation = FALSE)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
       \item{\code{model}}{the model family, \code{"var"} or \code{"mean"}}
+      \item{\code{zero_inflation}}{whether the model is zero-inflated}
     }
     \if{html}{\out{</div>}}
   }

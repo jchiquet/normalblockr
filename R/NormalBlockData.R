@@ -33,7 +33,9 @@
 #' family, resolved when a model is fitted: rescaled for variance-block
 #' models, raw for mean-block ones; `TRUE` or `FALSE` forces it for both.
 #' Columns are never centered: the model's own intercept already absorbs each
-#' variable's mean.
+#' variable's mean. The standard deviations are those of the entries the
+#' Gaussian part of the model sees: the observed entries, without the zeros
+#' for a zero-inflated model.
 #'
 #' The two families need opposite defaults. A variance-block model loads every
 #' variable of a block on the same latent signal with the same weight, while on
@@ -96,6 +98,9 @@ NormalBlockData <- R6::R6Class(
     zeros_bar = NULL,
     #' @field missing where are the missing values in Y
     missing = NULL,
+    #' @field zero_inflation whether the standard deviations of a rescaled Y
+    #' leave the zeros out, as the Gaussian part of a zero-inflated model does
+    zero_inflation = FALSE,
 
     #' @description Create a new [`NormalBlockData`] object.
     #' @param Y the matrix of responses (called Y in the model), or a data
@@ -113,8 +118,12 @@ NormalBlockData <- R6::R6Class(
     #' @param check_constant whether to refuse constant columns of Y, which
     #' carry no information to cluster on. `FALSE` for data only used to
     #' evaluate a fitted model (see `heldout_loglik()`).
+    #' @param zero_inflation whether the data are rescaled for a zero-inflated
+    #' model, whose Gaussian part leaves the zeros out: the standard deviations
+    #' of `scale` then leave them out as well. Set by `for_family()`, not
+    #' meant to be set by the end user.
     initialize = function(Y, X, X0 = NULL, formula = NULL, scale = NULL,
-                          zeros = NULL, check_constant = TRUE) {
+                          zeros = NULL, check_constant = TRUE, zero_inflation = FALSE) {
       Y <- check_numeric_matrix(Y, "Y", allow_na = TRUE)
       X <- check_numeric_matrix(X, "X")
       if (!is.null(X0)) X0 <- check_numeric_matrix(X0, "X0")
@@ -148,8 +157,27 @@ NormalBlockData <- R6::R6Class(
       ## out as the structural zeros of zero-inflated models are
       self$missing <- 1 * is.na(Y)
       Y[is.na(Y)] <- 0
+      if (is.null(zeros)) {
+        zeros <- 1 * (Y == 0)
+      } else {
+        stopifnot("zeros must be a matrix with the same dimensions as Y" =
+          is.matrix(zeros) && all(dim(zeros) == dim(Y)))
+        zeros <- 1 * (zeros != 0)
+      }
+      self$zeros     <- zeros * (1 - self$missing)
+      self$zeros_bar <- 1 - self$zeros - self$missing
+      self$npY       <- sum(self$zeros_bar)
+      self$nY        <- colSums(self$zeros_bar)
+      self$zero_inflation <- isTRUE(zero_inflation)
       if (isTRUE(scale)) {
-        self$Y_scale <- pmax(apply(private$args$Y, 2, sd, na.rm = TRUE), .Machine$double.eps)
+        ## the standard deviations of the entries the Gaussian part sees: the
+        ## observed ones, except the zeros of a zero-inflated model
+        seen <- if (self$zero_inflation) self$zeros_bar else 1 - self$missing
+        Y_seen <- Y
+        Y_seen[seen == 0] <- NA
+        s <- apply(Y_seen, 2, sd, na.rm = TRUE)
+        s[is.na(s)] <- 1
+        self$Y_scale <- pmax(s, .Machine$double.eps)
         self$Y <- Y / matrix(self$Y_scale, nrow(Y), ncol(Y), byrow = TRUE)
       } else {
         self$Y_scale <- rep(1, ncol(Y))
@@ -184,34 +212,32 @@ NormalBlockData <- R6::R6Class(
       ## fold) falls back on the pseudo-inverse, i.e. minimum-norm least squares
       self$XtXm1     <- tryCatch(chol2inv(chol(self$XtX)), error = function(e) MASS::ginv(self$XtX))
       self$XtY       <- crossprod(self$X, self$Y)
-      if (is.null(zeros)) {
-        self$zeros <- 1 * (self$Y == 0)
-      } else {
-        stopifnot("zeros must be a matrix with the same dimensions as Y" =
-          is.matrix(zeros) && all(dim(zeros) == dim(self$Y)))
-        self$zeros <- 1 * (zeros != 0)
-      }
-      self$zeros     <- self$zeros * (1 - self$missing)
-      self$zeros_bar <- 1 - self$zeros - self$missing
-      self$npY       <- sum(self$zeros_bar)
-      self$nY        <- colSums(self$zeros_bar)
     },
 
-    #' @description The data a model of the given family is fitted on. When
-    #' `scale` was given explicitly, the object itself. Otherwise (`scale =
-    #' NULL`) the family decides: the object itself, unscaled, for the
-    #' mean-block family; a rescaled copy for the variance-block family,
-    #' built once and shared by every model fitted on it.
+    #' @description The data a model of the given family is fitted on. With
+    #' `scale = NULL`, the family decides: unscaled for the mean-block family,
+    #' rescaled for the variance-block family. Rescaled data are divided by the
+    #' standard deviations of the entries the Gaussian part of the model sees,
+    #' which leave the zeros out for a zero-inflated model. The object itself
+    #' when it already fits these needs, otherwise a copy, built once and
+    #' shared by every model fitted on it.
     #' @param model the model family, `"var"` or `"mean"`
+    #' @param zero_inflation whether the model is zero-inflated
     #' @return a [`NormalBlockData`] object
-    for_family = function(model = c("var", "mean")) {
+    for_family = function(model = c("var", "mean"), zero_inflation = FALSE) {
       model <- match.arg(model)
-      if (!is.null(self$scale) || model == "mean") return(self)
-      if (is.null(private$scaled_copy))
-        private$scaled_copy <- NormalBlockData$new(private$args$Y, private$args$X, private$args$X0,
-                                                   private$args$formula, scale = TRUE,
-                                                   zeros = private$args$zeros, check_constant = FALSE)
-      private$scaled_copy
+      rescaled <- if (is.null(self$scale)) model == "var" else self$scale
+      if (!rescaled) return(self)
+      ## without zeros, the zeros change nothing to the standard deviations
+      zi <- isTRUE(zero_inflation) && any(self$zeros == 1)
+      if (isTRUE(self$scale) && self$zero_inflation == zi) return(self)
+      key <- if (zi) "zi" else "plain"
+      if (is.null(private$scaled_copies[[key]]))
+        private$scaled_copies[[key]] <- NormalBlockData$new(private$args$Y, private$args$X, private$args$X0,
+                                                            private$args$formula, scale = TRUE,
+                                                            zeros = self$zeros, check_constant = FALSE,
+                                                            zero_inflation = zi)
+      private$scaled_copies[[key]]
     },
 
     #' @description The data restricted to some observations, with the same
@@ -226,7 +252,8 @@ NormalBlockData <- R6::R6Class(
                           X0 = if (!is.null(a$X0)) a$X0[rows, , drop = FALSE],
                           formula = a$formula, scale = self$scale,
                           zeros = self$zeros[rows, , drop = FALSE],
-                          check_constant = check_constant)
+                          check_constant = check_constant,
+                          zero_inflation = self$zero_inflation)
     },
 
     #' @description Prints the dimensions of the data, the covariates, the
@@ -342,10 +369,10 @@ NormalBlockData <- R6::R6Class(
     ols_cache     = NULL,
     masked_cache  = list(),
     zi_cache      = NULL,
-    ## the constructor's arguments, and the rescaled copy built from them for
-    ## the variance-block family when scale = NULL (see for_family())
+    ## the constructor's arguments, and the rescaled copies built from them
+    ## (see for_family())
     args          = NULL,
-    scaled_copy   = NULL
+    scaled_copies = list()
   ),
 
   ## %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -252,7 +252,7 @@ get_model <- function(data,
   model <- match.arg(model)
   ## family default for scale = NULL (see NormalBlockData): resolved once
   ## here, so that every model of a collection shares the same data object
-  data <- data$for_family(model)
+  data <- data$for_family(model, zero_inflation)
 
   changing_sparsity <- isTRUE(sparsity)
   unknown_q_list    <- !is.matrix(blocks) && length(blocks) > 1

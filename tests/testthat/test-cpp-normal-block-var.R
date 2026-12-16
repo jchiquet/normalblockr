@@ -79,6 +79,8 @@ C <- testdata$parameters$C ; q <- ncol(C)
 niter     <- 5
 threshold <- -1 # never trigger early stopping: forces exactly `niter` iterations
 
+## a zero-inflated model is fitted on its own rescaled copy of the data, whose
+## standard deviations leave the zeros out (see NormalBlockData$for_family())
 test_that("ZINormalBlockVarKnownClusters_fit matches ZINormalBlockVarKnownClusters (diagonal/spherical, unpenalized/sparse)", {
   data <- NormalBlockData$new(Y, X, scale = TRUE)
 
@@ -91,8 +93,8 @@ test_that("ZINormalBlockVarKnownClusters_fit matches ZINormalBlockVarKnownCluste
 
       zi_cond_mean <- model$.__enclos_env__$private$ZI_cond_mean
 
-      res <- ZINormalBlockVarKnownClusters_fit(Y = data$Y, X = data$X,
-                                    zeros_bar = data$zeros_bar, zi_cond_mean = zi_cond_mean, C = C,
+      res <- ZINormalBlockVarKnownClusters_fit(Y = model$data$Y, X = model$data$X,
+                                    zeros_bar = model$data$zeros_bar, zi_cond_mean = zi_cond_mean, C = C,
                                     B0 = init$B, dm1_0 = init$dm1, Omega0 = init$Omega,
                                     sparsity = sparsity, sparsity_weights = model$sparsity_weights,
                                     noise_covariance = nc, niter = niter, threshold = threshold)
@@ -122,8 +124,8 @@ test_that("ZINormalBlockVarUnknownClusters_fit matches ZINormalBlockVarUnknownCl
 
       zi_cond_mean <- model$.__enclos_env__$private$ZI_cond_mean
 
-      res <- ZINormalBlockVarUnknownClusters_fit(Y = data$Y, X = data$X,
-                                      zeros_bar = data$zeros_bar, zi_cond_mean = zi_cond_mean,
+      res <- ZINormalBlockVarUnknownClusters_fit(Y = model$data$Y, X = model$data$X,
+                                      zeros_bar = model$data$zeros_bar, zi_cond_mean = zi_cond_mean,
                                       B0 = init$B, dm1_0 = init$dm1, Omega0 = init$Omega,
                                       C0 = init$C, alpha0 = init$alpha, M0 = init$M, S0 = init$S,
                                       sparsity = sparsity, sparsity_weights = model$sparsity_weights,
