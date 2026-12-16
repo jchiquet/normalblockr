@@ -83,13 +83,12 @@ NB_control(
 - clustering_init:
 
   how to obtain the initial clustering of the q unknown blocks: a
-  heuristic name ("ward2", "kmeans", "sbm" or "spectral"), an actual
-  clustering (a vector of labels or a p x q indicator matrix, or a list
-  of either per q for a collection), or "best_of_inits" to try several
-  heuristics per model and keep the best-ELBO fit (see
-  [NormalBlockBase](https://jchiquet.github.io/normalblockr/reference/NormalBlockBase.md)'s
-  `best_of_inits()`; not supported with `sparsity = TRUE`). Default
-  `NULL`, i.e. "kmeans" for both model families.
+  heuristic name, "kmeans" or "sbm" (a Gaussian stochastic block model
+  of the covariance of the columns, slower), or an actual clustering (a
+  vector of labels or a p x q indicator matrix, or a list of either per
+  q for a collection). Default `NULL`, i.e. "kmeans" for both model
+  families. The former heuristics "ward2", "spectral" and
+  "best_of_inits" are replaced by "kmeans", with a warning.
 
 - verbose:
 

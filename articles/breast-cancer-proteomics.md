@@ -175,7 +175,7 @@ polished by
 [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
 (see below). We turn
 [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-off here, to show what it changes in the next section.[^2]
+off here, to show what it changes in the next section.
 
 ``` r
 
@@ -376,12 +376,3 @@ Clustering and Association Network Inference.” *Computational Statistics
     heavy Bioconductor dependencies and network queries; see
     `inst/CSDA_analyses/analysis_breast_cancer_proteomics.qmd` in the
     package sources for the full analysis, enrichment included.
-
-[^2]: Different heuristics can converge to substantially different (V)EM
-    local optima at the same $`q`$;
-    `NB_control(clustering_init = "best_of_inits")` tries several and
-    keeps the best-ELBO fit, at extra cost. Worth it when
-    [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-    is turned off, but on this dataset’s full range
-    [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md)
-    alone already recovers what it would add.

@@ -202,7 +202,6 @@ unknown clustering), named after the columns of Y</p></dd>
 <p></p><ul><li><p><a href="#method-NormalBlockBase-initialize"><code>NormalBlockBase$new()</code></a></p></li>
 <li><p><a href="#method-NormalBlockBase-update"><code>NormalBlockBase$update()</code></a></p></li>
 <li><p><a href="#method-NormalBlockBase-optimize"><code>NormalBlockBase$optimize()</code></a></p></li>
-<li><p><a href="#method-NormalBlockBase-best_of_inits"><code>NormalBlockBase$best_of_inits()</code></a></p></li>
 <li><p><a href="#method-NormalBlockBase-warm_start_from"><code>NormalBlockBase$warm_start_from()</code></a></p></li>
 <li><p><a href="#method-NormalBlockBase-candidates_split"><code>NormalBlockBase$candidates_split()</code></a></p></li>
 <li><p><a href="#method-NormalBlockBase-candidates_merge"><code>NormalBlockBase$candidates_merge()</code></a></p></li>
@@ -349,66 +348,23 @@ the cap is expected and not a sign of trouble.</p></dd>
 
 </div>
 
-<p></p><hr><a id="method-NormalBlockBase-best_of_inits"></a><div class="section">
-<h3 id="normalblockbase-best-of-inits-"><code>NormalBlockBase$best_of_inits()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-best-of-inits-"></a></h3>
-<p>Try several clustering-initialization heuristics and keep
-the best-ELBO converged fit (see <code><a href="NB_control.html">NB_control()</a></code>'s <code>clustering_init</code>
-for the heuristics and the rationale behind the default). Every
-candidate is first screened with a short <code>trial_niter</code> run (same idea
-as <code>candidates_split()</code>/<code>candidates_merge()</code>), and only the
-<code>max_training</code> best-screened ones are fully retrained with <code>control</code>.</p><div class="section">
-<h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
-<p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">best_of_inits</span><span class="op">(</span></span>
-<span>  inits <span class="op">=</span> <span class="va">private</span><span class="op">$</span><span class="va">default_inits</span>,</span>
-<span>  trial_niter <span class="op">=</span> <span class="fl">10</span>,</span>
-<span>  max_training <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><p></p></div>
-</div><p></p><div class="section">
-<h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
-<p></p><div class="arguments"><dl><dt><code>inits</code></dt>
-<dd><p>vector of clustering-heuristic names to try; defaults to
-the model family's own preferred order (<code>private$default_inits</code>)</p></dd>
-
-      <dt><code>trial_niter</code></dt>
-<dd><p>number of (V)EM iterations used to cheaply screen
-every candidate in <code>inits</code> before fully retraining the best few</p></dd>
-
-      <dt><code>max_training</code></dt>
-<dd><p>how many of the screened candidates (best <code>loglik</code>
-after <code>trial_niter</code> iterations) get fully retrained with <code>control</code></p></dd>
-
-      <dt><code>control</code></dt>
-<dd><p><code><a href="https://rdrr.io/r/stats/optimize.html" class="external-link">optimize()</a></code> control list (<code>niter</code>/<code>threshold</code>) used
-for the final full retraining of the <code>max_training</code> best candidates</p></dd>
-
-
-</dl><p></p></div>
-</div><p></p><div class="section">
-<h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a></h4>
-<p>a new, already-optimized model. Does not mutate the current
-object; reassign the result (<code>model &lt;- model$best_of_inits()</code>).</p>
-</div>
-
-</div>
-
 <p></p><hr><a id="method-NormalBlockBase-warm_start_from"></a><div class="section">
 <h3 id="normalblockbase-warm-start-from-"><code>NormalBlockBase$warm_start_from()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-warm-start-from-"></a></h3>
 <p>Seed this model's starting parameters from another,
 already-optimized model of the same family and q, instead of a fresh
 heuristic clustering. Used by the sparsity paths to warm-start each
 penalty from the previous one's solution.</p><div class="section">
-<h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
+<h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">warm_start_from</span><span class="op">(</span><span class="va">other</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
+<h4 id="arguments-3">Arguments<a class="anchor" aria-label="anchor" href="#arguments-3"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>other</code></dt>
 <dd><p>a model of the same class, already optimized</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
+<h4 id="returns-3">Returns<a class="anchor" aria-label="anchor" href="#returns-3"></a></h4>
 <p>Update the current object in place with <code>other</code>'s parameters</p>
 </div>
 
@@ -418,10 +374,10 @@ penalty from the previous one's solution.</p><div class="section">
 <h3 id="normalblockbase-candidates-split-"><code>NormalBlockBase$candidates_split()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-candidates-split-"></a></h3>
 <p>generate and select a set of candidate models
 by splitting the clusters of the current model</p><div class="section">
-<h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
+<h4 id="usage-4">Usage<a class="anchor" aria-label="anchor" href="#usage-4"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">candidates_split</span><span class="op">(</span>trial_niter <span class="op">=</span> <span class="fl">5</span>, split_rule <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
+<h4 id="arguments-4">Arguments<a class="anchor" aria-label="anchor" href="#arguments-4"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>trial_niter</code></dt>
 <dd><p>number of (V)EM iterations used to cheaply score each
 candidate before the caller fully re-optimizes the best few – kept
@@ -441,10 +397,10 @@ short on purpose.</p></dd>
 <h3 id="normalblockbase-candidates-merge-"><code>NormalBlockBase$candidates_merge()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-candidates-merge-"></a></h3>
 <p>generate and select a set of candidate models
 by merging the clusters of the current model</p><div class="section">
-<h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
+<h4 id="usage-5">Usage<a class="anchor" aria-label="anchor" href="#usage-5"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">candidates_merge</span><span class="op">(</span>max_candidates <span class="op">=</span> <span class="fl">30</span>, trial_niter <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
+<h4 id="arguments-5">Arguments<a class="anchor" aria-label="anchor" href="#arguments-5"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>max_candidates</code></dt>
 <dd><p>merge candidates are, unlike split's, quadratic
 in q (<code>choose(q, q-2)</code> pairs): beyond <code>max_candidates</code> pairs, only
@@ -468,10 +424,10 @@ parameters and, for an unknown clustering, at the MAP partition (see
 <code><a href="normal_block_cv.html">normal_block_cv()</a></code>). It is exact, computed for variance-block models
 with q x q matrices only (Woodbury identity), and given on Y's original
 scale.</p><div class="section">
-<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
+<h4 id="usage-6">Usage<a class="anchor" aria-label="anchor" href="#usage-6"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">heldout_loglik</span><span class="op">(</span><span class="va">newdata</span>, per_observation <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
+<h4 id="arguments-6">Arguments<a class="anchor" aria-label="anchor" href="#arguments-6"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>newdata</code></dt>
 <dd><p>a <a href="NormalBlockData.html">NormalBlockData</a> object with the same variables and
 covariates (and zero-inflation covariates) as the training data.</p></dd>
@@ -483,7 +439,7 @@ rather than their sum.</p></dd>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a></h4>
+<h4 id="returns-4">Returns<a class="anchor" aria-label="anchor" href="#returns-4"></a></h4>
 <p>the held-out log-likelihood, or a vector of <code>newdata$n</code> values</p>
 </div>
 
@@ -496,17 +452,17 @@ original units. For the variance-block family, <code>X B</code>: the latent bloc
 signals average out, so that on the training X it differs from
 <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, which adds their posterior mean. The mean-block family
 overrides it.</p><div class="section">
-<h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
+<h4 id="usage-7">Usage<a class="anchor" aria-label="anchor" href="#usage-7"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">new_X</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-8">Arguments<a class="anchor" aria-label="anchor" href="#arguments-8"></a></h4>
+<h4 id="arguments-7">Arguments<a class="anchor" aria-label="anchor" href="#arguments-7"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>new_X</code></dt>
 <dd><p>new set of covariates.</p></dd>
 
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a></h4>
+<h4 id="returns-5">Returns<a class="anchor" aria-label="anchor" href="#returns-5"></a></h4>
 <p>A n*p prediction matrix for new observations</p>
 </div>
 
@@ -517,10 +473,10 @@ overrides it.</p><div class="section">
 <p>Extract the network encoded by Omega, as a matrix rather
 than a plot (see <code>$plot_network()</code>): between clusters for the
 variance-block family, between variables for the mean-block family.</p><div class="section">
-<h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
+<h4 id="usage-8">Usage<a class="anchor" aria-label="anchor" href="#usage-8"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">latent_network</span><span class="op">(</span>type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"partial_cor"</span>, <span class="st">"support"</span>, <span class="st">"precision"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-9">Arguments<a class="anchor" aria-label="anchor" href="#arguments-9"></a></h4>
+<h4 id="arguments-8">Arguments<a class="anchor" aria-label="anchor" href="#arguments-8"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>type</code></dt>
 <dd><p>edge value in the network: "support" (binary edges),
 "precision" (entries of the precision matrix, on the scale of the fit)
@@ -529,7 +485,7 @@ or "partial_cor" (partial correlations)</p></dd>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-7">Returns<a class="anchor" aria-label="anchor" href="#returns-7"></a></h4>
+<h4 id="returns-6">Returns<a class="anchor" aria-label="anchor" href="#returns-6"></a></h4>
 <p>a sparse square matrix, q x q (variance-block) or p x p
 (mean-block), with named rows and columns</p>
 </div>
@@ -540,10 +496,10 @@ or "partial_cor" (partial correlations)</p></dd>
 <h3 id="normalblockbase-plot-loglik-"><code>NormalBlockBase$plot_loglik()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-plot-loglik-"></a></h3>
 <p>plots the evolution of the objective (log-likelihood or ELBO)
 across the (V)EM iterations of the last call to <code><a href="https://rdrr.io/r/stats/optimize.html" class="external-link">optimize()</a></code>.</p><div class="section">
-<h4 id="usage-10">Usage<a class="anchor" aria-label="anchor" href="#usage-10"></a></h4>
+<h4 id="usage-9">Usage<a class="anchor" aria-label="anchor" href="#usage-9"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">plot_loglik</span><span class="op">(</span>show_increment <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-10">Arguments<a class="anchor" aria-label="anchor" href="#arguments-10"></a></h4>
+<h4 id="arguments-9">Arguments<a class="anchor" aria-label="anchor" href="#arguments-9"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>show_increment</code></dt>
 <dd><p>whether to add a second panel with the (log10)
 increment between iterations, relative to the objective if the
@@ -553,7 +509,7 @@ convergence rule is relative, and the convergence <code>threshold</code>
 
 </dl><p></p></div>
 </div><p></p><div class="section">
-<h4 id="returns-8">Returns<a class="anchor" aria-label="anchor" href="#returns-8"></a></h4>
+<h4 id="returns-7">Returns<a class="anchor" aria-label="anchor" href="#returns-7"></a></h4>
 <p>a <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot2::ggplot</a></code> graph</p>
 </div>
 
@@ -563,7 +519,7 @@ convergence rule is relative, and the convergence <code>threshold</code>
 <h3 id="normalblockbase-plot-network-"><code>NormalBlockBase$plot_network()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-plot-network-"></a></h3>
 <p>Plot the network encoded by Omega (see
 <code>$latent_network()</code> to extract it as a matrix).</p><div class="section">
-<h4 id="usage-11">Usage<a class="anchor" aria-label="anchor" href="#usage-11"></a></h4>
+<h4 id="usage-10">Usage<a class="anchor" aria-label="anchor" href="#usage-10"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">plot_network</span><span class="op">(</span></span>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"partial_cor"</span>, <span class="st">"support"</span><span class="op">)</span>,</span>
 <span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"igraph"</span>, <span class="st">"corrplot"</span><span class="op">)</span>,</span>
@@ -574,7 +530,7 @@ convergence rule is relative, and the convergence <code>threshold</code>
 <span>  plot <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-11">Arguments<a class="anchor" aria-label="anchor" href="#arguments-11"></a></h4>
+<h4 id="arguments-10">Arguments<a class="anchor" aria-label="anchor" href="#arguments-10"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>type</code></dt>
 <dd><p>edge value in the network: "partial_cor" (partial
 correlations) or "support" (binary edges).</p></dd>
@@ -609,7 +565,7 @@ default, the cluster names (variance-block) or the variable names
 <h3 id="normalblockbase-plot-"><code>NormalBlockBase$plot()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-plot-"></a></h3>
 <p>plots the evolution of the objective during model optimization
 (see <code>plot_loglik()</code>)</p><div class="section">
-<h4 id="usage-12">Usage<a class="anchor" aria-label="anchor" href="#usage-12"></a></h4>
+<h4 id="usage-11">Usage<a class="anchor" aria-label="anchor" href="#usage-11"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">plot</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div>
 
@@ -618,10 +574,10 @@ default, the cluster names (variance-block) or the variable names
 <p></p><hr><a id="method-NormalBlockBase-print"></a><div class="section">
 <h3 id="normalblockbase-print-"><code>NormalBlockBase$print()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-print-"></a></h3>
 <p>User friendly print method</p><div class="section">
-<h4 id="usage-13">Usage<a class="anchor" aria-label="anchor" href="#usage-13"></a></h4>
+<h4 id="usage-12">Usage<a class="anchor" aria-label="anchor" href="#usage-12"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">print</span><span class="op">(</span>model <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"A "</span>, <span class="va">self</span><span class="op">$</span><span class="va">who_am_I</span>, <span class="st">".\n"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-12">Arguments<a class="anchor" aria-label="anchor" href="#arguments-12"></a></h4>
+<h4 id="arguments-11">Arguments<a class="anchor" aria-label="anchor" href="#arguments-11"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>model</code></dt>
 <dd><p>First line of the print output</p></dd>
 
@@ -634,10 +590,10 @@ default, the cluster names (variance-block) or the variable names
 <p></p><hr><a id="method-NormalBlockBase-clone"></a><div class="section">
 <h3 id="normalblockbase-clone-"><code>NormalBlockBase$clone()</code><a class="anchor" aria-label="anchor" href="#normalblockbase-clone-"></a></h3>
 <p>The objects of this class are cloneable with this method.</p><div class="section">
-<h4 id="usage-14">Usage<a class="anchor" aria-label="anchor" href="#usage-14"></a></h4>
+<h4 id="usage-13">Usage<a class="anchor" aria-label="anchor" href="#usage-13"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">NormalBlockBase</span><span class="op">$</span><span class="fu">clone</span><span class="op">(</span>deep <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
-<h4 id="arguments-13">Arguments<a class="anchor" aria-label="anchor" href="#arguments-13"></a></h4>
+<h4 id="arguments-12">Arguments<a class="anchor" aria-label="anchor" href="#arguments-12"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>deep</code></dt>
 <dd><p>Whether to make a deep clone.</p></dd>
 

@@ -127,11 +127,12 @@ a sparsity path with its clustering held fixed (stability selection).</p></dd>
 
 <dt id="arg-clustering-init">clustering_init<a class="anchor" aria-label="anchor" href="#arg-clustering-init"></a></dt>
 <dd><p>how to obtain the initial clustering of the q
-unknown blocks: a heuristic name ("ward2", "kmeans", "sbm" or
-"spectral"), an actual clustering (a vector of labels or a p x q indicator
-matrix, or a list of either per q for a collection), or "best_of_inits" to
-try several heuristics per model and keep the best-ELBO fit (see
-<a href="NormalBlockBase.html">NormalBlockBase</a>'s <code>best_of_inits()</code>; not supported with <code>sparsity = TRUE</code>). Default <code>NULL</code>, i.e. "kmeans" for both model families.</p></dd>
+unknown blocks: a heuristic name, "kmeans" or "sbm" (a Gaussian stochastic
+block model of the covariance of the columns, slower), or an actual
+clustering (a vector of labels or a p x q indicator matrix, or a list of
+either per q for a collection). Default <code>NULL</code>, i.e. "kmeans" for both
+model families. The former heuristics "ward2", "spectral" and
+"best_of_inits" are replaced by "kmeans", with a warning.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>

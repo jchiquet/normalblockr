@@ -48,8 +48,13 @@
 <code><a href="../reference/zero_probabilities.html">zero_probabilities()</a></code> gives the probabilities of zero of a zero-inflated model or collection, at the observations or at new zero-inflation covariates, and <code>coef(type = "zero")</code> the coefficients of their logistic regressions.</li>
 </ul></div>
 <div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>The initial clusterings <code>"ward2"</code>, <code>"spectral"</code> and <code>"best_of_inits"</code> of <code>NB_control(clustering_init = )</code> are removed: <code>kmeans</code> followed by <code><a href="../reference/model_selection.html">refine()</a></code>, the default, reaches the best fits or fits close to them in both families, on simulated and real data. These values now fall back to <code>"kmeans"</code> with a warning. <code>"sbm"</code> and a clustering given by the user remain. The <code>best_of_inits()</code> method of the models is removed.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>When Y is rescaled (the default of variance-block models), the standard deviations of a zero-inflated model now leave out the zeros, as its Gaussian part does. They included them, so that the scale of a variable mostly reflected its proportion of zeros, and the values standing for the zeros given through <code>zeros</code> changed the fit (<a href="https://github.com/jchiquet/normalblockr/issues/103" class="external-link">#103</a>).</li>
+<ul><li><p>The <code>kmeans</code> initialization no longer stops when the variables take fewer distinct values than the number of clusters, as all-zero residuals of zero-inflated variables can; it falls back to a hierarchical clustering.</p></li>
+<li><p>When Y is rescaled (the default of variance-block models), the standard deviations of a zero-inflated model now leave out the zeros, as its Gaussian part does. They included them, so that the scale of a variable mostly reflected its proportion of zeros, and the values standing for the zeros given through <code>zeros</code> changed the fit (<a href="https://github.com/jchiquet/normalblockr/issues/103" class="external-link">#103</a>).</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-development-version">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-development-version"></a></h3>
@@ -58,7 +63,6 @@
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
 <ul><li>The zero-inflated vignette is rewritten. It presents the zero-inflated variant as a two-part model, fits the log-biomasses of <code>onema</code> with their zeros given apart, lets the probabilities of zero depend on temperature, and shows that the zeros coded as missing values give the same clustering.</li>
-<li>The <code>ward2</code> initialization is no longer advised for zero-inflated abundance data, since the default <code>kmeans</code> reaches better fits on <code>onema</code> with the corrected rescaling.</li>
 </ul></div>
 </div>
     <div class="section level2">

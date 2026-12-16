@@ -158,8 +158,6 @@ model families.
 
 - [`NormalBlockBase$optimize()`](#method-NormalBlockBase-optimize)
 
-- [`NormalBlockBase$best_of_inits()`](#method-NormalBlockBase-best_of_inits)
-
 - [`NormalBlockBase$warm_start_from()`](#method-NormalBlockBase-warm_start_from)
 
 - [`NormalBlockBase$candidates_split()`](#method-NormalBlockBase-candidates_split)
@@ -338,56 +336,6 @@ calls optimization (EM or heuristic) and updates relevant fields
 #### Returns
 
 optimizes the model and updates its parameters
-
-------------------------------------------------------------------------
-
-### `NormalBlockBase$best_of_inits()`
-
-Try several clustering-initialization heuristics and keep the best-ELBO
-converged fit (see
-[`NB_control()`](https://jchiquet.github.io/normalblockr/reference/NB_control.md)'s
-`clustering_init` for the heuristics and the rationale behind the
-default). Every candidate is first screened with a short `trial_niter`
-run (same idea as `candidates_split()`/`candidates_merge()`), and only
-the `max_training` best-screened ones are fully retrained with
-`control`.
-
-#### Usage
-
-    NormalBlockBase$best_of_inits(
-      inits = private$default_inits,
-      trial_niter = 10,
-      max_training = 2,
-      control = NB_control(verbose = FALSE)
-    )
-
-#### Arguments
-
-- `inits`:
-
-  vector of clustering-heuristic names to try; defaults to the model
-  family's own preferred order (`private$default_inits`)
-
-- `trial_niter`:
-
-  number of (V)EM iterations used to cheaply screen every candidate in
-  `inits` before fully retraining the best few
-
-- `max_training`:
-
-  how many of the screened candidates (best `loglik` after `trial_niter`
-  iterations) get fully retrained with `control`
-
-- `control`:
-
-  [`optimize()`](https://rdrr.io/r/stats/optimize.html) control list
-  (`niter`/`threshold`) used for the final full retraining of the
-  `max_training` best candidates
-
-#### Returns
-
-a new, already-optimized model. Does not mutate the current object;
-reassign the result (`model <- model$best_of_inits()`).
 
 ------------------------------------------------------------------------
 

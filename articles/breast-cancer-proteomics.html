@@ -240,13 +240,7 @@ models, one per
 fitted independently, each cold-started from a clustering heuristic on
 the residuals (<code>kmeans</code> by default), then polished by
 <code><a href="../reference/model_selection.html">refine()</a></code> (see below). We turn <code><a href="../reference/model_selection.html">refine()</a></code> off
-here, to show what it changes in the next section.<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;Different heuristics can converge to substantially
-different (V)EM local optima at the same
-&lt;math display=&quot;inline&quot; xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;semantics&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;annotation encoding=&quot;application/x-tex&quot;&gt;q&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;;
-&lt;code&gt;NB_control(clustering_init = &quot;best_of_inits&quot;)&lt;/code&gt; tries several
-and keeps the best-ELBO fit, at extra cost. Worth it when
-&lt;code&gt;&lt;a href=&quot;../reference/model_selection.html&quot;&gt;refine()&lt;/a&gt;&lt;/code&gt; is turned off, but on this dataset’s full range
-&lt;code&gt;&lt;a href=&quot;../reference/model_selection.html&quot;&gt;refine()&lt;/a&gt;&lt;/code&gt; alone already recovers what it would add.&lt;/p&gt;"><sup>2</sup></a></p>
+here, to show what it changes in the next section.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">NB_prot_subtype</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/normal_block.html">normal_block</a></span><span class="op">(</span><span class="va">data_subtype</span>, blocks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">30</span>, control <span class="op">=</span> <span class="fu"><a href="../reference/NB_control.html">NB_control</a></span><span class="op">(</span>refine <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Fitting a collection of diagonal normal-block-var models over q </span></span>
