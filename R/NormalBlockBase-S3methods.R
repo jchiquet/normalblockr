@@ -12,7 +12,10 @@
 #' @details
 #' - `coef()`: the regression coefficients B, one column per variable for the
 #'   variance-block models (on the original scale of Y), one column per
-#'   cluster for the mean-block models.
+#'   cluster for the mean-block models. With `type = "zero"`, for a
+#'   zero-inflated model, the coefficients of the logistic regressions of the
+#'   zeros on the zero-inflation design X0, one column per variable (see
+#'   [zero_probabilities()]).
 #' - `sigma()`: the covariance `Omega^-1`, between the latent block signals
 #'   for the variance-block models (on the scale of the fit), between the
 #'   variables for the mean-block models.
@@ -36,9 +39,13 @@
 #' `print.summary.NormalBlockBase()`, the output of `summary()`.
 #' @param new_X a matrix of covariates for new observations, with the columns
 #' of the design matrix X.
+#' @param type for `coef()`, `"mean"` (the default) for the regression
+#' coefficients B, or `"zero"` for those of the probabilities of zero of a
+#' zero-inflated model.
 #' @param ... not used, only here for S3 compatibility
 #' @return
-#' - `coef()`: a d x p (variance-block) or d x q (mean-block) matrix.
+#' - `coef()`: a d x p (variance-block) or d x q (mean-block) matrix; with
+#'   `type = "zero"`, a d0 x p matrix.
 #' - `sigma()`: a q x q (variance-block) or p x p (mean-block) matrix.
 #' - `fitted()`, `residuals()`, `predict()`: a matrix with p columns.
 #' - `logLik()`: an object of class `"logLik"`.
@@ -65,8 +72,13 @@ NULL
 
 #' @rdname model_methods
 #' @export
-coef.NormalBlockBase <- function(object, ...){
+coef.NormalBlockBase <- function(object, type = c("mean", "zero"), ...){
   stopifnot(isNB(object))
+  type <- match.arg(type)
+  if (type == "zero") {
+    check_zero_inflated(object, "coef")
+    return(with_dimnames(object$model_par$B0, colnames(object$data$X0), colnames(object$data$Y)))
+  }
   B <- object$model_par$B
   if (inherits(object, "NormalBlockVarBase")) {
     B <- B * matrix(object$data$Y_scale, nrow(B), ncol(B), byrow = TRUE)

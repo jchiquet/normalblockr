@@ -1,5 +1,12 @@
 # normalblockr (development version)
 
+## New features
+
+* `zero_probabilities()` gives the probabilities of zero of a zero-inflated
+  model or collection, at the observations or at new zero-inflation
+  covariates, and `coef(type = "zero")` the coefficients of their logistic
+  regressions.
+
 ## Bug fixes
 
 * When Y is rescaled (the default of variance-block models), the standard
