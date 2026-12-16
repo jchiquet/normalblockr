@@ -187,10 +187,17 @@ NormalBlockCollectionClusters <- R6::R6Class(
     print = function() {
       super$print()
       viol <- self$deviance_violations
-      if (length(viol) > 0)
-        cat("* Warning: the deviance increases with q at q =", paste(viol, collapse = ", "),
-            "\n    (nested models: a sign of poor local optima",
-            if (private$refined) "that refine() did not repair).\n" else "). Try refine().\n")
+      if (length(viol) > 0) {
+        cat("* Warning: the deviance increases with q at q =", paste(viol, collapse = ", "), "\n")
+        local <- if (private$refined) "a poor local optimum that refine() did not repair"
+                 else "a poor local optimum, which refine() may repair"
+        ## with an ELBO, an increase also arises beyond the q the data support
+        cause <- if (isTRUE(self$models[[1]]$variational))
+          paste0("(nested models: ", local, ", or more clusters than the data support, ",
+                 "the gap of the variational approximation growing with q).")
+        else paste0("(nested models: ", local, ").")
+        cat_wrapped(cause, label = "    ", indent = 5)
+      }
       invisible(self)
     }
   ),
@@ -209,7 +216,11 @@ NormalBlockCollectionClusters <- R6::R6Class(
     q_list = function() map_dbl(self$models, "q"),
     #' @field deviance_violations the values of q whose deviance is higher
     #' than at the previous q of the collection. The models being nested, each
-    #' one signals a poor local optimum, which `refine()` can repair.
+    #' one signals a poor local optimum, which `refine()` can repair, or, when
+    #' the objective is an ELBO, more clusters than the data support: the gap
+    #' between the ELBO and the log-likelihood grows with q, and the fits whose
+    #' clusters are all occupied can then be worse than a fit with an empty
+    #' cluster.
     deviance_violations = function() {
       ord <- order(self$q_list)
       dev <- self$criteria$deviance[ord]

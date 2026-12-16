@@ -730,6 +730,13 @@ NormalBlockBase <- R6::R6Class(
     },
     #' @field zero_inflation whether the model is zero-inflated
     zero_inflation = function() private$zi,
+    #' @field variational whether the objective is an ELBO rather than the
+    #' log-likelihood: an unknown clustering, for a variance-block model or a
+    #' mean-block model with a full covariance
+    variational = function() {
+      !private$known_clusters &&
+        (inherits(self, "NormalBlockVarBase") || identical(private$res_covariance, "full"))
+    },
     #' @field q number of blocks
     q = function() as.integer(ncol(private$C)),
     #' @field n_edges number of edges of the network (non null coefficient of the sparse precision matrix Omega)

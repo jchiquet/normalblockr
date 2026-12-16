@@ -43,6 +43,21 @@ stable).
    `refine()` repairs poor local optima, not that it removes every
    violation. Leads: iterate `refine()` until no model improves, or retry
    the remaining violating q from both neighbours with more candidates.
+   Diagnosed on `onema` (2026-12-16, zero-inflated variance-block model of
+   the vignette, q = 2..10): the increases beyond q = 6, the ICL choice, are
+   not local optima, and none of these leads would remove them. A much
+   tighter stopping rule changes nothing, nor do `refine()` with 20 trial
+   iterations, `best_of_inits` or 46 starts from the q = 6 partition with one
+   species split off. The exact deviance of the MAP partitions, refitted with
+   a known clustering, decreases up to q = 9. The ELBO deviance exceeds it by
+   the cost of the partition (-2 sum tau log alpha, 48 to 184) and a
+   variational gap on W (3 to 180), both growing with q, and beyond q = 6 an
+   extra cluster gains less than this gap grows. Nestedness only holds
+   through the fit with an empty cluster, which the (V)EM never reaches. On
+   `brca_rppa` the gap also grows, but no increase remains after `refine()`.
+   Since 1.1.0.9000 the warning of `print()` names this cause when the
+   objective is an ELBO (`variational` field). Study:
+   `convergence/deviance_gap.R` in the article repository.
 4. **The relative rule stops large, slowly converging fits early.** On the
    variance-block fits of the article's complexity study with q = 40
    (n = 400, p = 200, objective about -1.25e5), relative 1e-8 amounts to an
