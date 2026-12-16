@@ -106,8 +106,8 @@ zi_weighted_fit <- function(data, mask = data$zeros_bar) {
 }
 
 # Ward.D2 clustering tree of the p columns of R by pairwise correlation
-# distance (1 - cor); shared by the "ward2" heuristic, its fallback for any
-# heuristic that collapses to fewer than q clusters, and sbm_clustering_path().
+# distance (1 - cor): the fallback of any heuristic that collapses to fewer
+# than q clusters, including sbm_clustering_path().
 # cor() is NA for a (near-)constant column: treated as uncorrelated (cor = 0)
 # rather than letting dist()/hclust() fail on NA input.
 ward2_tree <- function(R) {
@@ -159,6 +159,9 @@ compress_columns <- function(R, tol = 1e-10) {
 }
 
 kmeans_columns <- function(R, q) {
+  ## fewer distinct columns than q stops kmeans(): a collapsed clustering
+  ## sends the model to its fallback instead
+  if (nrow(unique(t(R))) < q) return(rep(1L, ncol(R)))
   stats::kmeans(t(R), q, nstart = 30, iter.max = 50)$cluster
 }
 
@@ -169,45 +172,10 @@ kmeans_clustering_path <- function(R, q_list) {
   stats::setNames(lapply(q_list, function(q) kmeans_columns(Rc, q)), q_list)
 }
 
-# Clusters R into every q in q_list by cutting a SINGLE hierarchical tree,
-# rather than rebuilding it once per q. cutree() can return fewer than q groups
-# on exactly tied merge heights; that q is left to the model's own heuristic_clustering().
-ward2_clustering_path <- function(R, q_list) {
-  tree <- ward2_tree(R)
-  stats::setNames(lapply(q_list, function(q) stats::cutree(tree, q)), q_list)
-}
-
-# cov(R)'s eigendecomposition plus its numerical rank, shared by the spectral
-# heuristic's two call sites (private$clustering_methods$spectral in
-# R/NormalBlockBase.R, and spectral_clustering_path() below). Eigenvectors
-# past the rank are an arbitrary completion of the null space, not derived
-# from the data at all, so capping at the rank rather than at whatever q was
-# asked for matters: R = X %*% B for the mean-block family is routinely
-# rank << q (d small, q explored well above it).
-spectral_eig_rank <- function(R) {
-  eig <- eigen(stats::cov(R), symmetric = TRUE)
-  list(vectors = eig$vectors, rank = max(1L, sum(eig$values > 1e-8 * max(eig$values))))
-}
-
-# The eigendecomposition above is q-independent, only the number of leading
-# vectors kept and the kmeans that follows are not -- computed once and
-# reused across the whole q_list rather than once per q.
-spectral_clustering_path <- function(R, q_list) {
-  eig <- spectral_eig_rank(R)
-  stats::setNames(
-    lapply(q_list, function(q) {
-      U <- eig$vectors[, seq_len(min(q, eig$rank)), drop = FALSE]
-      U <- U / pmax(sqrt(rowSums(U^2)), 1e-10)
-      stats::kmeans(U, q, nstart = 30, iter.max = 50)$cluster
-    }),
-    q_list
-  )
-}
-
 # Precomputes, for a collection over q_list, whatever part of the requested
 # clustering heuristic is shared across q, and returns one clustering per q
-# (named by q). Returns NULL when nothing can be shared ("best_of_inits", an
-# explicit clustering): every model then runs its own heuristic_clustering().
+# (named by q). Returns NULL when nothing can be shared (an explicit
+# clustering): every model then runs its own heuristic_clustering().
 #
 # `R` is the matrix the family hands to its clustering heuristics: the
 # residuals for variance-block models, the fitted mean trajectory for
@@ -220,8 +188,6 @@ clustering_path_for_collection <- function(R, q_list, method) {
   heur <- q_list[q_list < ncol(R)]
   path <- if (length(heur) == 0) list() else switch(method,
                  "sbm"      = sbm_clustering_path(R, heur),
-                 "ward2"    = ward2_clustering_path(R, heur),
-                 "spectral" = spectral_clustering_path(R, heur),
                  "kmeans"   = kmeans_clustering_path(R, heur),
                  NULL)
   if (is.null(path)) return(NULL)
@@ -243,7 +209,7 @@ clustering_path_for_family <- function(mydata, q_list, family = c("var", "mean")
   method <- control$clustering_init
   if (is.null(method)) method <- "kmeans"   # both families, see NB_control()
   if (!is.character(method) || length(method) != 1) return(NULL)
-  if (!method %in% c("sbm", "ward2", "spectral", "kmeans")) return(NULL)
+  if (!method %in% c("sbm", "kmeans")) return(NULL)
 
   masked <- mydata$is_masked(zero_inflation)
   R <- if (family == "var") {
@@ -275,11 +241,6 @@ clustering_inits <- function(mydata, q_list, family, zero_inflation, control) {
     else control$clustering_init
   })
 }
-
-# Whether NB_control(clustering_init = "best_of_inits") was requested (see
-# best_of_inits() in NormalBlockBase.R). identical() keeps this safe when
-# clustering_init is a list or an explicit clustering.
-uses_best_of_inits <- function(control) identical(control$clustering_init, "best_of_inits")
 
 ## a progress line rewritten in place, for the console; "" clears it
 cat_progress <- function(...) {

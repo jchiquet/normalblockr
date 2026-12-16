@@ -34,20 +34,13 @@ test_that("a q-range collection shares the q-independent part of its heuristic",
   R  <- d$ols_fit()$R
   q_list <- 2:5
 
-  ## ward2: one tree, cut at each q -- identical to cutting a per-q tree
-  path <- normalblockr:::clustering_path_for_collection(R, q_list, "ward2")
-  expect_equal(length(path), length(q_list))
-  for (i in seq_along(q_list)) {
-    expect_equal(path[[i]], cutree(normalblockr:::ward2_tree(R), q_list[i]))
-  }
-
   ## kmeans shares its lossless row compression, but not Lloyd's algorithm
   km <- normalblockr:::clustering_path_for_collection(R, q_list, "kmeans")
   for (i in seq_along(q_list)) expect_equal(length(unique(km[[i]])), q_list[i])
 
-  ## nothing is shareable for the model's own best_of_inits search
-  expect_null(normalblockr:::clustering_path_for_collection(R, q_list, "best_of_inits"))
-  expect_null(normalblockr:::clustering_path_for_collection(R, q_list, c("ward2", "kmeans")))
+  ## nothing is shared for an unknown name or several names
+  expect_null(normalblockr:::clustering_path_for_collection(R, q_list, "ward2"))
+  expect_null(normalblockr:::clustering_path_for_collection(R, q_list, c("sbm", "kmeans")))
 })
 
 test_that("sharing the heuristic leaves the fitted collection unchanged", {
@@ -56,16 +49,17 @@ test_that("sharing the heuristic leaves the fitted collection unchanged", {
   d  <- NormalBlockData$new(ex$Y, ex$X)
   q_list <- 2:5
 
-  ## ward2 named explicitly (kmeans is the default), refine() off: the point is
-  ## the cold-started collection
+  ## sbm (deterministic) named explicitly, refine() off: the point is the
+  ## cold-started collection; a loose threshold keeps the fits short
   shared <- normal_block(d, blocks = q_list,
-                         control = NB_control(verbose = FALSE, clustering_init = "ward2", refine = FALSE))
+                         control = NB_control(verbose = FALSE, clustering_init = "sbm", refine = FALSE,
+                                              threshold = 1e-6))
 
-  ## the same models, each cold-started from its own independently-built tree
-  per_model <- lapply(q_list, function(q) {
-    cl <- cutree(normalblockr:::ward2_tree(d$ols_fit()$R), q)
-    normal_block(d, blocks = q, control = NB_control(verbose = FALSE, clustering_init = cl))
-  })
+  ## the same models, each cold-started from the clustering of the SBM path
+  path <- normalblockr:::sbm_clustering_path(d$for_family("var")$ols_fit()$R, q_list)
+  per_model <- lapply(seq_along(q_list), function(i)
+    normal_block(d, blocks = q_list[i], control = NB_control(verbose = FALSE, clustering_init = path[[i]],
+                                                                  threshold = 1e-6)))
 
   expect_equal(sapply(shared$models, function(m) m$loglik),
                sapply(per_model, function(m) m$loglik))
@@ -80,11 +74,11 @@ test_that("a heuristic that collapses below q falls back to the model's own", {
   ## groups than there are distinct variables forces the degenerate case.
   set.seed(6)
   R <- matrix(rnorm(40), 20, 2)[, c(1, 1, 2, 2)] # only two distinct columns
-  path <- normalblockr:::clustering_path_for_collection(R, c(2, 4), "ward2")
+  path <- normalblockr:::clustering_path_for_collection(R, c(2, 4), "kmeans")
   ## whatever it returns per q is either exactly q groups, or the method name
   for (i in seq_along(path)) {
     cl <- path[[i]]
-    expect_true(identical(cl, "ward2") || length(unique(cl)) == c(2, 4)[i])
+    expect_true(identical(cl, "kmeans") || length(unique(cl)) == c(2, 4)[i])
   }
 })
 
@@ -201,21 +195,4 @@ test_that("zero-inflated collections also use the shared sbm path, clustering th
     expect_equal(length(unique(get_clusters(C0))), model$q)
   }
   expect_no_error(coll$optimize(control = list(niter = 3, threshold = -1, verbose = FALSE)))
-})
-
-test_that("spectral_clustering_path() shares the rank cap with the single-q heuristic", {
-  ## Same regime as the rank-cap test in test-clustering-heuristics.R: R with
-  ## rank << max(q_list). Without the cap, kmeans still returns q clusters
-  ## (no error, no visible collapse), just built partly from noise directions
-  ## -- the failure mode is silent, so this checks agreement with the
-  ## single-q path rather than an error.
-  set.seed(41)
-  ex <- generate_normal_block_mean_data(n = 100, p = 30, d = 2, q = 5)
-  d  <- NormalBlockData$new(ex$Y, ex$X)
-  R  <- d$X %*% d$ols_fit()$B
-  q_list <- 2:7
-
-  path <- normalblockr:::spectral_clustering_path(R, q_list)
-  expect_equal(length(path), length(q_list))
-  for (i in seq_along(q_list)) expect_equal(length(unique(path[[i]])), q_list[i])
 })

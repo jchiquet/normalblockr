@@ -35,10 +35,9 @@ test_that("zero-inflation depending on covariates X0", {
     expect_lt(model$BIC, 3150)
     expect_lt(sqrt(mean((model$fitted - td$Y)^2)), 0.75)
   }
-  ## kmeans lands in a worse local optimum on these small data
   set.seed(1)
   model <- normal_block(d, ncol(Ctrue), zero_inflation = TRUE,
-                        control = NB_control(verbose = FALSE, clustering_init = "ward2"))
+                        control = NB_control(verbose = FALSE))
   expect_gt(model$loglik, -1450)
   expect_lt(model$BIC, 3200)
   expect_lt(sqrt(mean((model$fitted - td$Y)^2)), 0.8)

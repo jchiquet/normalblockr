@@ -158,8 +158,6 @@ NormalBlockMeanBase <- R6::R6Class(
         -0.5 * (sum(o) * log(2 * pi) + 2 * sum(log(diag(cS))) + sum(z^2))
       }, numeric(1))
     },
-    ## heuristics tried by best_of_inits()
-    default_inits     = c("kmeans", "ward2", "spectral"),
     ## split() rule used by refine() unless told otherwise (see split())
     default_split_rule = "noise",
     family_name       = "normal-block-mean",

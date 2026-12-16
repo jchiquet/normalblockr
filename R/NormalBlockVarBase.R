@@ -196,8 +196,6 @@ NormalBlockVarBase <- R6::R6Class(
         -0.5 * (sum(o) * log(2 * pi) + logdet + sum(d * r^2) - sum(w^2))
       }, numeric(1))
     },
-    ## heuristics tried by best_of_inits()
-    default_inits     = c("kmeans", "ward2", "spectral"),
     ## split() rule used by refine() unless told otherwise (see split())
     default_split_rule = "kmeans",
     dm1               = NA, # diagonal vector of inverse variance matrix (variables level)

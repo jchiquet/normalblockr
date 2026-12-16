@@ -70,10 +70,6 @@ normal_block <- function(data,
     stop("`clustering_init`, given as a list, must have one clustering per number of clusters ",
          "in `blocks` (", length(blocks), "), not ", length(control$clustering_init), ".",
          call. = FALSE)
-  stopifnot(
-    "clustering_init = 'best_of_inits' is not supported together with sparsity = TRUE (a sparsity path warm-starts a single clustering across all penalties)" =
-      !(uses_best_of_inits(control) && isTRUE(sparsity))
-  )
 
   fit <- get_model(data, blocks, sparsity = sparsity,
                    zero_inflation = zero_inflation,
@@ -83,12 +79,7 @@ normal_block <- function(data,
   ## Estimation/optimization
   if (control$verbose) cat("Fitting a", fit$who_am_I, "\n")
 
-  ## a known clustering has no initialization to choose
-  if (uses_best_of_inits(control) && isNB(fit) && !is.matrix(blocks)) {
-    fit <- fit$best_of_inits(control = control)
-  } else {
-    fit$optimize(control)
-  }
+  fit$optimize(control)
 
   ## Finishing
   if (control$verbose) cat("\nDONE\n")
@@ -130,12 +121,12 @@ normal_block <- function(data,
 #' initial value (`clustering_init`) during the optimization; used to refit
 #' a sparsity path with its clustering held fixed (stability selection).
 #' @param clustering_init how to obtain the initial clustering of the q
-#' unknown blocks: a heuristic name ("ward2", "kmeans", "sbm" or
-#' "spectral"), an actual clustering (a vector of labels or a p x q indicator
-#' matrix, or a list of either per q for a collection), or "best_of_inits" to
-#' try several heuristics per model and keep the best-ELBO fit (see
-#' [NormalBlockBase]'s `best_of_inits()`; not supported with `sparsity =
-#' TRUE`). Default `NULL`, i.e. "kmeans" for both model families.
+#' unknown blocks: a heuristic name, "kmeans" or "sbm" (a Gaussian stochastic
+#' block model of the covariance of the columns, slower), or an actual
+#' clustering (a vector of labels or a p x q indicator matrix, or a list of
+#' either per q for a collection). Default `NULL`, i.e. "kmeans" for both
+#' model families. The former heuristics "ward2", "spectral" and
+#' "best_of_inits" are replaced by "kmeans", with a warning.
 #' @param verbose whether to print the progress of the optimization.
 #' @param noise_covariance shape of the residual covariance. Variance-block
 #' models accept "diagonal" (variable-specific) or "spherical" (common);
@@ -213,8 +204,13 @@ NB_control <- function(
                 length(noise_covariance) == 1 &&
                 noise_covariance %in% c("diagonal", "spherical", "full"))
   if (is.character(clustering_init) && length(clustering_init) == 1) {
-    stopifnot("clustering_init, when given as a single string, must name a known heuristic ('kmeans', 'ward2', 'sbm' or 'spectral'), or be 'best_of_inits' -- otherwise pass an actual clustering (a vector of labels, a p x q indicator matrix, or a list of either for a collection over several q values)" =
-                clustering_init %in% c("kmeans", "ward2", "sbm", "spectral", "best_of_inits"))
+    if (clustering_init %in% c("ward2", "spectral", "best_of_inits")) {
+      warning("clustering_init = \"", clustering_init, "\" is no longer available, ",
+              "\"kmeans\" is used instead.", call. = FALSE)
+      clustering_init <- "kmeans"
+    }
+    stopifnot("clustering_init, when given as a single string, must name a known heuristic ('kmeans' or 'sbm') -- otherwise pass an actual clustering (a vector of labels, a p x q indicator matrix, or a list of either for a collection over several q values)" =
+                clustering_init %in% c("kmeans", "sbm"))
   }
 
   structure(list(niter                = niter                ,
