@@ -8,6 +8,16 @@
   mostly reflected its proportion of zeros, and the values standing for the
   zeros given through `zeros` changed the fit (#103).
 
+## Documentation
+
+* The zero-inflated vignette is rewritten. It presents the zero-inflated
+  variant as a two-part model, fits the log-biomasses of `onema` with their
+  zeros given apart, lets the probabilities of zero depend on temperature,
+  and shows that the zeros coded as missing values give the same clustering.
+* The `ward2` initialization is no longer advised for zero-inflated
+  abundance data, since the default `kmeans` reaches better fits on `onema`
+  with the corrected rescaling.
+
 # normalblockr 1.1.0
 
 ## New features

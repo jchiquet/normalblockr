@@ -135,8 +135,7 @@ normal_block <- function(data,
 #' matrix, or a list of either per q for a collection), or "best_of_inits" to
 #' try several heuristics per model and keep the best-ELBO fit (see
 #' [NormalBlockBase]'s `best_of_inits()`; not supported with `sparsity =
-#' TRUE`). Default `NULL`, i.e. "kmeans" for both model families; "ward2"
-#' can work better on zero-inflated abundance data.
+#' TRUE`). Default `NULL`, i.e. "kmeans" for both model families.
 #' @param verbose whether to print the progress of the optimization.
 #' @param noise_covariance shape of the residual covariance. Variance-block
 #' models accept "diagonal" (variable-specific) or "spherical" (common);

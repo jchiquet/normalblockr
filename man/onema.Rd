@@ -51,13 +51,15 @@ noise precision to infinity (these species also carry essentially no
 information for clustering anyway).
 }
 \examples{
-Y <- log(1 + onema$biomass)
+## log-biomass where the species is present; the zeros are given apart
+Y <- log(onema$biomass)
+Y[onema$biomass == 0] <- 0
 X <- model.matrix(~ 1, data = onema$covariates)
-nb_data <- normal_block_data(Y, X)
+nb_data <- normal_block_data(Y, X, zeros = onema$biomass == 0)
 \donttest{
-## zero-inflated fits; ward2 initializations suit abundance data
+## zero-inflated fits
 out <- normal_block(nb_data, 2:6, zero_inflation = TRUE,
-                    control = NB_control(clustering_init = "ward2", verbose = FALSE))
+                    control = NB_control(verbose = FALSE))
 best_model(out, "ICL")
 }
 }
