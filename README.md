@@ -235,9 +235,9 @@ best_model(m_zi, "ICL")
   the shape of the residual covariance, sparsifying it.
 - The [technical
   report](https://jchiquet.github.io/normalblockr/normal_block_models.pdf)
-  (`inst/normal_block_models.qmd` in the package sources): a reference
-  card in two parts, the models (both families, with their criteria and
-  E/M or VE/M updates) and the implementation notes.
+  (`inst/normal_block_models.qmd` in the package sources): the
+  objective and the E/M or VE/M updates of every variant, as the code
+  computes them, with implementation notes.
 
 ## Note on the use of generative AI
 

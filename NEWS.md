@@ -50,6 +50,10 @@
   zeros given apart, lets the probabilities of zero depend on temperature,
   and shows that the zeros coded as missing values give the same clustering.
 
+* The technical report is reduced to what reading the code requires: the
+  objective and the updates of every variant, including the masked ones used
+  for missing values, and the implementation notes.
+
 # normalblockr 1.1.0
 
 ## New features

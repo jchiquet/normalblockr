@@ -2,8 +2,9 @@
 
 Design decisions and the evidence behind them, for the developers. Users
 should not need this file: the models and the algorithmic choices are
-documented in `inst/normal_block_models.qmd` (published as the technical
-report on the pkgdown site), the user-visible changes in `NEWS.md`.
+documented in the vignettes and in `inst/normal_block_models.qmd` (the
+objectives and updates, published as the technical report on the pkgdown
+site), the user-visible changes in `NEWS.md`.
 
 The design studies cited below live in the article repository
 (`normalblockr_jss`, `normalblockr-jss-article-quarto/experiments/design/`,

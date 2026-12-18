@@ -118,7 +118,7 @@ public:
   // different validity argument: every objective() comparison happens right
   // after a fresh E_step()+M_step() pair, exactly the regime the profiled
   // ELBO shortcut is already valid in. See inst/normal_block_models.qmd
-  // ("SQUAREM") for the speedup measured on real data.
+  // ("SQUAREM").
   bool supports_acceleration() const override { return sparsity_ <= 0.0; }
 };
 
