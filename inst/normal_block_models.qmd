@@ -1,11 +1,25 @@
 ---
 title: "Normal-Block models: objectives and explicit (V)EM updates"
-format: pdf
+format:
+  pdf:
+    geometry:
+      - margin=2.2cm
+    include-in-header:
+      text: |
+        \usepackage{etoolbox}
+        \apptocmd{\normalsize}{%
+          \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}%
+          \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}%
+          \setlength{\abovedisplayshortskip}{2pt plus 2pt}%
+          \setlength{\belowdisplayshortskip}{3pt plus 2pt}}{}{}
+        \RedeclareSectionCommands[beforeskip=-2ex plus -1ex minus -.5ex, afterskip=1ex plus .2ex]{section,subsection}
+        \RedeclareSectionCommands[beforeskip=-1.5ex plus -.5ex minus -.3ex, afterskip=.6ex plus .2ex]{subsubsection,paragraph}
+        \flushbottom
+        \setlength{\emergencystretch}{3em}
+        \predisplaypenalty=50
 author: "Julien Chiquet, Nestor Ngalala Manguitini, Jeanne Tous"
 date: today
 bibliography: ../vignettes/references.bib
-header-includes:
-  - \usepackage{pdflscape}
 ---
 
 ::: hidden
@@ -46,7 +60,8 @@ $Y$ ($n\times p$), $X$ ($n\times d$), $W$ ($n\times q$, stacked row-wise). $C$ (
 
 ### 1. Known clusters, diagonal noise (EM)
 
-R6: `NormalBlockVarKnownClusters` (`noise_covariance = "diagonal"`). C++: `norm_block_var_cov_diag_noise_known_clusters`.
+R6: `NormalBlockVarKnownClusters` (`noise_covariance = "diagonal"`).\
+C++: `norm_block_var_cov_diag_noise_known_clusters`.
 
 **E-step.** Posterior $W_i \mid Y_i \sim \mathcal N(\mu_i, \Gamma)$, with $\Gamma$ shared by all rows:
 
@@ -67,7 +82,8 @@ It holds at any $(B,d,\Omega)$, which the SQUAREM acceptance test (§16) require
 
 ### 2. Known clusters, spherical noise (EM)
 
-R6: `NormalBlockVarKnownClusters` (`noise_covariance = "spherical"`). C++: `norm_block_var_cov_spherical_noise_known_clusters`.
+R6: `NormalBlockVarKnownClusters` (`noise_covariance = "spherical"`).\
+C++: `norm_block_var_cov_spherical_noise_known_clusters`.
 
 Identical to §1, with a single precision $\xi$ shared by the $p$ variables:
 
@@ -77,7 +93,8 @@ $$\xi^{-1} = \frac{1}{p}\sum_j \hat d_j = \frac{(R_\mu^2)_{\mathrm{total\text{-}
 
 ### 3. Unknown clusters, diagonal noise (VEM)
 
-R6: `NormalBlockVarUnknownClusters` (`noise_covariance = "diagonal"`). C++: `norm_block_var_cov_diag_noise_unknown_clusters`.
+R6: `NormalBlockVarUnknownClusters` (`noise_covariance = "diagonal"`).\
+C++: `norm_block_var_cov_diag_noise_unknown_clusters`.
 
 Mean-field approximation $\mathbb P(W, C \mid Y) \approx \prod_i \pi_1(W_i) \prod_j \pi_2(C_j)$, with $W_i \sim \mathcal N(M_i, \mathrm{diag}(S))$ ($S$ shared by all rows) and $C_j \sim \mathrm{Mult}(1, \tau_{j\cdot})$.
 
@@ -103,7 +120,8 @@ $$J = -\frac{np}{2}\log(2\pi e) + \frac{n}{2}\sum_j\log(d_j) + \frac{n}{2}\log|\
 
 ### 4. Unknown clusters, spherical noise (VEM)
 
-R6: `NormalBlockVarUnknownClusters` (`noise_covariance = "spherical"`). C++: `norm_block_var_cov_spherical_noise_unknown_clusters`.
+R6: `NormalBlockVarUnknownClusters` (`noise_covariance = "spherical"`).\
+C++: `norm_block_var_cov_spherical_noise_unknown_clusters`.
 
 Identical to §3 with $d_j = \xi$ for all $j$:
 
@@ -111,7 +129,8 @@ $$\xi^{-1} = \frac{1}{p}\sum_j \hat d_j = \frac{A_{\mathrm{total\text{-}sum}}}{n
 
 ### 5. Masked entries: zero inflation and missing values
 
-R6: `ZINormalBlockVarKnownClusters`, `ZINormalBlockVarUnknownClusters`. C++: `ZINormalBlockData`, `ZINormalBlockVarKnownClusters`, `ZINormalBlockVarUnknownClusters`.
+R6: `ZINormalBlockVarKnownClusters`, `ZINormalBlockVarUnknownClusters`.\
+C++: `ZINormalBlockData`, `ZINormalBlockVarKnownClusters`, `ZINormalBlockVarUnknownClusters`.
 
 These classes fit the Gaussian part of the model on a subset of the entries of $Y$, which differs from one row to the next. They are used for the zero-inflated variants, and for the models without zero inflation when $Y$ has missing values. We write $\mathbf 1_Y$ ($n\times p$, `zeros_bar` in the code) for the mask of the entries the Gaussian part sees: the observed entries, except the zeros of a zero-inflated model. $nY = (\mathbf 1_Y)_{\mathrm{col\text{-}sum}}$ counts them by variable and $npY = (\mathbf 1_Y)_{\mathrm{total\text{-}sum}}$ in all. Missing entries are set to 0 in $Y$ and masked out.
 
@@ -199,7 +218,8 @@ $$\xi^{-1} = \frac{npY}{(\mathbf 1_Y\odot A)_{\mathrm{total\text{-}sum}}}.$$
 
 ### 10. The generative model
 
-R6: `NormalBlockMeanKnownClusters`, `NormalBlockMeanUnknownClusters`. C++: `norm_block_mean_known_clusters`, `norm_block_mean_unknown_clusters`.
+R6: `NormalBlockMeanKnownClusters`, `NormalBlockMeanUnknownClusters`.\
+C++: `norm_block_mean_known_clusters`, `norm_block_mean_unknown_clusters`.
 
 $$Y_i = C B^\top X_i + \varepsilon_i, \qquad \varepsilon_i \sim \mathcal N(0, \Sigma), \quad Y_i, \varepsilon_i \in \mathbb R^p$$
 
@@ -261,7 +281,8 @@ The restricted shapes invert nothing, and need no $n > p$. With $\Omega$ diagona
 
 ### 11. Masked Normal-Block-Mean models
 
-R6: `ZINormalBlockMeanKnownClusters`, `ZINormalBlockMeanUnknownClusters`. C++: `zi_norm_block_mean_known_clusters`, `zi_norm_block_mean_unknown_clusters`.
+R6: `ZINormalBlockMeanKnownClusters`, `ZINormalBlockMeanUnknownClusters`.\
+C++: `zi_norm_block_mean_known_clusters`, `zi_norm_block_mean_unknown_clusters`.
 
 Same mask $\mathbf 1_Y$ and same constant `zi_cond_mean` as in §5. Restricted to a diagonal or spherical $\Sigma$: a full $\Sigma$ ties together the variables of a row, of which the mask leaves a different subset in every row.
 
@@ -329,31 +350,18 @@ The SQUAREM extrapolation [@varadhan2008squarem] of the (V)EM map is implemented
 
 `NB_control(acceleration = )` sets its use. By default, it is used for the Normal-Block-Var family and for Normal-Block-Mean models with a full $\Sigma$, and never when `sparsity > 0`.
 
-**Code map.** The variance rows omit the common prefix of their C++ aliases, `norm_block_var_cov_` or `zi_norm_block_var_cov_`. Both noise shapes of a Normal-Block-Var variant share one C++ template, parameterized by a `NoisePolicy` (`DiagonalNoise`/`SphericalNoise`, `ZIDiagonalNoise`/`ZISphericalNoise`), which only changes the update of $d$ or $\xi$. The Normal-Block-Mean classes take `noise_covariance` at run time, since it only changes how $\hat\Omega$ is computed from the residuals (`omega_from_residuals()`).
+**Code map.** Each R6 class has a C++ class of the same name, run through the Rcpp export `<class>_fit` (`src/exports.cpp`). The Normal-Block-Var classes are templates in a `NoisePolicy`, which only changes the update of $d$ or $\xi$; their instances are named `norm_block_var_cov_<noise>_noise_<known|unknown>_clusters`, with the prefix `zi_` for the masked variants, as in Part I. The Normal-Block-Mean classes take `noise_covariance` at run time, since it only changes how $\hat\Omega$ is computed from the residuals (`omega_from_residuals()`).
 
-```{=latex}
-\begin{landscape}
-\small
-```
-
-| Variant | C++ class (suffix, after the common prefix) | Rcpp export |
-|------------------------|------------------------|------------------------|
-| §1 known, diagonal | `diag_noise_known_clusters` | `NormalBlockVarKnownClusters_fit` |
-| §2 known, spherical | `spherical_noise_known_clusters` | `NormalBlockVarKnownClusters_fit` |
-| §3 unknown, diagonal | `diag_noise_unknown_clusters` | `NormalBlockVarUnknownClusters_fit` |
-| §4 unknown, spherical | `spherical_noise_unknown_clusters` | `NormalBlockVarUnknownClusters_fit` |
-| §6 masked known, diagonal | `diag_noise_known_clusters` | `ZINormalBlockVarKnownClusters_fit` |
-| §7 masked known, spherical | `spherical_noise_known_clusters` | `ZINormalBlockVarKnownClusters_fit` |
-| §8 masked unknown, diagonal | `diag_noise_unknown_clusters` | `ZINormalBlockVarUnknownClusters_fit` |
-| §9 masked unknown, spherical | `spherical_noise_unknown_clusters` | `ZINormalBlockVarUnknownClusters_fit` |
-| §10.1 mean, known | `norm_block_mean_known_clusters` | `NormalBlockMeanKnownClusters_fit` |
-| §10.2 mean, unknown | `norm_block_mean_unknown_clusters` | `NormalBlockMeanUnknownClusters_fit` |
-| §11 masked mean, known | `zi_norm_block_mean_known_clusters` | `ZINormalBlockMeanKnownClusters_fit` |
-| §11 masked mean, unknown | `zi_norm_block_mean_unknown_clusters` | `ZINormalBlockMeanUnknownClusters_fit` |
-
-```{=latex}
-\end{landscape}
-```
+| § | R6 and C++ class | `NoisePolicy` |
+|:---|:---------------------------|:-----------------------|
+| 1-2 | `NormalBlockVarKnownClusters` | `DiagonalNoise`, `SphericalNoise` |
+| 3-4 | `NormalBlockVarUnknownClusters` | `DiagonalNoise`, `SphericalNoise` |
+| 6-7 | `ZINormalBlockVarKnownClusters` | `ZIDiagonalNoise`, `ZISphericalNoise` |
+| 8-9 | `ZINormalBlockVarUnknownClusters` | `ZIDiagonalNoise`, `ZISphericalNoise` |
+| 10.1 | `NormalBlockMeanKnownClusters` | -- |
+| 10.2 | `NormalBlockMeanUnknownClusters` | -- |
+| 11 | `ZINormalBlockMeanKnownClusters` | -- |
+| 11 | `ZINormalBlockMeanUnknownClusters` | -- |
 
 ## 17. Initialization
 
