@@ -50,19 +50,13 @@ R6: `NormalBlockVarKnownClusters` (`noise_covariance = "diagonal"`). C++: `norm_
 
 **E-step.** Posterior $W_i \mid Y_i \sim \mathcal N(\mu_i, \Gamma)$, with $\Gamma$ shared by all rows:
 
-$$\Gamma = (\Omega+ C^\top D^{-1} C)^{-1} \qquad [q \times q]$$
-
-$$\mu = (Y - XB)\, D^{-1} C \Gamma \qquad [n \times q]$$
+$$\Gamma = (\Omega+ C^\top D^{-1} C)^{-1} \quad [q \times q], \qquad \mu = (Y - XB)\, D^{-1} C \Gamma \quad [n \times q]$$
 
 **M-step.** With $R_\mu = Y - XB - \mu C^\top$:
 
-$$\hat B = (X^\top X)^{-1} X^\top (Y - \mu C^\top)$$
+$$\hat B = (X^\top X)^{-1} X^\top (Y - \mu C^\top), \qquad \hat d = \frac{(R_\mu^2)_{\mathrm{col\text{-}sum}}}{n} + C\,\mathrm{diag}(\Gamma)$$
 
-$$\hat\Sigma = \frac{1}{n}\mu^\top\mu + \Gamma$$
-
-$$\hat\Omega= \hat\Sigma^{-1} \qquad \text{(or graphical lasso, §12)}$$
-
-$$\hat d = \frac{(R_\mu^2)_{\mathrm{col\text{-}sum}}}{n} + C\,\mathrm{diag}(\Gamma)$$
+$$\hat\Sigma = \frac{1}{n}\mu^\top\mu + \Gamma, \qquad \hat\Omega= \hat\Sigma^{-1} \quad \text{(or graphical lasso, §12)}$$
 
 **Criterion.** The exact marginal log-likelihood of $Y$, $Y_i \sim \mathcal N(B^\top X_i, D + C\Omega^{-1}C^\top)$, evaluated with $q\times q$ matrices only: the determinant and the inverse of $D+C\Omega^{-1}C^\top$ are rewritten through $\Gamma^{-1}=\Omega+C^\top D^{-1}C$ (matrix determinant lemma and Woodbury identity). With $R = Y-XB$ and $\mu$, $\Gamma$ as in the E-step,
 
@@ -89,11 +83,7 @@ Mean-field approximation $\mathbb P(W, C \mid Y) \approx \prod_i \pi_1(W_i) \pro
 
 **VE-step.**
 
-$$\tilde\Gamma = (\Omega+ \mathrm{diag}(\tau^\top d))^{-1} \qquad [q\times q]$$
-
-$$M = (Y - XB)\, D^{-1}\tau\tilde\Gamma \qquad [n\times q]$$
-
-$$S = \mathrm{diag}(\tilde\Gamma) \qquad [q]$$
+$$\tilde\Gamma = (\Omega+ \mathrm{diag}(\tau^\top d))^{-1} \quad [q\times q], \qquad M = (Y - XB)\, D^{-1}\tau\tilde\Gamma \quad [n\times q], \qquad S = \mathrm{diag}(\tilde\Gamma) \quad [q]$$
 
 $$\eta = d \otimes_{\text{rows}} \big((Y-XB)^\top M\big) - \frac12\, d\, \big(M^2_{\mathrm{col\text{-}sum}} + nS\big)^\top
        + \mathbf 1_p \log(\alpha)^\top - 1$$
@@ -102,15 +92,9 @@ $$\tau_{j\cdot} = \mathrm{softmax}(\eta_{j\cdot}) \qquad \text{(skipped if } q=1
 
 **M-step.** With $R = Y - XB$ (refreshed once $B$ is updated, §13) and $A = R^2 - 2R\odot(M\tau^\top) + (M^2+S)\tau^\top$:
 
-$$\hat B = (X^\top X)^{-1}X^\top(Y - M\tau^\top)$$
+$$\hat B = (X^\top X)^{-1}X^\top(Y - M\tau^\top), \qquad \hat d = \mathrm{mean}_{\text{rows}}(A), \qquad \hat\alpha = \mathrm{mean}_{\text{cols}}(\tau)$$
 
-$$\hat d = \mathrm{mean}_{\text{rows}}(A)$$
-
-$$\hat\Sigma_q = \frac{1}{n}M^\top M + \mathrm{diag}(S)$$
-
-$$\hat\Omega= \hat\Sigma_q^{-1} \qquad \text{(or graphical lasso, §12)}$$
-
-$$\hat\alpha = \mathrm{mean}_{\text{cols}}(\tau)$$
+$$\hat\Sigma_q = \frac{1}{n}M^\top M + \mathrm{diag}(S), \qquad \hat\Omega= \hat\Sigma_q^{-1} \quad \text{(or graphical lasso, §12)}$$
 
 **Criterion** (ELBO, profiled at the M-step):
 
@@ -151,9 +135,7 @@ The mask varies from row to row, so that the posterior covariance of $W_i \mid Y
 
 **E-step.** With $R = Y - XB$:
 
-$$\forall i: \quad \Gamma^{(i)} = \big(\Omega+ \mathrm{diag}((WC)_{i\cdot})\big)^{-1} \qquad [q\times q]$$
-
-$$\forall i: \quad \mu_i = \big((R\odot W)C\big)_{i\cdot}\, \Gamma^{(i)} \qquad [q]$$
+$$\forall i: \quad \Gamma^{(i)} = \big(\Omega+ \mathrm{diag}((WC)_{i\cdot})\big)^{-1} \quad [q\times q], \qquad \mu_i = \big((R\odot W)C\big)_{i\cdot}\, \Gamma^{(i)} \quad [q]$$
 
 **M-step.** The weights differ from one column to the next, so that $B$ is solved one column at a time, each by a weighted least squares (`nb_optim::solve_wls`, §14):
 
@@ -161,13 +143,9 @@ $$\hat B = \arg\min_B \; \sum\Big( W \odot (Y - XB - \mu C^\top)^2 \Big)$$
 
 With $R_\mu = R - \mu C^\top$ ($R$ refreshed with the new $\hat B$, §13) and $\big(C\mathrm{diag}(\Gamma)\big)_i := C\,\mathrm{diag}(\Gamma^{(i)})$:
 
-$$A = R_\mu^2 + \big(C\mathrm{diag}(\Gamma)\big)_{i\cdot} \qquad [n\times p]$$
+$$A = R_\mu^2 + \big(C\mathrm{diag}(\Gamma)\big)_{i\cdot} \quad [n\times p], \qquad \hat d = nY \oslash (\mathbf 1_Y \odot A)_{\mathrm{col\text{-}sum}}$$
 
-$$\hat d = nY \oslash (\mathbf 1_Y \odot A)_{\mathrm{col\text{-}sum}}$$
-
-$$\hat\Sigma = \frac{1}{n}\Big(\mu^\top\mu + \sum_i \Gamma^{(i)}\Big)$$
-
-$$\hat\Omega= \hat\Sigma^{-1} \qquad \text{(or graphical lasso, §12)}$$
+$$\hat\Sigma = \frac{1}{n}\Big(\mu^\top\mu + \sum_i \Gamma^{(i)}\Big), \qquad \hat\Omega= \hat\Sigma^{-1} \quad \text{(or graphical lasso, §12)}$$
 
 **Criterion.** As in §1, with one marginal per row restricted to the entries it sees, through the same Woodbury identity applied to each $\Gamma^{(i)}$:
 
@@ -190,9 +168,7 @@ Same mean-field approximation as §3, but the variational variances depend on th
 
 **VE-step.** With $R = Y - XB$, $M$ maximizes a quadratic objective that separates over the rows, so that each row solves its own $q\times q$ ridge system (`nb_optim::solve_M_ridge`, §14):
 
-$$\forall i: \quad M_i = \big(\Omega+ \mathrm{diag}((W\tau)_{i\cdot})\big)^{-1} \big((W\odot R)\tau\big)_{i\cdot}$$
-
-$$S = \big(W\tau + \mathbf 1_n \mathrm{diag}(\Omega)^\top\big)^{\oslash} \qquad [n\times q]$$
+$$\forall i: \quad M_i = \big(\Omega+ \mathrm{diag}((W\tau)_{i\cdot})\big)^{-1} \big((W\odot R)\tau\big)_{i\cdot}, \qquad S = \big(W\tau + \mathbf 1_n \mathrm{diag}(\Omega)^\top\big)^{\oslash} \quad [n\times q]$$
 
 $$\eta = -\frac12\Big(W^\top(M^2+S) - 2(W\odot R)^\top M\Big) + \mathbf 1_p \log(\alpha)^\top - 1$$
 
@@ -202,13 +178,9 @@ $$\tau_{j\cdot} = \mathrm{softmax}(\eta_{j\cdot}) \qquad \text{(skipped if } q=1
 
 $$\hat B = \arg\min_B \; \sum\Big( W \odot (Y - XB - M\tau^\top)^2 \Big) \qquad \text{(one column at a time)}$$
 
-$$\hat d = nY \oslash (\mathbf 1_Y \odot A)_{\mathrm{col\text{-}sum}}$$
+$$\hat d = nY \oslash (\mathbf 1_Y \odot A)_{\mathrm{col\text{-}sum}}, \qquad \hat\alpha = \mathrm{mean}_{\text{cols}}(\tau)$$
 
-$$\hat\alpha = \mathrm{mean}_{\text{cols}}(\tau)$$
-
-$$\hat\Sigma_q = \frac{1}{n}M^\top M + \mathrm{diag}\big(\mathrm{mean}_{\text{cols}}(S)\big)$$
-
-$$\hat\Omega= \hat\Sigma_q^{-1} \qquad \text{(or graphical lasso, §12)}$$
+$$\hat\Sigma_q = \frac{1}{n}M^\top M + \mathrm{diag}\big(\mathrm{mean}_{\text{cols}}(S)\big), \qquad \hat\Omega= \hat\Sigma_q^{-1} \quad \text{(or graphical lasso, §12)}$$
 
 **Criterion:**
 
@@ -237,9 +209,9 @@ $C$ is the clustering matrix of §0, fixed or approximated by $\tau$, and $B$ is
 
 **M-step.**
 
-$$\hat B = (X^\top X)^{-1} X^\top Y\, \Omega\, C\, (C^\top \Omega C)^{-1} \qquad [d\times q]$$
+$$\hat B = (X^\top X)^{-1} X^\top Y\, \Omega\, C\, (C^\top \Omega C)^{-1} \quad [d\times q], \qquad \hat\Sigma = \frac1n R^\top R, \quad R = Y - XBC^\top$$
 
-$$R = Y - XBC^\top, \qquad \hat\Sigma = \frac1n R^\top R \qquad \text{(restricted to its shape, §10.3)}$$
+($\hat\Sigma$ restricted to its shape, §10.3).
 
 **Criterion** (exact log-likelihood, valid at any $(B,\Omega)$):
 
@@ -253,9 +225,7 @@ $$\Psi = \mathbb E_q[C^\top \Omega C] = \tau^\top\Omega\tau + \underbrace{\mathr
 
 **M-step.**
 
-$$\hat B = (X^\top X)^{-1} X^\top Y\, \Omega\, \tau\, \Psi^{-1}$$
-
-$$\bar R = Y - XB\tau^\top, \qquad
+$$\hat B = (X^\top X)^{-1} X^\top Y\, \Omega\, \tau\, \Psi^{-1}, \qquad \bar R = Y - XB\tau^\top, \qquad
 \Lambda = \mathrm{Diag}(\lambda), \quad
 \lambda_j = \frac{\tau_{j\cdot}^\top\mathrm{diag}(M) - \tau_{j\cdot}^\top M \tau_{j\cdot}}{n}$$
 
