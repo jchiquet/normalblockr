@@ -254,11 +254,6 @@ A zero-inflated diagonal normal-block-var model with 4 unknown clusters.
   the mean-block family on `brca_rppa` – clustering proteins by their
   subtype signature, choosing the shape of the residual covariance,
   sparsifying it.
-- The [technical
-  report](https://jchiquet.github.io/normalblockr/normal_block_models.pdf)
-  (`inst/normal_block_models.qmd` in the package sources): a reference
-  card in two parts, the models (both families, with their criteria and
-  E/M or VE/M updates) and the implementation notes.
 
 ## Note on the use of generative AI
 
@@ -272,9 +267,7 @@ Anthropic) was used afterwards to improve the documentation, produce
 synthesis material, and audit, test and improve the code – in particular
 to port several algorithmic components to C++, including the graphical
 lasso solver, whose original R-callback implementation caused
-intermittent memory crashes. See the [technical
-report](https://jchiquet.github.io/normalblockr/normal_block_models.pdf)
-for details.
+intermittent memory crashes.
 
 ## References
 

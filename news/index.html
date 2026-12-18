@@ -45,25 +45,25 @@
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>
-<code><a href="../reference/zero_probabilities.html">zero_probabilities()</a></code> gives the probabilities of zero of a zero-inflated model or collection, at the observations or at new zero-inflation covariates, and <code>coef(type = "zero")</code> the coefficients of their logistic regressions.</li>
+<code><a href="../reference/zero_probabilities.html">zero_probabilities()</a></code> gives the probabilities of zero of a zero-inflated model or collection, and <code>coef(type = "zero")</code> the coefficients of their logistic regressions.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
-<ul><li>The initial clusterings <code>"ward2"</code>, <code>"spectral"</code> and <code>"best_of_inits"</code> of <code>NB_control(clustering_init = )</code> are removed: <code>kmeans</code> followed by <code><a href="../reference/model_selection.html">refine()</a></code>, the default, reaches the best fits or fits close to them in both families, on simulated and real data. These values now fall back to <code>"kmeans"</code> with a warning. <code>"sbm"</code> and a clustering given by the user remain. The <code>best_of_inits()</code> method of the models is removed.</li>
+<ul><li>The initial clusterings <code>"ward2"</code>, <code>"spectral"</code> and <code>"best_of_inits"</code> of <code>NB_control(clustering_init = )</code> are removed, as well as the <code>best_of_inits()</code> method. These values now fall back to <code>"kmeans"</code>, the default, with a warning.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p>The <code>kmeans</code> initialization no longer stops when the variables take fewer distinct values than the number of clusters, as all-zero residuals of zero-inflated variables can; it falls back to a hierarchical clustering.</p></li>
-<li><p>When Y is rescaled (the default of variance-block models), the standard deviations of a zero-inflated model now leave out the zeros, as its Gaussian part does. They included them, so that the scale of a variable mostly reflected its proportion of zeros, and the values standing for the zeros given through <code>zeros</code> changed the fit (<a href="https://github.com/jchiquet/normalblockr/issues/103" class="external-link">#103</a>).</p></li>
+<ul><li><p>The <code>kmeans</code> initialization no longer stops when the variables take fewer distinct values than the number of clusters, as all-zero variables of zero-inflated models can.</p></li>
+<li><p>When Y is rescaled, the standard deviations of a zero-inflated model now leave out the zeros, so that the values given for the zeros no longer change the fit (<a href="https://github.com/jchiquet/normalblockr/issues/103" class="external-link">#103</a>).</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-improvements-development-version">Minor improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-development-version"></a></h3>
-<ul><li><p>The heuristic mode of variance-block models (<code>NB_control(heuristic = TRUE)</code>) estimates the variance specific to each variable and the covariance between clusters by moments. The covariance between two clusters is the mean covariance between their variables, their variances left out, and the specific variance of a variable is what remains of its residual variance. It took the whole residual variance, which also contains the variance of the cluster. The starting values of the (V)EM are unchanged.</p></li>
-<li><p>The warning of <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> on a collection over q whose deviance increases with q now also names, for the models fitted on an ELBO, more clusters than the data support: the gap between the ELBO and the log-likelihood grows with q. A new <code>variational</code> field tells these models.</p></li>
+<ul><li><p>The heuristic mode (<code>NB_control(heuristic = TRUE)</code>) of variance-block models estimates the covariance between clusters and the variances of the variables by moments.</p></li>
+<li><p>The warning of <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> on a collection whose deviance increases with q also mentions, for models fitted on an ELBO, the gap between the ELBO and the log-likelihood.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
-<ul><li>The zero-inflated vignette is rewritten. It presents the zero-inflated variant as a two-part model, fits the log-biomasses of <code>onema</code> with their zeros given apart, lets the probabilities of zero depend on temperature, and shows that the zeros coded as missing values give the same clustering.</li>
+<ul><li>The zero-inflated vignette is rewritten on the <code>onema</code> data.</li>
 </ul></div>
 </div>
     <div class="section level2">

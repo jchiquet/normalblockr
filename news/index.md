@@ -6,58 +6,40 @@
 
 - [`zero_probabilities()`](https://jchiquet.github.io/normalblockr/reference/zero_probabilities.md)
   gives the probabilities of zero of a zero-inflated model or
-  collection, at the observations or at new zero-inflation covariates,
-  and `coef(type = "zero")` the coefficients of their logistic
-  regressions.
+  collection, and `coef(type = "zero")` the coefficients of their
+  logistic regressions.
 
 ### Breaking changes
 
 - The initial clusterings `"ward2"`, `"spectral"` and `"best_of_inits"`
-  of `NB_control(clustering_init = )` are removed: `kmeans` followed by
-  [`refine()`](https://jchiquet.github.io/normalblockr/reference/model_selection.md),
-  the default, reaches the best fits or fits close to them in both
-  families, on simulated and real data. These values now fall back to
-  `"kmeans"` with a warning. `"sbm"` and a clustering given by the user
-  remain. The `best_of_inits()` method of the models is removed.
+  of `NB_control(clustering_init = )` are removed, as well as the
+  `best_of_inits()` method. These values now fall back to `"kmeans"`,
+  the default, with a warning.
 
 ### Bug fixes
 
 - The `kmeans` initialization no longer stops when the variables take
   fewer distinct values than the number of clusters, as all-zero
-  residuals of zero-inflated variables can; it falls back to a
-  hierarchical clustering.
+  variables of zero-inflated models can.
 
-- When Y is rescaled (the default of variance-block models), the
-  standard deviations of a zero-inflated model now leave out the zeros,
-  as its Gaussian part does. They included them, so that the scale of a
-  variable mostly reflected its proportion of zeros, and the values
-  standing for the zeros given through `zeros` changed the fit
+- When Y is rescaled, the standard deviations of a zero-inflated model
+  now leave out the zeros, so that the values given for the zeros no
+  longer change the fit
   ([\#103](https://github.com/jchiquet/normalblockr/issues/103)).
 
 ### Minor improvements
 
-- The heuristic mode of variance-block models
-  (`NB_control(heuristic = TRUE)`) estimates the variance specific to
-  each variable and the covariance between clusters by moments. The
-  covariance between two clusters is the mean covariance between their
-  variables, their variances left out, and the specific variance of a
-  variable is what remains of its residual variance. It took the whole
-  residual variance, which also contains the variance of the cluster.
-  The starting values of the (V)EM are unchanged.
+- The heuristic mode (`NB_control(heuristic = TRUE)`) of variance-block
+  models estimates the covariance between clusters and the variances of
+  the variables by moments.
 
 - The warning of [`print()`](https://rdrr.io/r/base/print.html) on a
-  collection over q whose deviance increases with q now also names, for
-  the models fitted on an ELBO, more clusters than the data support: the
-  gap between the ELBO and the log-likelihood grows with q. A new
-  `variational` field tells these models.
+  collection whose deviance increases with q also mentions, for models
+  fitted on an ELBO, the gap between the ELBO and the log-likelihood.
 
 ### Documentation
 
-- The zero-inflated vignette is rewritten. It presents the zero-inflated
-  variant as a two-part model, fits the log-biomasses of `onema` with
-  their zeros given apart, lets the probabilities of zero depend on
-  temperature, and shows that the zeros coded as missing values give the
-  same clustering.
+- The zero-inflated vignette is rewritten on the `onema` data.
 
 ## normalblockr 1.1.0
 
