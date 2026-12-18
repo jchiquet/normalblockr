@@ -233,11 +233,6 @@ best_model(m_zi, "ICL")
   (`vignette("mean-block-breast-cancer")`): the mean-block family on
   `brca_rppa` – clustering proteins by their subtype signature, choosing
   the shape of the residual covariance, sparsifying it.
-- The [technical
-  report](https://jchiquet.github.io/normalblockr/normal_block_models.pdf)
-  (`inst/normal_block_models.qmd` in the package sources): the
-  objective and the E/M or VE/M updates of every variant, as the code
-  computes them, with implementation notes.
 
 ## Note on the use of generative AI
 
@@ -251,9 +246,7 @@ Anthropic) was used afterwards to improve the documentation, produce
 synthesis material, and audit, test and improve the code – in particular
 to port several algorithmic components to C++, including the graphical
 lasso solver, whose original R-callback implementation caused
-intermittent memory crashes. See the [technical
-report](https://jchiquet.github.io/normalblockr/normal_block_models.pdf)
-for details.
+intermittent memory crashes.
 
 ## References
 
