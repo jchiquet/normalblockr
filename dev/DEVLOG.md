@@ -11,6 +11,32 @@ The design studies cited below live in the article repository
 subfolders `mean_block/`, `initialization/` and `convergence/`), with their
 results.
 
+## Planned for 1.2.0
+
+**Parallel computing.** Today nothing runs in parallel on purpose: the R
+loops are sequential, the C++ cores use no OpenMP (no
+`$(SHLIB_OPENMP_CXXFLAGS)`, no `#pragma omp`), `sbm` is called with
+`nbCores = 1`, and the only parallelism is implicit, in the BLAS/LAPACK R
+is linked to (often counterproductive on the small matrices of the
+package; CI pins every BLAS/OpenMP to one thread). The independent loops
+are the candidates:
+- the models of a collection over q, before `refine()` (which is
+  sequential by nature, each q starting from its neighbours);
+- the folds of `normal_block_cv()`;
+- the subsamples of `stability_selection()`;
+- the candidates of `best_of_inits()`.
+
+Points to settle:
+- reproducibility: one independent random stream per task (L'Ecuyer), so
+  that the results do not depend on the number of workers;
+- portability: no `fork` on Windows, hence `future.apply` (the user
+  chooses the `plan()`), rather than `parallel::mclapply()`;
+- oversubscription: one BLAS thread per worker;
+- the shared cache of `NormalBlockData` (least-squares fits, ZI
+  regressions, rescaled copy): compute it before dispatching, each worker
+  getting a copy;
+- CRAN: at most 2 cores in examples, tests and vignettes.
+
 ## Open issues, for a patch release (1.0.x)
 
 Found during the 1.0.0 review, deliberately left unchanged in 1.0.0 (they
