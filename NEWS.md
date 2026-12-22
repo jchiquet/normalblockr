@@ -15,6 +15,10 @@
 
 ## Bug fixes
 
+* `refine()` again tries to split the clusters of a model that has a
+  cluster of a single variable: such a model got no split candidate at all,
+  so that the larger values of q could stay poor local optima.
+
 * The `kmeans` initialization no longer stops when the variables take fewer
   distinct values than the number of clusters, as all-zero variables of
   zero-inflated models can.

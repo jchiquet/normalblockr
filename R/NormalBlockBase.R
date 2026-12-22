@@ -192,20 +192,22 @@ NormalBlockBase <- R6::R6Class(
     #' `"noise"`, or `NULL` for the family's default
     candidates_split = function(trial_niter = 5, split_rule = NULL) {
       # do not split groups with less than 2 guys
-      candidates <- map((1:self$q)[self$cluster_sizes > 1],
+      to_split   <- (1:self$q)[self$cluster_sizes > 1]
+      candidates <- map(to_split,
                         function(k) tryCatch(self$split(k, rule = split_rule), error = function(e) NULL))
-      candidates <- Filter(Negate(is.null), candidates)
-      # keep candidates with at least 2 guys per cluster and non empty split.
-      # Compared against the number of currently *live* (non-empty) clusters
-      # rather than self$q: the (V)EM can converge to an empty cluster,
-      # in which case self$q overcounts and every split would otherwise look
-      # invalid, silently stalling explore_forward() before n_clusters_range[2].
-      clustering_sizes <- map(map(candidates, "clustering"), table)
-      min_sizes  <- map_dbl(clustering_sizes, min)
-      n_clusters <- map_dbl(clustering_sizes, length)
+      # keep the splits into two halves of at least 2 guys each. Only the
+      # halves are checked: a singleton cluster elsewhere in the model must
+      # not rule out every split. The number of clusters is compared against
+      # the currently *live* (non-empty) ones rather than self$q, as the
+      # (V)EM can converge to an empty cluster.
       n_live <- length(unique(self$clustering))
-      candidates <- candidates[min_sizes > 1 & n_clusters == n_live + 1]
-      private$trial_fits(candidates, trial_niter)
+      valid  <- map2(candidates, to_split, function(candidate, k) {
+        if (is.null(candidate)) return(FALSE)
+        halves <- table(candidate$clustering[self$clustering == k])
+        length(halves) == 2 && all(halves > 1) &&
+          length(unique(candidate$clustering)) == n_live + 1
+      })
+      private$trial_fits(candidates[unlist(valid)], trial_niter)
     },
 
     #' @description generate and select a set of candidate models
