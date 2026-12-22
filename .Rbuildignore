@@ -21,3 +21,4 @@
 ^Rplots\.pdf$
 \.DS_Store$
 ^tests/testthat/Rplots\.pdf$
+^inst/PeerSim$
