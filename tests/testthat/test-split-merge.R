@@ -110,6 +110,20 @@ test_that("candidates_split()/candidates_merge() return trial-optimized models w
   expect_error(m1$candidates_merge(), "at least two clusters")
 })
 
+test_that("a singleton cluster does not rule out the splits of the other clusters", {
+  ## an independent variable, left alone in its own cluster
+  set.seed(42)
+  Y_noise <- cbind(ex$Y, rnorm(nrow(ex$Y), sd = 3))
+  data_noise <- NormalBlockData$new(Y_noise, ex$X)
+  set.seed(1)
+  m4 <- NormalBlockVarUnknownClusters$new(data_noise, 4, control = NB_control(verbose = FALSE))$optimize(short)
+  expect_true(any(m4$cluster_sizes == 1))
+  set.seed(1)
+  candidates <- m4$candidates_split()
+  expect_gt(length(candidates), 0)
+  for (cand in candidates) expect_equal(cand$q, m4$q + 1)
+})
+
 ## Two well-separated groups of 3 variables, lumped into a single cluster:
 ## split(rule = "kmeans") must recover them, in both families.
 two_groups <- function(family) {
