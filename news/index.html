@@ -53,7 +53,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p>The <code>kmeans</code> initialization no longer stops when the variables take fewer distinct values than the number of clusters, as all-zero variables of zero-inflated models can.</p></li>
+<ul><li><p><code><a href="../reference/model_selection.html">refine()</a></code> again tries to split the clusters of a model that has a cluster of a single variable: such a model got no split candidate at all, so that the larger values of q could stay poor local optima.</p></li>
+<li><p>The <code>kmeans</code> initialization no longer stops when the variables take fewer distinct values than the number of clusters, as all-zero variables of zero-inflated models can.</p></li>
 <li><p>When Y is rescaled, the standard deviations of a zero-inflated model now leave out the zeros, so that the values given for the zeros no longer change the fit (<a href="https://github.com/jchiquet/normalblockr/issues/103" class="external-link">#103</a>).</p></li>
 </ul></div>
 <div class="section level3">

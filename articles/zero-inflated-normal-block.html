@@ -264,20 +264,21 @@ and its clusters are given by <code><a href="../reference/accessors.html">cluste
 <span><span class="co">#&gt; [1] 6</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/split.html" class="external-link">split</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">Y</span><span class="op">)</span>, <span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $`1`</span></span>
-<span><span class="co">#&gt;  [1] "GAR" "CCO" "TAN" "BRO" "CAS" "PER" "ABL" "ROT" "BRB" "BRE" "BOU" "SAN"</span></span>
-<span><span class="co">#&gt; [13] "CHE" "PES" "PCH" "SIL" "ABH" "TOX" "BBG" "GAM"</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $`2`</span></span>
 <span><span class="co">#&gt; [1] "TRF"</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $`3`</span></span>
-<span><span class="co">#&gt; [1] "GOU" "VAN" "BAF" "HOT" "VAR" "GOX" "GOO"</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $`4`</span></span>
+<span><span class="co">#&gt; $`2`</span></span>
 <span><span class="co">#&gt; [1] "CHA" "LPP" "LOT" "BAM"</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`3`</span></span>
+<span><span class="co">#&gt; [1] "GOU" "VAN" "BAF" "VAR" "GOX" "GOO"</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $`4`</span></span>
+<span><span class="co">#&gt;  [1] "EPI" "TAC" "ANG" "CCO" "CAS" "LOR" "GRE" "HOT" "PSR" "OBR" "SPI" "ABH"</span></span>
+<span><span class="co">#&gt; [13] "IDE"</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $`5`</span></span>
-<span><span class="co">#&gt; [1] "EPI" "TAC" "ANG" "LOR" "GRE" "PSR" "OBR" "SPI" "IDE"</span></span>
+<span><span class="co">#&gt;  [1] "GAR" "TAN" "BRO" "PER" "ABL" "ROT" "BRB" "BRE" "BOU" "SAN" "CHE" "PES"</span></span>
+<span><span class="co">#&gt; [13] "PCH" "SIL" "TOX" "BBG" "GAM"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $`6`</span></span>
 <span><span class="co">#&gt; [1] "LOF" "VAI" "EPT" "BLN" "PHX"</span></span></code></pre></div>
@@ -328,13 +329,13 @@ layer:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span>zero_inflated <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="va">myModel</span><span class="op">)</span>,</span>
 <span>      missing <span class="op">=</span> <span class="fu"><a href="../reference/accessors.html">clustering</a></span><span class="op">(</span><span class="fu"><a href="../reference/model_selection.html">best_model</a></span><span class="op">(</span><span class="va">out_na</span>, <span class="st">"ICL"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;              missing</span></span>
-<span><span class="co">#&gt; zero_inflated  1  2  3  4  5  6</span></span>
-<span><span class="co">#&gt;             1 20  0  0  0  0  0</span></span>
-<span><span class="co">#&gt;             2  0  1  0  0  0  0</span></span>
-<span><span class="co">#&gt;             3  0  0  7  0  0  0</span></span>
-<span><span class="co">#&gt;             4  0  0  0  4  0  0</span></span>
-<span><span class="co">#&gt;             5  0  0  0  0  9  0</span></span>
-<span><span class="co">#&gt;             6  0  0  0  0  0  5</span></span></code></pre></div>
+<span><span class="co">#&gt; zero_inflated  1  2  3  4  5</span></span>
+<span><span class="co">#&gt;             1  1  0  0  0  0</span></span>
+<span><span class="co">#&gt;             2  0  4  0  0  0</span></span>
+<span><span class="co">#&gt;             3  0  0  6  0  0</span></span>
+<span><span class="co">#&gt;             4  0  0  2 11  0</span></span>
+<span><span class="co">#&gt;             5  0  0  0 17  0</span></span>
+<span><span class="co">#&gt;             6  0  0  0  0  5</span></span></code></pre></div>
 <p>The two readings differ in what they assume. With missing values, the
 biomass of a species exists at every station and is missing at random.
 With the zero-inflated model, it only exists where the species is
@@ -357,7 +358,7 @@ of a cluster also tend to be caught at the same stations:</p>
 <span><span class="va">up</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html" class="external-link">upper.tri</a></span><span class="op">(</span><span class="va">presence</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>same_cluster <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">presence</span><span class="op">[</span><span class="va">up</span> <span class="op">&amp;</span> <span class="va">same</span><span class="op">]</span><span class="op">)</span>, different_clusters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">presence</span><span class="op">[</span><span class="va">up</span> <span class="op">&amp;</span> <span class="op">!</span><span class="va">same</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       same_cluster different_clusters </span></span>
-<span><span class="co">#&gt;          0.2940840          0.1043249</span></span></code></pre></div>
+<span><span class="co">#&gt;          0.2718250          0.1155516</span></span></code></pre></div>
 <p>The patterns of presence and absence thus carry part of the
 structure, which the model does not use. A model whose probabilities of
 zero depend on the latent factors would let them inform the clustering

@@ -207,20 +207,21 @@ n_clusters(myModel)
 #> [1] 6
 split(colnames(Y), clustering(myModel))
 #> $`1`
-#>  [1] "GAR" "CCO" "TAN" "BRO" "CAS" "PER" "ABL" "ROT" "BRB" "BRE" "BOU" "SAN"
-#> [13] "CHE" "PES" "PCH" "SIL" "ABH" "TOX" "BBG" "GAM"
-#> 
-#> $`2`
 #> [1] "TRF"
 #> 
-#> $`3`
-#> [1] "GOU" "VAN" "BAF" "HOT" "VAR" "GOX" "GOO"
-#> 
-#> $`4`
+#> $`2`
 #> [1] "CHA" "LPP" "LOT" "BAM"
 #> 
+#> $`3`
+#> [1] "GOU" "VAN" "BAF" "VAR" "GOX" "GOO"
+#> 
+#> $`4`
+#>  [1] "EPI" "TAC" "ANG" "CCO" "CAS" "LOR" "GRE" "HOT" "PSR" "OBR" "SPI" "ABH"
+#> [13] "IDE"
+#> 
 #> $`5`
-#> [1] "EPI" "TAC" "ANG" "LOR" "GRE" "PSR" "OBR" "SPI" "IDE"
+#>  [1] "GAR" "TAN" "BRO" "PER" "ABL" "ROT" "BRB" "BRE" "BOU" "SAN" "CHE" "PES"
+#> [13] "PCH" "SIL" "TOX" "BBG" "GAM"
 #> 
 #> $`6`
 #> [1] "LOF" "VAI" "EPT" "BLN" "PHX"
@@ -277,13 +278,13 @@ refine(out_na)
 table(zero_inflated = clustering(myModel),
       missing = clustering(best_model(out_na, "ICL")))
 #>              missing
-#> zero_inflated  1  2  3  4  5  6
-#>             1 20  0  0  0  0  0
-#>             2  0  1  0  0  0  0
-#>             3  0  0  7  0  0  0
-#>             4  0  0  0  4  0  0
-#>             5  0  0  0  0  9  0
-#>             6  0  0  0  0  0  5
+#> zero_inflated  1  2  3  4  5
+#>             1  1  0  0  0  0
+#>             2  0  4  0  0  0
+#>             3  0  0  6  0  0
+#>             4  0  0  2 11  0
+#>             5  0  0  0 17  0
+#>             6  0  0  0  0  5
 ```
 
 The two readings differ in what they assume. With missing values, the
@@ -309,7 +310,7 @@ same <- outer(clustering(myModel), clustering(myModel), "==")
 up <- upper.tri(presence)
 c(same_cluster = mean(presence[up & same]), different_clusters = mean(presence[up & !same]))
 #>       same_cluster different_clusters 
-#>          0.2940840          0.1043249
+#>          0.2718250          0.1155516
 ```
 
 The patterns of presence and absence thus carry part of the structure,

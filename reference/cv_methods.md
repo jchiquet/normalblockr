@@ -70,13 +70,13 @@ ex   <- generate_normal_block_var_data(n = 60, p = 15, d = 1, q = 3)
 data <- normal_block_data(ex$Y, ex$X)
 set.seed(1)
 cv <- normal_block_cv(data, blocks = 2:4, folds = 3)
-#> Warning: diagonal normal-block-var model with 4 unknown clusters: (V)EM stopped at the niter cap (500) without reaching the convergence threshold (last relative increment = 2.62e-06, threshold = 1.0e-08). Consider raising `niter` in NB_control(), especially with many clusters -- see plot_loglik() to check.
+#> Warning: diagonal normal-block-var model with 4 unknown clusters: (V)EM stopped at the niter cap (500) without reaching the convergence threshold (last relative increment = 2.61e-06, threshold = 1.0e-08). Consider raising `niter` in NB_control(), especially with many clusters -- see plot_loglik() to check.
 cv
 #> Cross-validated log-likelihood, 3 folds (larger is better)
 #>  q    loglik       se
 #>  2 -1765.945 41.02493
-#>  3 -1659.648 34.15267
-#>  4 -1640.453 33.19580
+#>  3 -1659.636 34.14964
+#>  4 -1640.436 33.19586
 #> Best: q = 3 (one-standard-error rule; maximum at q = 4)
 summary(cv)
 #> Cross-validated log-likelihood over 60 observations, 3 folds
@@ -84,8 +84,8 @@ summary(cv)
 #>   q maximizing the held-out log-likelihood: 4 
 #>  q    loglik       se
 #>  2 -1765.945 41.02493
-#>  3 -1659.648 34.15267
-#>  4 -1640.453 33.19580
+#>  3 -1659.636 34.14964
+#>  4 -1640.436 33.19586
 nobs(cv)
 #> [1] 60
 plot(cv)
