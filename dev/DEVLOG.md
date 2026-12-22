@@ -11,6 +11,68 @@ The design studies cited below live in the article repository
 subfolders `mean_block/`, `initialization/` and `convergence/`), with their
 results.
 
+## Planned for 1.2.0
+
+**Parallel computing.** Today nothing runs in parallel on purpose: the R
+loops are sequential, the C++ cores use no OpenMP (no
+`$(SHLIB_OPENMP_CXXFLAGS)`, no `#pragma omp`), `sbm` is called with
+`nbCores = 1`, and the only parallelism is implicit, in the BLAS/LAPACK R
+is linked to (often counterproductive on the small matrices of the
+package; CI pins every BLAS/OpenMP to one thread). The independent loops
+are the candidates:
+- the models of a collection over q, before `refine()` (which is
+  sequential by nature, each q starting from its neighbours);
+- the folds of `normal_block_cv()`;
+- the subsamples of `stability_selection()`;
+- the candidates of `best_of_inits()`.
+
+Points to settle:
+- reproducibility: one independent random stream per task (L'Ecuyer), so
+  that the results do not depend on the number of workers;
+- portability: no `fork` on Windows, hence `future.apply` (the user
+  chooses the `plan()`), rather than `parallel::mclapply()`;
+- oversubscription: one BLAS thread per worker;
+- the shared cache of `NormalBlockData` (least-squares fits, ZI
+  regressions, rescaled copy): compute it before dispatching, each worker
+  getting a copy;
+- CRAN: at most 2 cores in examples, tests and vignettes.
+
+## Lessons from real-data analyses (Dec 2026)
+
+Learnt on public RNA-seq data (log-CPM of a few hundred genes, a 2 x 2 design
+with a replicate factor of 22 levels, about 90 samples), analysed outside the
+repository. Leads for 1.2.0 or a patch release.
+
+1. **Variables fitted almost exactly.** A variable with few observed entries
+   (zeros of a zero-inflated model, missing values) compared with the number
+   of covariates is fitted nearly exactly: its residual variance is floored
+   at machine precision only, its precision becomes huge, and the held-out
+   log-likelihood of `normal_block_cv()` collapses (about -1e13 per fold for
+   the large q). Leads: a relative floor on the residual variances (a
+   fraction of the variable's own variance), and a warning when a variable
+   has few observed entries per covariate; meanwhile, filter such variables
+   before fitting.
+2. **Cross-validation with a blocking factor.** With a replicate (batch,
+   day) factor in X, every row of the design is distinct, so the folds are
+   not stratified, and a fold can hold every observation of one level: its
+   coefficient cannot be estimated on the training set. Folds spreading
+   each level over the folds (given through `folds`) fix it. Lead: a
+   `groups` argument to `normal_block_cv()` (and the StARS subsamples)
+   spreading the levels of a factor over the folds.
+3. **Effects shared by all the variables.** A batch effect (or sequencing
+   depth, without normalization) left out of X is absorbed by the latent
+   factors of the variance-block model, which costs fewer parameters than
+   p coefficients per level: the BIC prefers it, but the clusters and the
+   network then mix this effect with the biology (on these data, partitions
+   with and without the factor in X agree only partly). Worth a paragraph in
+   the documentation: put known nuisance effects in X, normalize counts by
+   library size.
+4. **knitr's lazy cache evaluates the active bindings of R6 objects.**
+   `$loglik` of a collection stops on purpose, which breaks documents
+   rendered with `cache.lazy = TRUE` (the README already sets it to
+   `FALSE`). Lead: document it, or make that binding return `NULL` with a
+   message instead of an error.
+
 ## Open issues, for a patch release (1.0.x)
 
 Found during the 1.0.0 review, deliberately left unchanged in 1.0.0 (they
