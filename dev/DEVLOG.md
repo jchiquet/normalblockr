@@ -73,6 +73,47 @@ repository. Leads for 1.2.0 or a patch release.
    `FALSE`). Lead: document it, or make that binding return `NULL` with a
    message instead of an error.
 
+Then on the same data, genome-wide: about 11,000 variables (genes observed
+in every sample, no zero-inflation), n = 87 and 25 covariates, i.e.
+p >> n, variance-block model at fixed q and without `refine()`.
+
+5. **Scaling.** Fine: one fit at q = 20 takes about 30 s on one thread.
+   Time grows about linearly in p (the (V)EM only handles n x q, p x q and
+   q x q objects). Memory, however, grows as p^2 (1.5 GB at p = 11,000):
+   the initialization builds the p x p covariance of the OLS residuals
+   (`NormalBlockData$ols_fit()$Sigma`, then `crossprod(C, Sigma %*% C)`, and
+   `crossprod(R_masked)` for masked models). Lead: compute `C' S C` as
+   `crossprod(R %*% C) / n` (and its masked counterpart), never forming
+   S; check the other users of `ols_fit()$Sigma` (mean-block sparsity path).
+6. **q above the rank of the residuals.** When q exceeds n - d (the rank
+   of the OLS residuals), the heuristic initial Sigma_q (q x q, from
+   `heuristic_Sigmaq_from_Sigma()`) is singular, and `get_Omega()` stops on
+   a raw `chol()` error ("leading minor of order ... is not positive").
+   In `init_Sigmaq_dm1()`, the branch of the heuristic mode
+   (`NB_control(heuristic = TRUE)`) goes through `ensure_pd()`; the
+   default one does not. It hits training sets of
+   cross-validation first (fewer rows). Leads: `ensure_pd()` there too,
+   and an explicit warning that Sigma_q is not identifiable beyond q =
+   n - d.
+7. **Criteria with p >> n.** BIC and ICL decrease up to the largest q that
+   can be fitted: the parameters are mostly per variable (B, D), adding a
+   cluster costs only O(q) Sigma_q terms, while its log-likelihood gain is
+   summed over thousands of variables; the ICL entropy stays negligible
+   (assignments are nearly hard). The held-out log-likelihood (exact, at
+   the MAP partition) does plateau. Worth a sentence in the documentation
+   of the criteria: with many more variables than observations, prefer
+   `normal_block_cv()`.
+8. **Held-out log-likelihood and atypical observations.** One or two
+   observations far from the linear model can dominate the total held-out
+   log-likelihood, and their contribution worsens as q grows (a more
+   structured covariance predicts them worse), turning a fold's curve
+   upside down. A paired, per-observation comparison (differences with
+   the best q, with their standard error over observations) was more
+   informative than the per-fold totals. Lead: report it in
+   `normal_block_cv()` (per-observation values are already available
+   through `heldout_loglik(per_observation = TRUE)`), and flag the
+   observations that dominate.
+
 ## Open issues, for a patch release (1.0.x)
 
 Found during the 1.0.0 review, deliberately left unchanged in 1.0.0 (they
